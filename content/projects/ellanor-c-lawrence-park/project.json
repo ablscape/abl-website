@@ -1,0 +1,31 @@
+{
+  "year": "",
+  "collaborators": [
+    "Versar Inc."
+  ],
+  "status": "draft",
+  "featured": false,
+  "photos": [],
+  "legacyUrls": [
+    "ecl.html"
+  ],
+  "title": "Ellanor C. Lawrence Park Cultural Landscape Report",
+  "location": "Fairfax County, Virginia",
+  "client": "",
+  "type": "Preservation",
+  "role": "Cultural landscape report and treatment plan",
+  "order": 14,
+  "summary": "A cultural landscape report and treatment plan for a 650-acre Fairfax County park holding the remains of an eighteenth-century family farm and a commercial water mill.",
+  "reviewNote": "Existing text from the current site; its photographs are not yet brought over. The year and the four-part story are still to come.",
+  "description": [
+    "Cultural landscape report and treatment plan for 650-acre park in Fairfax County featuring remains of both a family farm and commercial water mill dating from early 1700s. Project involved proposal for road realignment preserving historic farmstead, and establishment of new visitor center. Project completed in collaboration with Versar Inc."
+  ],
+  "cover": "01",
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of the Walney farmstead area along Walney Road: woodland in green, the farm buildings, a realigned road and the sites of a visitor center and a maintenance yard",
+      "caption": "Walney treatment plan, January 2015"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "year": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "photos": [],
+  "legacyUrls": [],
+  "title": "Asbury Church Cemetery",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "type": "Civic",
+  "role": "",
+  "order": 19,
+  "summary": "A proposed plan for the cemetery of Asbury United Methodist Church on the Brownsburg Turnpike: shade trees and benches among the graves, a planted edge along Academy Alley, and parking at the church.",
+  "reviewNote": "Page made November 22, 2026 from the firm's drawing. The summary and the paragraph are drafted from what the drawing shows and need the firm's check; the client, the year, the role and the story are still to come.",
+  "cover": "01",
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of a country cemetery: shade trees over the graves, benches, a line of new trees along Academy Alley, a wooded hillside to the north and the church at the east",
+      "caption": "Proposed plan, October 2026"
+    }
+  ],
+  "description": [
+    "The proposed plan of October 2026 adds shade trees and benches among the graves of the church cemetery, a line of new shade trees and benches along Academy Alley between the cemetery and the church, and seven parking spaces beside the church and parsonage, with the wooded hillside to the north kept."
+  ]
+}

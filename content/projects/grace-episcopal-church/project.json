@@ -1,0 +1,32 @@
+{
+  "year": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "photos": [],
+  "legacyUrls": [],
+  "title": "Grace Episcopal Church",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "type": "Civic",
+  "role": "",
+  "order": 17,
+  "summary": "A plan for the garden at the corner of Washington Street and the church drive: a paved court, a lawn, beds of trees and shrubs, and new planting around the sanctuary.",
+  "reviewNote": "Page made November 22, 2026 from the firm's drawing. The summary and the paragraph are drafted from what the drawing shows and need the firm's check; the client, the year, the role and the story are still to come.",
+  "cover": "01",
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored illustrative plan of a church garden: a square paved court with beds of trees and shrubs at its corners, a lawn, steps to the sanctuary and a hedge along Washington Street",
+      "caption": "Illustrative plan, April 2021"
+    },
+    {
+      "file": "02",
+      "alt": "Annotated planting plan of the same garden: a boxwood hedge around the perimeter, dogwoods added at the corners, hellebore and ferns under the trees, urn planters, and a lawn",
+      "caption": "Proposed planting, January 2021"
+    }
+  ],
+  "description": [
+    "The illustrative plan of April 2021 remakes the garden at the corner of Washington Street and the church drive as a square paved court with beds of trees and shrubs at its corners, a lawn beside it, and steps up to the sanctuary. The planting plan of January 2021 completes the perimeter boxwood hedge, adds dogwoods, replaces liriope under the trees with hellebore, epimedium, ferns and perennials, and sets low urn planters with seasonal color by the existing bench."
+  ]
+}

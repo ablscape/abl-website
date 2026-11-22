@@ -1,0 +1,27 @@
+{
+  "year": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "photos": [],
+  "legacyUrls": [],
+  "title": "Trinity United Methodist Church",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "type": "Civic",
+  "role": "",
+  "order": 18,
+  "summary": "A plan for the ground between the church and Main Street: a play lawn with a bench, a bed for the church sign, and a walled memorial garden.",
+  "reviewNote": "Page made November 22, 2026 from the firm's drawing. The summary and the paragraph are drafted from what the drawing shows and need the firm's check; the client, the year, the role and the story are still to come.",
+  "cover": "01",
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of the church front along Main Street: a play lawn with a bench at the left, a planted bed at the church sign, and a memorial garden with two trees at the right",
+      "caption": "Plan, April 2021"
+    }
+  ],
+  "description": [
+    "The plan of April 2021 treats the ground between the church and Main Street as three parts: a play lawn with a bench at the west, a planted bed at the church sign before the entrance, and a memorial garden with two trees enclosed by a low wall at the east."
+  ]
+}

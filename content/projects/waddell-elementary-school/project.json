@@ -1,0 +1,27 @@
+{
+  "year": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "photos": [],
+  "legacyUrls": [],
+  "title": "Waddell Elementary School",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "type": "Civic",
+  "role": "",
+  "order": 15,
+  "summary": "A landscape plan for the new Waddell Elementary School on Highland Road, with playing fields, a playground and garden, parking, and a trail along Woods Creek.",
+  "reviewNote": "Page made November 22, 2026 from the firm's drawing. The summary and the paragraph are drafted from what the drawing shows and need the firm's check; the client, the year, the role and the story are still to come.",
+  "cover": "01",
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored landscape plan of a school site: the school at center with playing fields and a playground to its west, parking along Highland Road, and Woods Creek in trees along the north",
+      "caption": "Landscape plan, January 2014"
+    }
+  ],
+  "description": [
+    "ABL's landscape plan of January 2014 for the new Waddell School sets the building between playing fields and a playground to the west and a service court to the east, lines Highland Road with parking under a row of trees, and carries a trail through the woods along Woods Creek to Woods Creek Park."
+  ]
+}

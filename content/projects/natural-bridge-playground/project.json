@@ -1,0 +1,27 @@
+{
+  "year": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "photos": [],
+  "legacyUrls": [],
+  "title": "Natural Bridge Playground",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "type": "Civic",
+  "role": "",
+  "order": 16,
+  "summary": "A schematic plan for a nature playground at Natural Bridge: an entry with benches, a mulch path through plantings, and areas for climbing, digging, building and music set among existing trees.",
+  "reviewNote": "Page made November 22, 2026 from the firm's drawing. The summary and the paragraph are drafted from what the drawing shows and need the firm's check; the client, the year, the role and the story are still to come.",
+  "cover": "01",
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Schematic plan of a playground in colored pencil: a mulch loop path from a parking area through a grove of trees, lettered play areas, a meadow and a cross-country trail",
+      "caption": "Schematic plan, October 2019"
+    }
+  ],
+  "description": [
+    "The schematic plan of October 2019 lays out a nature playground: an entry feature with a welcome sign and benches, a gathering area of benches in a semicircle, and a mulch path through shade plantings to areas for nature art, climbing and crawling on log beams and boulders, digging, building with wood blocks and bricks, music, and loose materials, with an open mowed lawn kept for the view to the meadow and a path to the spring."
+  ]
+}
