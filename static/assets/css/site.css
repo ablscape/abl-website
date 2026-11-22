@@ -583,7 +583,7 @@ body.project-page .site-footer { margin-top: 0; }
   /* The Elkton entry section beside the Capabilities introduction: the first four columns, bottom-aligned, its ground
      line carried down onto the rule that opens the list of capabilities. */
   .page-intro.has-figure { position: relative; }
-  .page-intro .intro-figure { grid-column: 1 / span 4; grid-row: 1 / span 4; align-self: end; margin: 0 0 calc(-1 * clamp(2.5rem, 6vw, 4.5rem)); }
+  .page-intro .intro-figure { grid-column: 1 / span 4; grid-row: 1 / span 4; align-self: end; justify-self: start; width: 112%; margin: 0 0 calc(-1 * clamp(2.5rem, 6vw, 4.5rem)); }
   .page-intro .intro-figure img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 }
 
