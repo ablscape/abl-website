@@ -139,8 +139,14 @@ module.exports = function projectPage(ctx, project, next) {
   while (g < groups.length) body.push(groupHtml(groups[g++]));
   if (renderingHtml) body.push(renderingHtml);
 
-  const nextLink = next && next !== project ? `<nav class="project-next" aria-label="More work">
+  // The firm's section through a hillside house (August 2021) closes every project page: the figure stands on the
+  // rule above "Next project" and the slope runs down to the road, which rests on the green foot of the page. The
+  // firm asked for exactly this ("the guy is a top the line above next project and have it go down to the green
+  // box", November 22, 2026). The paper is made transparent by multiply blending; the file is static/assets/img/section-foot-*.jpg.
+  const foot = `<figure class="foot-section" aria-hidden="true"><img src="${u('/assets/img/section-foot-1920.jpg')}" srcset="${u('/assets/img/section-foot-1920.jpg')} 1920w, ${u('/assets/img/section-foot-2560.jpg')} 2560w" sizes="60vw" width="2560" height="749" alt="" loading="lazy"></figure>`;
+  const nextLink = next && next !== project ? `<nav class="project-next has-section" aria-label="More work">
     <a href="${u(next.url)}"><span class="next-label">Next project</span> <span class="next-title">${esc(next.title)}</span></a>
+    ${foot}
     <a class="text-link all-work" href="${u('/work/')}">All work</a>
   </nav>` : '';
 

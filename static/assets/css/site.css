@@ -561,6 +561,16 @@ a.travel-mark:hover { color: var(--ink-strong); }
 .next-title { font-size: var(--fs-large); font-weight: 300; letter-spacing: -0.01em; color: var(--ink-strong); transition: color 0.2s ease; }
 .project-next a:hover .next-title { color: var(--accent-ink); }
 .project-next .all-work { font-size: var(--fs-text); }
+/* The hillside section at the foot of a project page: --foot-h is the drawing's height; the deck the figure stands on is
+   40.8 percent down the drawing, so the drawing starts that far above the rule, and its road meets the footer. The
+   photographs above sit higher so the house clears them, and a long title wraps in the left half of the page. */
+.project-next.has-section { --foot-h: clamp(9rem, 17vw, 17rem); position: relative; min-height: calc(var(--foot-h) * 0.592); margin-top: calc(clamp(4rem, 9vw, 8rem) + var(--foot-h) * 0.3); }
+.project-next.has-section > a:first-child { max-width: 48%; }
+.foot-section { position: absolute; right: 0; top: calc(var(--foot-h) * -0.408); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }
+.foot-section img { display: block; height: 100%; width: auto; }
+.project-next.has-section .all-work { position: relative; z-index: 1; }
+body.project-page .site-footer { margin-top: 0; }
+@media (max-width: 40rem) { .foot-section { display: none; } .project-next.has-section { min-height: 0; margin-top: clamp(4rem, 9vw, 8rem); } .project-next.has-section > a:first-child { max-width: none; } }
 
 /* Capabilities and Process: text in the right-hand columns, under the heading. On Capabilities it is the firm's
    own introduction, its first paragraph a size larger, with the line on its certification beneath; it stood on
