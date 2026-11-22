@@ -3,7 +3,32 @@
   "collaborators": [],
   "status": "draft",
   "featured": false,
-  "photos": [],
+  "photos": [
+    {
+      "file": "02",
+      "alt": "Red brick manor house with a two-story white porch, reached by a brick drive between lawns",
+      "caption": "Mulberry Hill from the drive",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Brick entrance wall lettered Kappa Alpha Order, with three flags and young trees before a wood",
+      "caption": "Entrance sign",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "Two brick gate piers at the drive, with the house beyond under large trees",
+      "caption": "Entrance gate",
+      "credit": ""
+    },
+    {
+      "file": "05",
+      "alt": "Brick gate pier with a bronze medallion and an iron gate, in evening light",
+      "caption": "",
+      "credit": ""
+    }
+  ],
   "legacyUrls": [
     "ka.html"
   ],
@@ -18,12 +43,34 @@
   "description": [
     "KA's National Fraternity Headquarters occupies historic Mulberry Hill plantation bordering Washington and Lee University and Lexington, Virginia. Planning and design for both renovation of estate gardens and integration of entrance signage, ceremonial markers, and a perimeter trail."
   ],
-  "cover": "01",
+  "cover": "02",
   "drawings": [
     {
       "file": "01",
       "alt": "Hand-colored site plan of a wooded estate: a manor house with a formal garden to its west, a path winding through trees to a veterans memorial, and a parking court at the south",
       "caption": "Site plan, April 2013"
+    },
+    {
+      "file": "06",
+      "alt": "Computer rendering of a long axis between pines: a brick walk, a reflecting pool and flowering trees",
+      "caption": "Memorial walk, study",
+      "rendering": true
+    },
+    {
+      "file": "07",
+      "alt": "Computer rendering of the entrance: a low wall with a sign, flags and a lawn before the wood",
+      "caption": "Entrance sign, study",
+      "rendering": true
     }
-  ]
+  ],
+  "figures": {
+    "description": [
+      "01",
+      "03",
+      [
+        "04",
+        "05"
+      ]
+    ]
+  }
 }
