@@ -1,0 +1,98 @@
+{
+  "title": "River Forks",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 21,
+  "summary": "Site plan, approach and pool terrace for a house on a wooded slope in Rockbridge County, drawn in 2012 and built: a gravel court, a stone retaining wall, a pool and spa with a pool house.",
+  "reviewNote": "Drafted from the drawings and photographs; the old site had no page for this project. The year, the client's agreement to show the house, and the brief are to confirm. The text should be the firm's.",
+  "description": [
+    "A house on a wooded slope in Rockbridge County. ABL drew the site plan and the approach in February 2012 and the pool terrace that March: a gravel court at the head of the drive, a stone retaining wall below the house, and a pool and spa on the terrace, with a pool house and beds of lavender."
+  ],
+  "cover": "01",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "Rectangular pool and pale terrace seen from above, with a spa at the near end and woods beyond",
+      "caption": "The pool terrace from the house",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "Gravel court edged with a low hedge, overlooking fields and a wooded ridge",
+      "caption": "The gravel court",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Gray house on a slope above a long stone retaining wall, in early spring",
+      "caption": "The house above the wall",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "Pool under construction on a hillside, the shell and terrace formed and the stone wall rising below",
+      "caption": "The terrace under construction, 2012",
+      "credit": ""
+    },
+    {
+      "file": "05",
+      "alt": "Round spa in the foreground with the stone house and its porch beyond",
+      "caption": "Spa and house",
+      "credit": ""
+    },
+    {
+      "file": "06",
+      "alt": "Pool house with a covered porch, a table and chairs on the terrace, and trees behind",
+      "caption": "The pool house",
+      "credit": ""
+    },
+    {
+      "file": "07",
+      "alt": "Corner of the pool with lavender in the bed beside it and a lawn rising behind",
+      "caption": "Lavender at the pool",
+      "credit": ""
+    }
+  ],
+  "drawings": [
+    {
+      "file": "08",
+      "alt": "Hand-colored site plan of a house on a wooded slope with a circular court, a pool and terrace, and a curving drive through trees",
+      "caption": "Site plan, February 2012"
+    },
+    {
+      "file": "09",
+      "alt": "Hand-colored plan of the approach: a drive along a stream through fields to the house among trees",
+      "caption": "The approach, February 2012"
+    },
+    {
+      "file": "10",
+      "alt": "Hand-drawn plan of the pool terrace: house, pool and spa, lawn panels and planting beds, with the pool house at the corner",
+      "caption": "Pool and terrace plan, March 2012"
+    }
+  ],
+  "figures": {
+    "description": [
+      "08",
+      {
+        "plan": "10",
+        "built": "05"
+      },
+      [
+        "04",
+        "06"
+      ],
+      "09",
+      [
+        "02",
+        "03"
+      ]
+    ]
+  },
+  "legacyUrls": []
+}

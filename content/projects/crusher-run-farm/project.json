@@ -1,0 +1,43 @@
+{
+  "title": "Crusher Run Farm",
+  "location": "Harrisonburg, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 27,
+  "summary": "A new drive and front-door arrival for a historic Port Republic farmhouse: the plan unifies the buildings, clarifies the entrance, adds a garage and opens the views.",
+  "reviewNote": "Text from the old site. The year and the client's agreement to show the house are to confirm. The model is the firm's.",
+  "description": [
+    "Redesign of driveway and front door arrival sequence for historic Port Republic farm house. The revised landscape plan unifies architecture, clarifies front entrance, inserts garage, and exploits surrounding views."
+  ],
+  "cover": "01",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "Stone walk and steps through a white picket fence to the porch of a white farmhouse",
+      "caption": "The front walk",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Gravel drive past a white picket fence, with a barn and silo under bare trees",
+      "caption": "The drive",
+      "credit": ""
+    }
+  ],
+  "drawings": [
+    {
+      "file": "02",
+      "alt": "Computer model of a farmstead: farmhouse, barns, silo and garage among fields, with a pond and trees",
+      "caption": "Model of the farmstead",
+      "rendering": true
+    }
+  ],
+  "legacyUrls": [
+    "crusherrun.html"
+  ]
+}
