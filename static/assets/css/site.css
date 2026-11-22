@@ -534,12 +534,14 @@ a.travel-mark:hover { color: var(--ink-strong); }
 @media (min-width: 56rem) {
   .photo-pair { grid-template-columns: 7fr 5fr; align-items: end; }
 }
-/* Computer renderings ("rendering": true on a drawing) follow the photographs, smaller: two to a line across three
-   quarters of the page, the first the wider, set to the right as the text is. The firm asked that photographs of
-   built work be more prominent than renderings, and that a rendering not be shown large. */
+/* Computer renderings ("rendering": true on a drawing) follow the photographs, smaller than they are: two to a
+   line, equal, across the page, so that each is under half the width and no rendering is as wide as a photograph
+   shown alone or as the larger of a pair. The firm asked that photographs of built work be more prominent than
+   renderings and that a rendering not be shown large; at three quarters of the page in a 7-to-5 pair it then found
+   them too little ("i don't want them to be huge either"). */
 @media (min-width: 56rem) {
-  .rendering-row { grid-template-columns: 7fr 5fr; align-items: end; width: 75%; margin-left: auto; }
-  .rendering-row.is-single { grid-template-columns: minmax(0, 1fr); width: 50%; }
+  .rendering-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .rendering-row.is-single { grid-template-columns: minmax(0, 1fr); width: 60%; margin-left: auto; }
 }
 
 .project-next {

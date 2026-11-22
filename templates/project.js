@@ -80,7 +80,7 @@ module.exports = function projectPage(ctx, project, next) {
   const renderings = project.drawings.filter((d) => d !== cover && d.rendering === true);
   const renderingHtml = renderings.length ? `<div class="photo-row rendering-row${renderings.length === 1 ? ' is-single' : ''}">
     ${renderings.map((d) => `<figure>
-      <div class="frame" data-photo>${picture(ctx, project, d, { sizes: '(min-width: 900px) 34vw, 100vw' })}</div>
+      <div class="frame" data-photo>${picture(ctx, project, d, { sizes: '(min-width: 900px) 48vw, 100vw' })}</div>
       ${caption(d)}
     </figure>`).join('\n    ')}
   </div>` : '';
