@@ -562,9 +562,10 @@ a.travel-mark:hover { color: var(--ink-strong); }
    photographs above sit higher so the house clears them, and a long title wraps in the left half of the page. */
 .project-next.has-section { --foot-h: clamp(9rem, 17vw, 17rem); position: relative; min-height: calc(var(--foot-h) * 0.592); margin-top: calc(clamp(4rem, 9vw, 8rem) + var(--foot-h) * 0.3); }
 .project-next.has-section > a:first-child { max-width: 48%; }
-.foot-section { position: absolute; right: calc(-1 * var(--gutter) + 1.5rem); /* past the page margin, toward the window's edge, at the firm's word */ top: calc(var(--foot-h) * -0.408); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }
+.foot-section { position: absolute; right: calc(-1 * var(--gutter) - 2rem); /* past the page margin, toward the window's edge, at the firm's word */ top: calc(var(--foot-h) * -0.408); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }  /* the deck on the rule; the nav is exactly as tall as the drawing's fall, so the road meets the footer */
 .foot-section img { display: block; height: 100%; width: auto; }
-.project-next.has-section .all-work { position: relative; z-index: 1; }
+.project-next.has-section { justify-content: flex-start; align-items: flex-end; gap: 0.5rem 2.5rem; padding-top: 1.5rem; height: calc(var(--foot-h) * 0.592); }
+.project-next.has-section .all-work { position: relative; z-index: 1; }  /* beside the title, clear of the drawing */  /* under the title, clear of the drawing */
 body.project-page .site-footer { margin-top: 0; }
 @media (max-width: 40rem) { .foot-section { display: none; } .project-next.has-section { min-height: 0; margin-top: clamp(4rem, 9vw, 8rem); } .project-next.has-section > a:first-child { max-width: none; } }
 
