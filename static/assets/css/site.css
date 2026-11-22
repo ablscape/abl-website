@@ -468,8 +468,10 @@ a.travel-mark:hover { color: var(--ink-strong); }
 .project-body { max-width: var(--page); margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0; }
 .project-body > * + * { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
 
-/* Parts of the story that follow one another with no photograph between them sit closer together. */
+/* Parts of the story that follow one another with no photograph between them sit closer together, and a plan
+   or photograph that a part names ("figures") stands close under the text that explains it. */
 .project-body > .project-opening + .project-text, .project-body > .project-text + .project-text { margin-top: 2.5rem; }
+.project-body > :is(.project-opening, .project-text) + :is(.plan, .photo-row) { margin-top: 2.75rem; }
 
 /* The title of a project stands alone across the page, the way the title of every other page does, with the
    summary under it as an opening; the facts and the text begin on one line beneath. Until round 23 the title

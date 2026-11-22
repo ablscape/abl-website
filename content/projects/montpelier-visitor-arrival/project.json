@@ -51,5 +51,17 @@
   ],
   "legacyUrls": [
     "montpelier.html"
-  ]
+  ],
+  "figures": {
+    "description": [
+      {
+        "plan": "05",
+        "built": "03"
+      },
+      [
+        "02",
+        "04"
+      ]
+    ]
+  }
 }

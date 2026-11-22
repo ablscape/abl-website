@@ -28,13 +28,13 @@ module.exports = function projectPage(ctx, project, next) {
   const parts = project.hasStory
     ? STORY_PARTS
         .filter(([key]) => Array.isArray(project.story[key]) && project.story[key].length)
-        .map(([key, label]) => `<section class="story-part">
+        .map(([key, label]) => [key, `<section class="story-part">
           <h2>${label}</h2>
           ${paragraphs(project.story[key])}
-        </section>`)
-    : [`<div class="story-part">
+        </section>`])
+    : [['description', `<div class="story-part">
           ${paragraphs(project.description)}
-        </div>`];
+        </div>`]];
 
   const caption = (image) => {
     const text = [image.caption ? esc(image.caption) : '', image.credit ? `Photograph: ${esc(image.credit)}.` : ''].filter(Boolean).join(' ');
@@ -49,7 +49,7 @@ module.exports = function projectPage(ctx, project, next) {
   // Photographs other than the lead, dealt out as one wide, then a pair, then one wide.
   const cover = project.coverPhoto;
   const paired = project.drawings.map((d) => d.builtPhoto).filter(Boolean);
-  const rest = project.photos.filter((photo) => photo !== cover && !paired.includes(photo));
+  const rest = project.photos.filter((photo) => photo !== cover && !paired.includes(photo) && !project.placed.has(photo));
   const groups = [];
   for (let i = 0; i < rest.length;) {
     if (groups.length % 2 === 0 || i === rest.length - 1) { groups.push(rest.slice(i, i + 1)); i += 1; }
@@ -85,11 +85,31 @@ module.exports = function projectPage(ctx, project, next) {
     </figure>`).join('\n    ')}
   </div>` : '';
 
+  // The pictures a part of the story names ("figures" in project.json) follow that part's text.
+  const planPairHtml = (plan, photo) => {
+    const words = [plan.caption, photo.caption, photo.credit ? `Photograph: ${photo.credit}.` : ''].filter(Boolean).map(esc).join(' ');
+    return `<figure class="plan plan-pair">
+      <div class="frame pair-plan" data-sheet${liftStyle(plan)}>${picture(ctx, project, plan, { sizes: '(min-width: 900px) 58vw, 100vw' })}</div>
+      <div class="frame pair-photo" data-photo>${picture(ctx, project, photo, { sizes: '(min-width: 900px) 42vw, 100vw' })}</div>
+      ${words ? `<figcaption>${words}</figcaption>` : ''}
+    </figure>`;
+  };
+  const figureHtml = (entry) => {
+    if (entry.kind === 'plan') return drawingHtml({ ...entry.image, builtPhoto: null });
+    if (entry.kind === 'photo') return groupHtml([entry.image]);
+    if (entry.kind === 'photos') return groupHtml(entry.images);
+    return planPairHtml(entry.plan, entry.built);
+  };
+  const figuresOf = (key) => (project.figures[key] || []).map(figureHtml);
+
   // Lay the page out: first part beside the facts; drawings; then photographs and parts in turn; then renderings.
   // When no drawing or photograph falls between the parts, the whole story reads as one column beside the facts.
   const body = [];
-  const extraDrawings = project.drawings.filter((d) => d !== cover && d.rendering !== true);
-  const opening = !groups.length && !extraDrawings.length && !renderings.length ? parts.splice(0).join('\n      ') : (parts.shift() || '');
+  const extraDrawings = project.drawings.filter((d) => d !== cover && d.rendering !== true && !project.placed.has(d));
+  const hasFigures = Object.values(project.figures).some((list) => list.length);
+  const together = !groups.length && !extraDrawings.length && !renderings.length && !hasFigures;
+  const first = parts.shift() || ['', ''];
+  const opening = together ? [first].concat(parts.splice(0)).map(([, html]) => html).join('\n      ') : first[1];
   // The title stands alone across the page, with the summary under it; the facts and the text begin on one line
   // beneath. The firm found the title too slight in the facts' narrow column, with the text beginning above it.
   body.push(`<div class="project-opening">
@@ -106,11 +126,14 @@ module.exports = function projectPage(ctx, project, next) {
       ${opening}
     </div>
   </div>`);
+  figuresOf(first[0]).forEach((html) => body.push(html));
   extraDrawings.forEach((d) => body.push(drawingHtml(d)));
   let g = 0;
-  parts.forEach((part) => {
-    if (g < groups.length) body.push(groupHtml(groups[g++]));
+  parts.forEach(([key, part]) => {
+    const own = figuresOf(key);
+    if (!own.length && g < groups.length) body.push(groupHtml(groups[g++]));
     body.push(`<div class="project-text">${part}</div>`);
+    own.forEach((html) => body.push(html));
   });
   while (g < groups.length) body.push(groupHtml(groups[g++]));
   if (renderingHtml) body.push(renderingHtml);
