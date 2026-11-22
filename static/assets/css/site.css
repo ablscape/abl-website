@@ -577,6 +577,8 @@ body.project-page .site-footer { margin-top: 0; }
 .page-intro p, .process-intro p { max-width: 40rem; font-size: var(--fs-text); line-height: 1.62; }
 .page-intro .intro-lead { max-width: 31em; margin-bottom: 1.4rem; font-size: var(--fs-medium); font-weight: 300; line-height: 1.42; color: var(--ink-strong); }
 .page-intro .intro-note { margin-top: 1.5rem; margin-bottom: 0; color: var(--slate); font-size: var(--fs-small); }
+.parts-note { margin: clamp(2rem, 4vw, 3.25rem) 0 0; padding-top: 1.5rem; border-top: 1px solid var(--hair); color: var(--slate); font-size: var(--fs-small); }
+@media (min-width: 64rem) { .parts-note { padding-left: calc((100% + var(--col-gap)) / 12 * 4); } }
 @media (min-width: 56rem) {
   .page-intro, .process-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
   .page-intro > *, .process-intro > * { grid-column: 5 / span 8; }

@@ -36,8 +36,10 @@ module.exports = function capabilities(ctx) {
   ${figure}
   ${paras.length ? `<p class="intro-lead">${esc(paras[0])}</p>` : ''}
   ${paragraphs(paras.slice(1))}
-  ${c.certification ? `<p class="intro-note">${esc(c.certification)}</p>` : ''}
 </section>` : '';
+  // The certification closes the list of capabilities: it stood under the introduction until the firm asked for the
+  // rule beneath the introduction to come up (November 22, 2026).
+  const certification = c.certification ? `<p class="intro-note parts-note">${esc(c.certification)}</p>` : '';
 
   const part = (title, body) => `<section class="part">
   <div class="part-head">
@@ -65,6 +67,7 @@ ${noteBlock}
 ${intro}
 <div class="parts">
 ${blocks.join('\n')}
+${certification}
 </div>`,
   };
 };
