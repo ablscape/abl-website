@@ -1,0 +1,24 @@
+{
+  "title": "The Seclusion",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Civic",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 29,
+  "summary": "Landscape architecture for a wedding venue in Rockbridge County: the barn and its terrace, and a stone fire circle set toward the mountains.",
+  "reviewNote": "Text from the old site, which listed the venue under Civic. The year, the firm's scope and the site plan are to come; the other twelve pictures on the old server are of weddings and are not used. Ask the venue for photographs of the grounds without an event.",
+  "description": [
+    "Landscape architecture for wedding venue in Rockbridge County, Virginia."
+  ],
+  "cover": "01",
+  "photos": [
+    { "file": "01", "alt": "White barn with cupolas lit at dusk, string lights over the terrace and boulders in the foreground", "caption": "The barn at dusk", "credit": "" },
+    { "file": "02", "alt": "Ring of Adirondack chairs around a fire pit on a gravel terrace, with a long view to the mountains", "caption": "The fire circle", "credit": "" }
+  ],
+  "drawings": [],
+  "legacyUrls": ["seclusion.html"]
+}
