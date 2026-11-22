@@ -384,10 +384,6 @@ a.travel-mark:hover { color: var(--ink-strong); }
    page that did not "look like a main page". The account stood at the foot of the home page until round 20,
    where the firm found it hidden, beside the plan in rounds 20 and 21, where the firm wanted the statement
    instead, and under the statement in round 22; in round 23 the firm asked for it above the plan. */
-/* The home page's divider: the hillside section, drawn as ink on the page, 56 percent of the page's width, centered. */
-.divider { max-width: var(--page); margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; padding: 0 var(--gutter); }
-.divider img { display: block; width: 56%; height: auto; margin: 0 auto; }
-@media (max-width: 40rem) { .divider img { width: 86%; } }
 .firm { padding-top: clamp(1.75rem, 3.2vw, 3rem); text-align: center; }  /* closer under the photographs: the firm asked for the paragraph "up a little", November 22, 2026 */
 .firm-text { max-width: 34em; margin: 0 auto; font-size: var(--fs-medium); font-weight: 300; line-height: 1.45; color: var(--ink-strong); text-wrap: balance; }
 
@@ -566,7 +562,7 @@ a.travel-mark:hover { color: var(--ink-strong); }
    photographs above sit higher so the house clears them, and a long title wraps in the left half of the page. */
 .project-next.has-section { --foot-h: clamp(9rem, 17vw, 17rem); position: relative; min-height: calc(var(--foot-h) * 0.592); margin-top: calc(clamp(4rem, 9vw, 8rem) + var(--foot-h) * 0.3); }
 .project-next.has-section > a:first-child { max-width: 48%; }
-.foot-section { position: absolute; right: 0; top: calc(var(--foot-h) * -0.408); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }
+.foot-section { position: absolute; right: calc(-1 * var(--gutter) + 1.5rem); /* past the page margin, toward the window's edge, at the firm's word */ top: calc(var(--foot-h) * -0.408); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }
 .foot-section img { display: block; height: 100%; width: auto; }
 .project-next.has-section .all-work { position: relative; z-index: 1; }
 body.project-page .site-footer { margin-top: 0; }
