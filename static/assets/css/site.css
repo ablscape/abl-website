@@ -703,14 +703,10 @@ address a:hover { color: var(--ink-strong); border-bottom-color: var(--ink-stron
 /* Two fields to a line on a computer, so the whole page fits a screen without scrolling (the firm, November 22, 2026):
    the question "What do you need?" and the button keep the full width. */
 @media (min-width: 64rem) {
-  .inquiry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.1rem; align-items: end; max-width: none; }
-  .inquiry h2, .inquiry p:has(textarea), .trap { grid-column: 1 / -1; }
-  .inquiry p:has(button) { grid-column: 2 / span 2; justify-self: end; }
-  .inquiry textarea { min-height: 6.5rem; }
-  .page-contact .inquiry input, .page-contact .inquiry select, .page-contact .inquiry textarea { padding: 0.5rem 0.65rem; }
-  .page-contact .page-statement .statement-inner { padding-block: clamp(0.75rem, 1.2vw, 1rem) 1.25rem; }
-  .page-contact .head-rule + .contact-grid { margin-top: 1.5rem; }
-  .page-contact .site-footer { margin-top: 2rem; }
+  .inquiry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; align-items: end; }
+  .inquiry h2, .inquiry p:has(textarea), .inquiry p:has(button), .trap { grid-column: 1 / -1; }
+  .inquiry textarea { min-height: 7.5rem; }
+  .page-contact .site-footer { margin-top: clamp(3rem, 5vw, 4.5rem); }
 }
 .inquiry label { display: block; margin-bottom: 0.35rem; font-size: var(--fs-small); color: var(--ink-strong); }
 .optional { color: var(--slate); }

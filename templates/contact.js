@@ -38,7 +38,7 @@ module.exports = function contact(ctx) {
         ${types.map((t) => `<option>${esc(t)}</option>`).join('\n        ')}
       </select></p>
     <p><label for="f-place">Where is it?</label><input id="f-place" name="location" type="text" required></p>
-    <p><label for="f-need">What do you need?</label><textarea id="f-need" name="scope" rows="3" required></textarea></p>
+    <p><label for="f-need">What do you need?</label><textarea id="f-need" name="scope" rows="4" required></textarea></p>
     <p><label for="f-when">When do you hope to start? <span class="optional">optional</span></label><input id="f-when" name="timeline" type="text"></p>
     <p><label for="f-budget">Approximate budget, if known <span class="optional">optional</span></label><input id="f-budget" name="budget" type="text"></p>
     <p><button type="submit">Send inquiry</button></p>
