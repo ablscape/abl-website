@@ -10,15 +10,48 @@
   "featured": false,
   "order": 29,
   "summary": "Landscape architecture for a wedding venue in Rockbridge County: the barn and its terrace, and a stone fire circle set toward the mountains.",
-  "reviewNote": "Text from the old site, which listed the venue under Civic. The year, the firm's scope and the site plan are to come; the other twelve pictures on the old server are of weddings and are not used. Ask the venue for photographs of the grounds without an event.",
+  "reviewNote": "Text from the old site, which listed the venue under Civic. The year, the firm's scope and the site plan are to come. Two wedding pictures are used because no face shows and they show the terrace and lawn; the other ten are not. Ask the venue for photographs of the grounds without an event.",
   "description": [
     "Landscape architecture for wedding venue in Rockbridge County, Virginia."
   ],
   "cover": "01",
   "photos": [
-    { "file": "01", "alt": "White barn with cupolas lit at dusk, string lights over the terrace and boulders in the foreground", "caption": "The barn at dusk", "credit": "" },
-    { "file": "02", "alt": "Ring of Adirondack chairs around a fire pit on a gravel terrace, with a long view to the mountains", "caption": "The fire circle", "credit": "" }
+    {
+      "file": "01",
+      "alt": "White barn with cupolas lit at dusk, string lights over the terrace and boulders in the foreground",
+      "caption": "The barn at dusk",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Flagstone ceremony terrace on a lawn, with a metal arch and two stone urns against a view of wooded mountains, a bride seen from behind",
+      "caption": "The ceremony terrace",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "Ring of Adirondack chairs around a fire pit on a gravel terrace, with a long view to the mountains",
+      "caption": "The fire circle",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "Couple seen from behind walking across the lawn toward the arch and the mountain view",
+      "caption": "Toward the view",
+      "credit": ""
+    }
   ],
   "drawings": [],
-  "legacyUrls": ["seclusion.html"]
+  "legacyUrls": [
+    "seclusion.html"
+  ],
+  "figures": {
+    "description": [
+      "03",
+      [
+        "02",
+        "04"
+      ]
+    ]
+  }
 }
