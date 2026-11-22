@@ -64,8 +64,13 @@ function planBackdrop(ctx, ref, options) {
 }
 
 // The heading of a page, set over a plan when one is named.
-function pageHead(ctx, ref, inner) {
+function pageHead(ctx, ref, inner, options) {
   const back = planBackdrop(ctx, ref);
+  // The scale figure from the Jackson Avenue sections stands on the heading's rule on two pages only: Work, where
+  // the visitor steps into the portfolio, and Contact, where a person arrives at the office. The firm wanted the
+  // figure used sparingly, since the hillside section at the foot of every project page and the Elkton section on
+  // Capabilities carry one each ("I don't want to overdo it with too many little people walking", November 22, 2026).
+  const figure = options && options.figure ? `<img class="scale-figure" src="${ctx.u('/assets/img/scale-figure.png')}" width="67" height="180" alt="">` : '';
   // "shift" moves the drawing down a little on a wide screen ("2.75rem"), so that a line of it meets a line of
   // the text beside it; the credit moves with it.
   const shift = back.plan && ref && typeof ref.shift === 'string' && /^\d+(\.\d+)?rem$/.test(ref.shift) ? ` style="--shift: ${ref.shift}"` : '';
@@ -78,7 +83,7 @@ function pageHead(ctx, ref, inner) {
   </div>
   ${back.credit}
 </section>
-<div class="head-rule"${shift} aria-hidden="true"></div>`;
+<div class="head-rule"${shift} aria-hidden="true">${figure}</div>`;
 }
 
 module.exports = { projectCard, sectionLabel, planBackdrop, pageHead };

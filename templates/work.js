@@ -36,7 +36,7 @@ module.exports = function work(ctx) {
     body: `${pageHead(ctx, site.work && site.work.backdrop, `<div class="page-head${intro ? ' has-lead' : ''}">
   <h1>Work</h1>
   ${intro}
-</div>`)}
+</div>`, { figure: true })}
 ${filters}
 ${grid}`,
   };
