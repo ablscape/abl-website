@@ -7,14 +7,14 @@
   "role": "Design",
   "collaborators": [],
   "status": "draft",
-  "featured": true,
+  "featured": false,
   "order": 4,
   "summary": "A planted traffic island at the north end of Lexington's Main Street, its low stone walls lettered with the town's name.",
   "reviewNote": "Existing text from the current site. \"Northend\" was corrected to \"north end\". The client, the year and the four-part story are still to come.",
   "description": [
     "Design for traffic triangle at the north end of Lexington's Main Street."
   ],
-  "cover": "03",
+  "cover": "01",
   "photos": [
     {
       "file": "01",

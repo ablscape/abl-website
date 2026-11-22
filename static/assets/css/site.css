@@ -243,14 +243,15 @@ a.travel-mark:hover { color: var(--ink-strong); }
    off. A picture that changes by itself must be stoppable, so the photographs stop while the pointer rests on
    them, and a Pause button stands in their lower right corner for a keyboard, unseen until it is reached. */
 .hero { position: relative; }
-.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 36%, rgb(0 0 0 / 0.5) 100%); pointer-events: none; }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / 0.62) 100%); pointer-events: none; }
 /* The header keeps its white band above the photographs. The firm found that band "too blank", the photographs
    were run up behind the header for a few minutes, and the firm asked for the band back ("that top part not
    have the photo around it") and for the top left made "less boring" instead: the links are set larger there
    (see the header's rules). */
 .hero-words { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter) clamp(1.75rem, 3.6vw, 3.25rem); pointer-events: none; }
-.hero-title, .hero-place { margin: 0; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 2px 18px rgb(0 0 0 / 0.35); }
-.hero-title { font-size: var(--fs-large); font-weight: 300; line-height: 1.15; letter-spacing: -0.012em; }
+.hero-title, .hero-place { margin: 0; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6), 0 2px 22px rgb(0 0 0 / 0.5); }
+/* The firm's name is set in regular weight, with a darker foot to the photograph: at light weight it was lost against pale skies and paving, and at medium it was "a little too thick" (the firm, November 22, 2026). */
+.hero-title { font-size: var(--fs-large); font-weight: 400; line-height: 1.15; letter-spacing: -0.012em; }
 .hero-place { margin-top: 0.45rem; font-size: var(--fs-medium); font-weight: 400; line-height: 1.3; letter-spacing: 0.01em; }
 @media (max-width: 40rem) { .hero-title { font-size: var(--fs-medium); } .hero-place { font-size: var(--fs-small); } .hero-words { padding-bottom: 1.1rem; } }
 .hero-toggle {
@@ -383,7 +384,11 @@ a.travel-mark:hover { color: var(--ink-strong); }
    page that did not "look like a main page". The account stood at the foot of the home page until round 20,
    where the firm found it hidden, beside the plan in rounds 20 and 21, where the firm wanted the statement
    instead, and under the statement in round 22; in round 23 the firm asked for it above the plan. */
-.firm { padding-top: clamp(2.75rem, 5vw, 4.5rem); text-align: center; }
+/* The home page's divider: the hillside section, drawn as ink on the page, 56 percent of the page's width, centered. */
+.divider { max-width: var(--page); margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; padding: 0 var(--gutter); }
+.divider img { display: block; width: 56%; height: auto; margin: 0 auto; }
+@media (max-width: 40rem) { .divider img { width: 86%; } }
+.firm { padding-top: clamp(1.75rem, 3.2vw, 3rem); text-align: center; }  /* closer under the photographs: the firm asked for the paragraph "up a little", November 22, 2026 */
 .firm-text { max-width: 34em; margin: 0 auto; font-size: var(--fs-medium); font-weight: 300; line-height: 1.45; color: var(--ink-strong); text-wrap: balance; }
 
 /* Selected work on the home page is listed as the Work page lists every project, two to a line, but inside the

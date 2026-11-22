@@ -60,6 +60,12 @@ module.exports = function home(ctx) {
   const firm = intro ? `<section class="firm" aria-label="About the firm">
   <p class="firm-text">${esc(intro)}</p>
 </section>` : '';
+  // The firm's section through a hillside house (August 2021), cropped to the drawn strip, as a divider between the
+  // account of the firm and the plan with the statement: the firm proposed it as "a page break" and wanted it here
+  // only, not on Work or Capabilities (November 22, 2026). A fixed file in static/assets/img/, decorative, no caption.
+  const divider = `<figure class="divider" aria-hidden="true">
+  <img src="${ctx.u('assets/img/section-divider-1920.jpg')}" srcset="${ctx.u('assets/img/section-divider-1920.jpg')} 1920w, ${ctx.u('assets/img/section-divider-2560.jpg')} 2560w" sizes="(min-width: 1500px) 800px, 56vw" width="4445" height="1402" alt="" loading="lazy">
+</figure>`;
 
   const featured = projects.filter((p) => p.featured);
   const shown = featured.length ? featured : projects.slice(0, 3);
@@ -97,6 +103,7 @@ module.exports = function home(ctx) {
     body: `<h1 class="visually-hidden">${esc(site.name)}</h1>
 ${pictures}
 ${firm}
+${divider}
 ${statement}
 ${selected}
 ${drawings}`,

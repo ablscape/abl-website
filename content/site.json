@@ -20,22 +20,23 @@
   ],
   "hero": [
     {
-      "project": "montpelier-visitor-arrival",
-      "photo": "01"
-    },
-    {
       "project": "main-street-triangle",
       "photo": "01",
       "focus": "50% 60%"
     },
     {
-      "project": "virginia-horse-center",
+      "project": "montpelier-visitor-arrival",
       "photo": "01"
+    },
+    {
+      "project": "virginia-horse-center",
+      "photo": "01",
+      "focus": "50% 100%"
     },
     {
       "project": "the-seclusion",
       "photo": "02",
-      "focus": "50% 70%"
+      "focus": "50% 62%"
     }
   ],
   "studio": {
