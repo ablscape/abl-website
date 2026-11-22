@@ -61,11 +61,17 @@
       "alt": "Computer rendering of the entrance: a low wall with a sign, flags and a lawn before the wood",
       "caption": "Entrance sign, study",
       "rendering": true
+    },
+    {
+      "file": "08",
+      "alt": "Plan of a garden memorial, alternative C, with paths, planting and the memorial at the center",
+      "caption": "Garden memorial, alternative C, April 2013"
     }
   ],
   "figures": {
     "description": [
       "01",
+      "08",
       "02",
       [
         "04",

@@ -98,6 +98,7 @@ module.exports = function projectPage(ctx, project, next) {
     if (entry.kind === 'plan') return drawingHtml({ ...entry.image, builtPhoto: null });
     if (entry.kind === 'photo') return groupHtml([entry.image]);
     if (entry.kind === 'photos') return groupHtml(entry.images);
+    if (entry.kind === 'small') return `<div class="photo-row photo-small">\n    ${photoFigure(entry.image, '(min-width: 900px) 30vw, 100vw')}\n  </div>`;
     return planPairHtml(entry.plan, entry.built);
   };
   const figuresOf = (key) => (project.figures[key] || []).map(figureHtml);

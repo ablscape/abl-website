@@ -533,6 +533,8 @@ a.travel-mark:hover { color: var(--ink-strong); }
 .photo-one figure { grid-column: 1 / -1; }
 @media (min-width: 56rem) {
   .photo-pair { grid-template-columns: 7fr 5fr; align-items: end; }
+  /* A photograph the story keeps but does not show large ({ "small": "03" } in figures): a third of the width, at the right. */
+  .photo-small figure { width: 34%; margin-left: auto; }
 }
 /* Computer renderings ("rendering": true on a drawing) follow the photographs, smaller than they are: two to a
    line, equal, across the page, so that each is under half the width and no rendering is as wide as a photograph

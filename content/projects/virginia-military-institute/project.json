@@ -71,7 +71,7 @@
       "caption": "Preston Hall, forecourt plan, October 2020"
     },
     {
-      "file": "07",
+      "file": "15",
       "alt": "Hand-colored conceptual plan of a memorial precinct between Old Barracks and Shell Hall: a paved court with a stage, planters, interpretive panels, timeline markers and columnar trees",
       "caption": "Jonathan Daniels Memorial Precinct, conceptual plan, December 2020"
     },
@@ -89,6 +89,16 @@
       "file": "10",
       "alt": "Pencil perspective under a colonnade: two cadets on a ramp, planters of grasses, steps up to a terrace and trees beyond",
       "caption": "Jonathan Daniels Memorial Precinct, perspective of the colonnade"
+    },
+    {
+      "file": "13",
+      "alt": "Section through the VMI tree plan, section B, May 2022: trees along a walk in elevation",
+      "caption": "VMI tree plan, section B, May 2022"
+    },
+    {
+      "file": "14",
+      "alt": "Section through the VMI tree plan, section A, May 2022: trees along the parade ground in elevation",
+      "caption": "VMI tree plan, section A, May 2022"
     }
   ],
   "figures": {
@@ -100,14 +110,16 @@
       ],
       "04",
       {
-        "plan": "07",
+        "plan": "15",
         "built": "11"
       },
       "09",
       "10",
       "06",
       "12",
-      "08"
+      "08",
+      "13",
+      "14"
     ]
   }
 }

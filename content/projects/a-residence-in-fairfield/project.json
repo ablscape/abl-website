@@ -1,0 +1,37 @@
+{
+  "title": "A residence in Fairfield",
+  "location": "Fairfield, Virginia",
+  "client": "",
+  "year": "2015",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 34,
+  "summary": "Two plans for a house in meadows near Fairfield, 2015: lawn and gardens held close to the house, meadow beyond, and the trees that frame them.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "The plan of February 2015, drawn in blue, keeps the cultivated ground close to the house: a lawn, a secret garden and a vegetable garden inside the trees, with meadow around them and the drive from Henry Hill Road. The June plan, in green, carries the idea through with the contours, a hidden garden and the septic field placed."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Blue-pencil plan of a house in meadows with a lawn, a secret garden, a vegetable garden and trees, Henry Hill Road at the right",
+      "caption": "Plan, February 2015"
+    },
+    {
+      "file": "02",
+      "alt": "Green plan of a house in a contoured meadow with a lawn, a hidden garden, trees and the septic field marked",
+      "caption": "Plan, June 2015"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      "02"
+    ]
+  }
+}

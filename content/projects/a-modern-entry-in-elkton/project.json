@@ -1,0 +1,37 @@
+{
+  "title": "A modern entry in Elkton",
+  "location": "Elkton, Virginia",
+  "client": "",
+  "year": "2020",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 39,
+  "summary": "Drawings of June 2020 for the front entry of a modern house in Elkton: clipped hedges and a multi-stem tree in elevation, and a section through the planter wall and steps.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "An elevation of June 2020 shows the front of the house with low clipped hedges to either side of the door, a multi-stem tree and planters on the steps. The section through the entry gives the tall planter wall, precast pavers and stair treads, split-face block to match the foundation and flagstone at the foot."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Front elevation of a flat-roofed modern house with clipped hedges, a multi-stem tree and a figure at the door",
+      "caption": "Front entry elevation, June 2020"
+    },
+    {
+      "file": "02",
+      "alt": "Section through a front entry: a tall planter wall, precast pavers and steps, a figure for scale, with notes",
+      "caption": "Front entry section, June 2020"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      "02"
+    ]
+  }
+}

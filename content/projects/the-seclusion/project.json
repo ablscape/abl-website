@@ -10,11 +10,11 @@
   "featured": false,
   "order": 29,
   "summary": "Landscape architecture for a wedding venue in Rockbridge County: the barn and its terrace, and a stone fire circle set toward the mountains.",
-  "reviewNote": "Text from the old site, which listed the venue under Civic. The year, the firm's scope and the site plan are to come. Two wedding pictures are used because no face shows and they show the terrace and lawn; the other ten are not. Ask the venue for photographs of the grounds without an event.",
+  "reviewNote": "Text from the old site, which listed the venue under Civic. The year, the firm's scope and the site plan are to come. One wedding picture (the ceremony terrace, shown small) is used because no face shows and it shows the terrace and lawn; the other eleven are not, and the firm took off the couple walking to the view. Ask the venue for photographs of the grounds without an event.",
   "description": [
     "Landscape architecture for wedding venue in Rockbridge County, Virginia."
   ],
-  "cover": "01",
+  "cover": "02",
   "photos": [
     {
       "file": "01",
@@ -33,12 +33,6 @@
       "alt": "Ring of Adirondack chairs around a fire pit on a gravel terrace, with a long view to the mountains",
       "caption": "The fire circle",
       "credit": ""
-    },
-    {
-      "file": "04",
-      "alt": "Couple seen from behind walking across the lawn toward the arch and the mountain view",
-      "caption": "Toward the view",
-      "credit": ""
     }
   ],
   "drawings": [],
@@ -47,11 +41,10 @@
   ],
   "figures": {
     "description": [
-      "03",
-      [
-        "02",
-        "04"
-      ]
+      "01",
+      {
+        "small": "03"
+      }
     ]
   }
 }

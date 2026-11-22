@@ -7,6 +7,7 @@
 //   node build.js              build with drafts and gray preview notes (for review)
 //   node build.js --production build exactly what the live site will show
 //   node build.js --portable   build into preview/ with links that work when opened from a folder
+//   node build.js --portable --fewer-sizes   the same with only the 1280 and 1920 copies of each picture (the artifact preview's 512-file cap)
 //   node build.js --no-notes   drafts included, preview notes left out: the pages as the design will look
 //   node build.js --check      print what is still unfinished, without building
 //
@@ -35,6 +36,16 @@ const OUT = path.join(ROOT, portable ? 'preview' : 'dist');
 
 const data = load(ROOT);
 const { site, people } = data;
+
+// The private preview published as an artifact may hold at most 512 files, so with --fewer-sizes each picture
+// keeps only its 1280 and 1920 copies (or its largest copy when it has neither); the live site keeps every size.
+if (args.has('--fewer-sizes')) {
+  data.projects.forEach((p) => p.photos.concat(p.drawings).forEach((image) => {
+    if (!image.variants) return;
+    const kept = image.variants.filter((v) => v.width >= 1000 && v.width <= 1920);
+    image.variants = kept.length ? kept : image.variants.slice(-1);
+  }));
+}
 
 data.warnings.forEach((w) => console.warn(`Note: ${w}`));
 if (data.errors.length) {

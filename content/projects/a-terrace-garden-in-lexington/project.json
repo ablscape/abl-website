@@ -1,0 +1,43 @@
+{
+  "title": "A terrace garden in Lexington",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "2020",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 40,
+  "summary": "Two plans and a section of June 2020 for a small garden behind a house in Lexington: a lawn panel with a paved terrace, or a round terrace among the shrubs.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "Two plans of June 2020 for the garden behind the house. Plan A lays a rectangular lawn panel beside a small paved terrace, hedged and planted around; Plan C makes a round paved terrace with a table at its center among the shrubs. A section through the round terrace shows the table under a tree with the house at its side."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Plan of a small garden with a rectangular lawn panel, a paved terrace, hedges and trees beside a house",
+      "caption": "Plan A, June 2020"
+    },
+    {
+      "file": "02",
+      "alt": "Plan of a small garden with a round paved terrace and a table at its center among shrubs",
+      "caption": "Plan C, June 2020"
+    },
+    {
+      "file": "03",
+      "alt": "Section through a garden terrace with a table and chairs under a tree, the house at the right",
+      "caption": "Section C1, June 2020"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      "02",
+      "03"
+    ]
+  }
+}

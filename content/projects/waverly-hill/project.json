@@ -75,12 +75,6 @@
       "alt": "White picket fence along a lawn, with daylilies and perennials in the bed before it",
       "caption": "Fence and daylilies",
       "credit": ""
-    },
-    {
-      "file": "12",
-      "alt": "Figure seen from behind between dark cedars, looking out over the valley to the mountains",
-      "caption": "The view from the garden",
-      "credit": ""
     }
   ],
   "drawings": [
@@ -112,8 +106,7 @@
       [
         "09",
         "10"
-      ],
-      "12"
+      ]
     ]
   }
 }

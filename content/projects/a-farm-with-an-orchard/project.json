@@ -1,0 +1,27 @@
+{
+  "title": "A farm with an orchard",
+  "location": "Virginia",
+  "client": "",
+  "year": "2016",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 35,
+  "summary": "A plan of May 2016 for a farm: house, barn and orchard set in a meadow cleared from woodland, with the drive winding in from the road.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come. The sheet names a road and a creek but no town or county. \"Virginia\" is assumed for the place; the sheet names none.",
+  "description": [
+    "The plan of May 2016 opens a meadow in the woods for the house, a barn and a small orchard, with the drive winding in from the road past the drain field. Woodland is kept around the clearing and along the creek."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Plan of a farm in a clearing: a house, a barn, an orchard of small trees, a winding drive, woodland and a creek",
+      "caption": "Plan 3B, May 2016"
+    }
+  ],
+  "legacyUrls": []
+}
