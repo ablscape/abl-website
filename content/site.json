@@ -158,20 +158,7 @@
     "asDrawn": true,
     "focus": "50% 70%"
   },
-  "drawings": [
-    {
-      "project": "ellanor-c-lawrence-park",
-      "file": "01"
-    },
-    {
-      "project": "montpelier-visitor-arrival",
-      "file": "05"
-    },
-    {
-      "project": "virginia-tech-war-memorial",
-      "file": "04"
-    }
-  ],
+  "drawings": [],
   "work": {
     "intro": "Campus, civic and preservation projects in Lexington, Rockbridge County and elsewhere in Virginia: built work, shown with the plans and studies that precede it.",
     "introNote": "Drafted by Claude on November 11, 2026. The firm to confirm the wording.",
