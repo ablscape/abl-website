@@ -14,7 +14,7 @@
   "description": [
     "Garden design and construction oversight for defined garden spaces gracing an historic, Italian Renaissance style home. Gardens include hedged front lawn viewed from street and front-porch; shrub-bordered elliptical lawn viewed from living room; and raised planter sun-court viewed from kitchen."
   ],
-  "cover": "01",
+  "cover": "08",
   "photos": [
     {
       "file": "01",
@@ -50,6 +50,12 @@
       "file": "06",
       "alt": "White pergola on brick piers over a gravel walk, with flowering shrubs",
       "caption": "The pergola",
+      "credit": ""
+    },
+    {
+      "file": "08",
+      "alt": "White-columned porch of a town house with a flag, a young tree in the lawn and a brick walk through new beds",
+      "caption": "The house from the street",
       "credit": ""
     }
   ],

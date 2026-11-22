@@ -13,7 +13,7 @@
   "featured": true,
   "order": 1,
   "summary": "The renewal of the square before the old Rockbridge County courthouse: three level terraces, ramps in place of steep steps, and the Veterans Memorial reset in front of the building.",
-  "reviewNote": "Rewritten November 11, 2026 from Main Street Lexington's pages, The News-Gazette and the Rockbridge Report, with the account of Court Day from the firm's meeting that day. The firm to correct it and add its own research and intent. The photograph is a placeholder from the current site; new photography to come.",
+  "reviewNote": "Rewritten November 11, 2026 from Main Street Lexington's pages, The News-Gazette and the Rockbridge Report, with the account of Court Day from the firm's meeting that day. The firm to correct it and add its own research and intent. The photograph is a placeholder from the current site; new photography to come. The dedication photograph (02) is Main Street Lexington's, by October Grace Media, taken from its Court House Square page at the firm's request; it is a 1,024-pixel web copy, and the photographer's permission and a full-size file are to be asked for.",
   "story": {
     "problem": [
       "The square before the old Rockbridge County courthouse stands at the origin of Lexington: the act of 1777 that created the county directed that a town be laid off at the place appointed for holding its court. By 2023, when Main Street Lexington chose the square for renewal, its brick paving had heaved and broken and its changes of level were made by steep steps, so that it could be crossed only with difficulty in a wheelchair or with a stroller. The City's Downtown Enhancement Plan had recommended its renovation."
@@ -35,6 +35,12 @@
       "alt": "White arched doorway of a brick building, with stone steps and clipped boxwoods",
       "caption": "",
       "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "Crowd cutting a blue ribbon on the brick square before the old courthouse, the county seal set in the paving in the foreground",
+      "caption": "The dedication of the square, April 30, 2026.",
+      "credit": "October Grace Media"
     }
   ],
   "legacyUrls": [
@@ -49,5 +55,10 @@
     "https://www.thenews-gazette.com/article/9054,revamping-courthouse-square",
     "https://rockbridgereport.academic.wlu.edu/2026/04/09/lexington-business-owners-hope-courthouse-square-renovations-increase-foot-traffic/",
     "https://rockbridgereport.academic.wlu.edu/2025/02/13/main-street-lexington-seeks-funds-for-1-million-courthouse-square-renovations-after-grant-is-denied/"
-  ]
+  ],
+  "figures": {
+    "result": [
+      "02"
+    ]
+  }
 }

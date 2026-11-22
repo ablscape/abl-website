@@ -20,22 +20,22 @@
   ],
   "hero": [
     {
-      "project": "main-street-triangle",
-      "photo": "02",
-      "focus": "50% 100%"
+      "project": "montpelier-visitor-arrival",
+      "photo": "01"
     },
     {
-      "project": "washington-and-lee-university",
+      "project": "main-street-triangle",
       "photo": "01",
-      "focus": "50% 100%"
+      "focus": "50% 60%"
     },
     {
       "project": "virginia-horse-center",
-      "photo": "02"
+      "photo": "01"
     },
     {
-      "project": "montpelier-visitor-arrival",
-      "photo": "01"
+      "project": "the-seclusion",
+      "photo": "02",
+      "focus": "50% 70%"
     }
   ],
   "studio": {

@@ -10,7 +10,7 @@
   "featured": false,
   "order": 21,
   "summary": "Site plan, approach and pool terrace for a house on a wooded slope in Rockbridge County, drawn in 2012 and built: a gravel court, a stone retaining wall, a pool and spa with a pool house.",
-  "reviewNote": "Drafted from the drawings and photographs; the old site had no page for this project. The year, the client's agreement to show the house, and the brief are to confirm. The text should be the firm's.",
+  "reviewNote": "Drafted from the drawings and photographs; the old site had no page for this project. The year, the client's agreement to show the house, and the brief are to confirm. The text should be the firm's. The planting detail (11) is from the firm's originals folder, 'Masi finished detail'; the plant's name is to come.",
   "description": [
     "A house on a wooded slope in Rockbridge County. ABL drew the site plan and the approach in February 2012 and the pool terrace that March: a gravel court at the head of the drive, a stone retaining wall below the house, and a pool and spa on the terrace, with a pool house and beds of lavender."
   ],
@@ -57,6 +57,12 @@
       "alt": "Corner of the pool with lavender in the bed beside it and a lawn rising behind",
       "caption": "Lavender at the pool",
       "credit": ""
+    },
+    {
+      "file": "11",
+      "alt": "Drift of small violet flowers among grassy leaves beside a clipped shrub",
+      "caption": "In bloom",
+      "credit": ""
     }
   ],
   "drawings": [
@@ -91,7 +97,10 @@
       [
         "02",
         "03"
-      ]
+      ],
+      {
+        "small": "11"
+      }
     ]
   },
   "legacyUrls": []
