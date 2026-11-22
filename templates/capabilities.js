@@ -12,7 +12,7 @@ const { pageHead } = require('./parts');
 // The page listed the projects that show each capability, and closed with the firm's qualifications, until the
 // firm asked for explanations in place of the examples and for the qualifications to stay on the People page.
 module.exports = function capabilities(ctx) {
-  const { site } = ctx;
+  const { site, u } = ctx;
   const c = site.capabilities || {};
   const items = Array.isArray(c.items) ? c.items : [];
 
@@ -29,7 +29,11 @@ module.exports = function capabilities(ctx) {
 </div>` : '';
 
   const paras = Array.isArray(c.intro) ? c.intro : [];
-  const intro = paras.length || c.certification ? `<section class="page-intro">
+  // The firm's section through a modern front entry in Elkton (June 2020) stands in the empty columns beside the
+  // firm's introduction, its ground line resting on the rule beneath, as the firm mocked it up (November 22, 2026).
+  const figure = `<figure class="intro-figure" aria-hidden="true"><img src="${u('/assets/img/entry-section-1280.jpg')}" srcset="${u('/assets/img/entry-section-1280.jpg')} 1280w, ${u('/assets/img/entry-section-1920.jpg')} 1920w" sizes="(min-width: 64rem) 30vw, 60vw" width="2910" height="3203" alt="" loading="lazy"></figure>`;
+  const intro = paras.length || c.certification ? `<section class="page-intro has-figure">
+  ${figure}
   ${paras.length ? `<p class="intro-lead">${esc(paras[0])}</p>` : ''}
   ${paragraphs(paras.slice(1))}
   ${c.certification ? `<p class="intro-note">${esc(c.certification)}</p>` : ''}

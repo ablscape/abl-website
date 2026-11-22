@@ -364,6 +364,7 @@ a.travel-mark:hover { color: var(--ink-strong); }
   .page-statement .statement-inner { padding-bottom: 2rem; }
 }
 @media (max-width: 63.99rem) {
+  .page-intro .intro-figure { display: none; }
   /* Phones and tablets: the text first, then the whole drawing across the page, rising out of it and sinking back. */
   .statement.has-plan { display: flex; flex-direction: column; min-height: 0; }
   .statement-inner { order: 1; padding-block: clamp(2.5rem, 6vw, 4rem) 1.25rem; }
@@ -564,8 +565,8 @@ a.travel-mark:hover { color: var(--ink-strong); }
 .project-next.has-section > a:first-child { max-width: 48%; }
 .foot-section { position: absolute; right: calc(-1 * var(--gutter) - 2rem); /* past the page margin, toward the window's edge, at the firm's word */ top: calc(var(--foot-h) * -0.408); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }  /* the deck on the rule; the nav is exactly as tall as the drawing's fall, so the road meets the footer */
 .foot-section img { display: block; height: 100%; width: auto; }
-.project-next.has-section { justify-content: flex-start; align-items: flex-end; gap: 0.5rem 2.5rem; padding-top: 1.5rem; height: calc(var(--foot-h) * 0.592); }
-.project-next.has-section .all-work { position: relative; z-index: 1; }  /* beside the title, clear of the drawing */  /* under the title, clear of the drawing */
+.project-next.has-section { padding-top: 1.5rem; height: calc(var(--foot-h) * 0.592); }
+.project-next.has-section .all-work { position: relative; z-index: 1; }  /* at the right as on every page; the drawing's sky is empty there */  /* under the title, clear of the drawing */
 body.project-page .site-footer { margin-top: 0; }
 @media (max-width: 40rem) { .foot-section { display: none; } .project-next.has-section { min-height: 0; margin-top: clamp(4rem, 9vw, 8rem); } .project-next.has-section > a:first-child { max-width: none; } }
 
@@ -579,6 +580,11 @@ body.project-page .site-footer { margin-top: 0; }
 @media (min-width: 56rem) {
   .page-intro, .process-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
   .page-intro > *, .process-intro > * { grid-column: 5 / span 8; }
+  /* The Elkton entry section beside the Capabilities introduction: the first four columns, bottom-aligned, its ground
+     line carried down onto the rule that opens the list of capabilities. */
+  .page-intro.has-figure { position: relative; }
+  .page-intro .intro-figure { grid-column: 1 / span 4; grid-row: 1 / span 4; align-self: end; margin: 0 0 calc(-1 * clamp(2.5rem, 6vw, 4.5rem)); }
+  .page-intro .intro-figure img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 }
 
 .people { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
@@ -691,9 +697,21 @@ address a:hover { color: var(--ink-strong); border-bottom-color: var(--ink-stron
 .contact-pointer { max-width: 22rem; margin-top: 2.25rem; font-size: var(--fs-small); color: var(--slate); }
 
 /* The form stands in the text's column with no box around it: its fields are the only frames. */
-.inquiry { max-width: 40rem; }
-.inquiry h2 { margin-bottom: 1.5rem; font-size: var(--fs-medium); font-weight: 400; }
-.inquiry p { margin: 0 0 1.15rem; }
+.inquiry { max-width: 46rem; }
+.inquiry h2 { margin-bottom: 1.1rem; font-size: var(--fs-medium); font-weight: 400; }
+.inquiry p { margin: 0 0 0.9rem; }
+/* Two fields to a line on a computer, so the whole page fits a screen without scrolling (the firm, November 22, 2026):
+   the question "What do you need?" and the button keep the full width. */
+@media (min-width: 64rem) {
+  .inquiry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.1rem; align-items: end; max-width: none; }
+  .inquiry h2, .inquiry p:has(textarea), .trap { grid-column: 1 / -1; }
+  .inquiry p:has(button) { grid-column: 2 / span 2; justify-self: end; }
+  .inquiry textarea { min-height: 6.5rem; }
+  .page-contact .inquiry input, .page-contact .inquiry select, .page-contact .inquiry textarea { padding: 0.5rem 0.65rem; }
+  .page-contact .page-statement .statement-inner { padding-block: clamp(0.75rem, 1.2vw, 1rem) 1.25rem; }
+  .page-contact .head-rule + .contact-grid { margin-top: 1.5rem; }
+  .page-contact .site-footer { margin-top: 2rem; }
+}
 .inquiry label { display: block; margin-bottom: 0.35rem; font-size: var(--fs-small); color: var(--ink-strong); }
 .optional { color: var(--slate); }
 .inquiry input, .inquiry select, .inquiry textarea {

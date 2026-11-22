@@ -12,6 +12,7 @@ module.exports = function contact(ctx) {
   const types = Array.isArray(c.projectTypes) ? c.projectTypes : [];
   return {
     title: 'Contact',
+    bodyClass: 'page-contact',
     description: `Contact ${site.name} at ${site.address.join(', ')}, or send a project inquiry.`,
     body: `${pageHead(ctx, site.contact && site.contact.backdrop, `<div class="page-head">
   <h1>Contact</h1>
@@ -37,7 +38,7 @@ module.exports = function contact(ctx) {
         ${types.map((t) => `<option>${esc(t)}</option>`).join('\n        ')}
       </select></p>
     <p><label for="f-place">Where is it?</label><input id="f-place" name="location" type="text" required></p>
-    <p><label for="f-need">What do you need?</label><textarea id="f-need" name="scope" rows="5" required></textarea></p>
+    <p><label for="f-need">What do you need?</label><textarea id="f-need" name="scope" rows="3" required></textarea></p>
     <p><label for="f-when">When do you hope to start? <span class="optional">optional</span></label><input id="f-when" name="timeline" type="text"></p>
     <p><label for="f-budget">Approximate budget, if known <span class="optional">optional</span></label><input id="f-budget" name="budget" type="text"></p>
     <p><button type="submit">Send inquiry</button></p>
