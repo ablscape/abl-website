@@ -42,8 +42,11 @@ function planBackdrop(ctx, ref, options) {
   if (lift > 1 && lift <= 1.6) vars.push(`--lift: ${lift}`);
   if (place(ref.focus)) vars.push(`--focus: ${ref.focus}`);
   if (place(ref.focusPhone)) vars.push(`--focus-phone: ${ref.focusPhone}`);
-  // The drawing is shown whole, so the page needs its proportions.
-  vars.push(`--ratio: ${item.width} / ${item.height}`);
+  // The drawing is shown whole, so the page needs its proportions. "frame" ("2 / 1") sets wider proportions for
+  // a heading instead, and the drawing is trimmed to them about "focus": for a sheet so much taller than the
+  // others that, shown whole, it reaches too little of the way across the heading.
+  const frame = typeof ref.frame === 'string' && /^\d+(\.\d+)? \/ \d+(\.\d+)?$/.test(ref.frame) ? ref.frame : '';
+  vars.push(`--ratio: ${frame || `${item.width} / ${item.height}`}`);
   const classes = ['statement-plan'];
   if (ref.asDrawn === true) classes.push('as-drawn');
   const lazy = options && options.lazy ? ' loading="lazy"' : '';
