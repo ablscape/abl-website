@@ -37,14 +37,23 @@ module.exports = function work(ctx) {
     <p>${esc(w.intro)}</p>
   </div>` : '';
 
+  // The side-yard section from the Jackson Avenue sheets (February 2019), its house painted out, closes the page:
+  // it stands at the lower right above the green band, its ground resting on the band where the yard is lowest,
+  // and runs off the window's edge, as the hillside section does on a project page. Thomas chose this page for it
+  // on November 22, 2026 ("lets just put it at one, and ill identify other targets"); the file is
+  // static/assets/img/sideyard-section-1700.jpg, multiplied onto the page.
+  const foot = `<figure class="page-foot" aria-hidden="true"><img src="${ctx.u('/assets/img/sideyard-section-1700.jpg')}" width="1700" height="906" alt="" loading="lazy"></figure>`;
+
   return {
     title: 'Work',
     description: `Selected projects by ${site.name}: campus, civic, preservation and residential landscapes.`,
+    bodyClass: 'page-work has-foot',
     body: `${pageHead(ctx, site.work && site.work.backdrop, `<div class="page-head${intro ? ' has-lead' : ''}">
   <h1>Work</h1>
   ${intro}
 </div>`, { figure: true })}
 ${filters}
-${grid}`,
+${grid}
+${foot}`,
   };
 };

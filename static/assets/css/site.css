@@ -612,13 +612,21 @@ a.travel-mark:hover { color: var(--ink-strong); }
 /* The hillside section at the foot of a project page: --foot-h is the drawing's height; the deck the figure stands on is
    40.8 percent down the drawing, so the drawing starts that far above the rule, and its road meets the footer. The
    photographs above sit higher so the house clears them, and a long title wraps in the left half of the page. */
-.project-next.has-section { --foot-h: clamp(9rem, 17vw, 17rem); position: relative; min-height: calc(var(--foot-h) * 0.592); margin-top: calc(clamp(4rem, 9vw, 8rem) + var(--foot-h) * 0.3); }
+.project-next.has-section { --foot-h: clamp(9rem, 17vw, 17rem); position: relative; min-height: calc(var(--foot-h) * 0.592 + 7px); margin-top: calc(clamp(4rem, 9vw, 8rem) + var(--foot-h) * 0.3); }
 .project-next.has-section > a:first-child { max-width: 48%; }
-.foot-section { position: absolute; right: calc(-1 * var(--gutter) - 2rem); /* past the page margin, toward the window's edge, at the firm's word */ top: calc(var(--foot-h) * -0.408 + 7px); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }  /* the deck on the rule; the nav is exactly as tall as the drawing's fall, so the road meets the footer */
+.foot-section { position: absolute; right: calc(-1 * var(--edge) - 2rem); /* past the window's edge by 2rem, at the firm's word ("shift it more to the right"); --edge rather than --gutter so that on a wide screen, where the page box is narrower than the window, the drawing still runs off the window instead of ending mid-page with the car cut */ top: calc(var(--foot-h) * -0.408 + 7px); height: var(--foot-h); margin: 0; pointer-events: none; mix-blend-mode: multiply; }  /* the deck on the rule; the nav is exactly as tall as the drawing's fall, so the road meets the footer */
 .foot-section img { display: block; height: 100%; width: auto; }
-.project-next.has-section { padding-top: 1.5rem; height: calc(var(--foot-h) * 0.592); }
+.project-next.has-section { padding-top: 1.5rem; height: calc(var(--foot-h) * 0.592 + 7px); }  /* the 7 pixels that set the deck on the rule's line, so that the road meets the band's edge instead of sinking 7 pixels into it (Thomas, November 22, 2026: "slightly buried in green") */
 .project-next.has-section .all-work { position: relative; z-index: 1; }  /* at the right as on every page; the drawing's sky is empty there */  /* under the title, clear of the drawing */
 body.project-page .site-footer { margin-top: 0; }
+/* A drawing at the foot of a page that has no "Next project": the side-yard section (Jackson Avenue, February 2019,
+   the house painted out) stands at the lower right above the green band, its ground on the band where the yard is
+   lowest, the drawing running off the window's right edge; the Work page carries it (Thomas, November 22, 2026).
+   The block is as tall as the drawing and holds the band's margin; on a phone it is left out. */
+.page-foot { position: relative; width: 100%; max-width: var(--page); margin: clamp(2rem, 4vw, 3.5rem) auto 0; padding: 0 var(--gutter); height: clamp(11rem, 20vw, 21rem); pointer-events: none; }
+.page-foot img { position: absolute; right: calc(var(--gutter) - var(--edge)); bottom: -1px; height: 100%; width: auto; max-width: none; mix-blend-mode: multiply; }
+body.has-foot .site-footer { margin-top: 0; }
+@media (max-width: 40rem) { .page-foot { display: none; } body.has-foot .site-footer { margin-top: clamp(5rem, 10vw, 9rem); } }
 @media (max-width: 40rem) { .foot-section { display: none; } .project-next.has-section { min-height: 0; margin-top: clamp(4rem, 9vw, 8rem); } .project-next.has-section > a:first-child { max-width: none; } }
 
 /* Capabilities and Process: text in the right-hand columns, under the heading. On Capabilities it is the firm's
