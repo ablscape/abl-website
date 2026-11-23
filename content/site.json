@@ -20,11 +20,6 @@
   ],
   "hero": [
     {
-      "project": "main-street-triangle",
-      "photo": "01",
-      "focus": "50% 60%"
-    },
-    {
       "project": "montpelier-visitor-arrival",
       "photo": "01"
     },
@@ -32,6 +27,11 @@
       "project": "virginia-horse-center",
       "photo": "01",
       "focus": "50% 100%"
+    },
+    {
+      "project": "main-street-triangle",
+      "photo": "01",
+      "focus": "50% 60%"
     },
     {
       "project": "the-seclusion",
@@ -168,5 +168,11 @@
       "file": "05",
       "shift": "3.375rem"
     }
+  },
+  "home": {
+    "projectsLabel": "Projects",
+    "projects": "Courthouse Square and the Main Street triangle in Lexington, Washington and Lee University, Virginia Military Institute, Kendal at Lexington, the Virginia Horse Center, the visitor arrival at James Madison’s Montpelier, the Virginia Tech War Memorial, Oak Grove Cemetery, the Children’s Garden at James Madison University’s Carrier Arboretum, two Fairfax County parks, and houses and farms in Rockbridge County and the Shenandoah Valley.",
+    "projectsLink": "See the work",
+    "projectsNote": "Drafted by Claude on November 22, 2026 from the project pages; the firm to confirm the wording and the places named."
   }
 }

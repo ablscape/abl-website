@@ -1,11 +1,12 @@
 'use strict';
 
-const { esc, picture, liftStyle } = require('../lib/html');
+const { esc, picture, liftStyle, reviewNote } = require('../lib/html');
 const { sectionLabel, planBackdrop } = require('./parts');
 
-// Home: photographs of built work across the whole width of the window, in a low band; a short account of the
-// firm; one of the firm's own plans across the whole width of the window, with the firm's statement set over
-// it; the featured projects; and a row of the firm's drawings.
+// Home: photographs of built work across the whole width of the window, in a low band, each named with a link
+// to its project; one of the firm's own plans across the whole width of the window, with the firm's statement
+// set over it; and, to close, the places the firm has worked, with a link to Work. The account of the firm,
+// the featured projects and the row of drawings have each stood here and come off at the firm's word.
 module.exports = function home(ctx) {
   const { site, projects, u } = ctx;
 
@@ -57,14 +58,11 @@ module.exports = function home(ctx) {
   ${back.credit}
 </section>`;
 
-  // A short account of the firm stands between the photographs and the plan: the first paragraph of the firm's
-  // introduction, which stands whole on the Capabilities page. It carries no label: "The firm", with its short rule,
-  // stood over it until the firm said "i don't like - the firm".
-  const caps = site.capabilities || {};
-  const intro = Array.isArray(caps.intro) && caps.intro.length ? caps.intro[0] : '';
-  const firm = intro ? `<section class="firm" aria-label="About the firm">
-  <p class="firm-text">${esc(intro)}</p>
-</section>` : '';
+  // The first paragraph of the firm's introduction stood between the photographs and the plan until November 22,
+  // 2026, when Thomas chose the page without it ("which do you prefer" - the version that says one thing once): it
+  // said in general terms what the statement over the plan says in the firm's own, and it stands whole on the
+  // Capabilities page. Before that it carried the label "The firm" until the firm said "i don't like - the firm".
+  const firm = '';
   // The hillside section stood here as a divider for an hour on November 22, 2026; the firm then put it at the foot of
   // every project page instead and asked for it to come off the home page.
 
@@ -72,6 +70,22 @@ module.exports = function home(ctx) {
   // opening tab of Work ("maybe that's where we put selected work and move it from the homepage"): the same five
   // pictures on both pages weakened both. The home page ends at the plan while the drawings row is empty.
   const selected = '';
+
+  // The close of the page: the places the firm has worked, in a sentence drawn from the project pages, on the
+  // grid the other pages use (a pencil rule, a small-capitals label in the first four columns, the text from the
+  // fifth), ending in a link that opens Work on its Selected tab. Thomas chose it on November 22, 2026 as the
+  // page's close once Selected work had moved to Work; the wording is the firm's to confirm (home.projectsNote).
+  const home = site.home || {};
+  const close = home.projects ? `<section class="home-close" aria-label="${esc(home.projectsLabel || 'Projects')}">
+  <div class="close-rule" aria-hidden="true"></div>
+  <div class="close-grid">
+    <span class="close-label">${esc(home.projectsLabel || 'Projects')}</span>
+    <div>
+      ${reviewNote(ctx, home.projectsNote)}
+      <p class="close-text">${esc(home.projects)} <a class="text-link" href="${u('/work/')}">${esc(home.projectsLink || 'See the work')}</a></p>
+    </div>
+  </div>
+</section>` : '';
 
   // The firm's own plans and sketches, each named by its project alone: the firm asked for the kind of drawing
   // ("Plan of the entrance") to be left out, and for the drawings and their names not to be links.
@@ -101,6 +115,7 @@ ${pictures}
 ${firm}
 ${statement}
 ${selected}
-${drawings}`,
+${drawings}
+${close}`,
   };
 };

@@ -297,6 +297,9 @@ a.travel-mark:hover { color: var(--ink-strong); }
 /* The statement is set at the size of an opening paragraph: the firm found it too large over its plan at the
    size of a title ("make the words smaller so that it goes better with the page"). */
 .statement-text { max-width: 26em; margin: 0; font-size: var(--fs-medium); font-weight: 300; line-height: 1.42; color: var(--ink-strong); }
+/* On the home page the statement is the one sentence on the page, so it is set in the regular weight: at light
+   weight over the lightened plan it read as a caption (Thomas chose the heavier setting on November 22, 2026). */
+.home-statement .statement-text { font-weight: 400; }
 .statement-credit { position: absolute; left: var(--edge); bottom: 1.4rem; margin: 0; font-size: var(--fs-small); line-height: 1.3; text-align: left; color: var(--slate); }
 @media (min-width: 64rem) {
   .statement-inner, .statement-credit { z-index: 3; }
@@ -336,7 +339,7 @@ a.travel-mark:hover { color: var(--ink-strong); }
   .home-statement .statement-plan { left: 0; right: 0; width: min(100%, var(--plan-w, 1280px)); max-width: none; margin-inline: auto; aspect-ratio: auto; }
   .home-statement .statement-plan::after {
     background:
-      radial-gradient(ellipse 60% 44% at 20% 30%, rgb(var(--paper-rgb) / 0.86) 0%, rgb(var(--paper-rgb) / 0.8) 52%, rgb(var(--paper-rgb) / 0.4) 76%, rgb(var(--paper-rgb) / 0) 100%),
+      radial-gradient(ellipse 62% 46% at 20% 30%, rgb(var(--paper-rgb) / 0.93) 0%, rgb(var(--paper-rgb) / 0.88) 52%, rgb(var(--paper-rgb) / 0.45) 76%, rgb(var(--paper-rgb) / 0) 100%),
       linear-gradient(90deg, var(--paper) 0%, rgb(var(--paper-rgb) / 0) 7%, rgb(var(--paper-rgb) / 0) 93%, var(--paper) 100%),
       linear-gradient(180deg, var(--paper) 0%, rgb(var(--paper-rgb) / 0) 12%, rgb(var(--paper-rgb) / 0) 87%, var(--paper) calc(100% - 1rem));
   }
@@ -390,7 +393,21 @@ a.travel-mark:hover { color: var(--ink-strong); }
    page that did not "look like a main page". The account stood at the foot of the home page until round 20,
    where the firm found it hidden, beside the plan in rounds 20 and 21, where the firm wanted the statement
    instead, and under the statement in round 22; in round 23 the firm asked for it above the plan. */
-.firm { padding-top: clamp(1.75rem, 3.2vw, 3rem); text-align: center; }  /* closer under the photographs: the firm asked for the paragraph "up a little", November 22, 2026 */
+.firm { padding-top: clamp(1.75rem, 3.2vw, 3rem); text-align: center; }  /* closer under the photographs: the firm asked for the paragraph "up a little", November 22, 2026; the paragraph came off the page later that day, and the rules stay should it return */
+/* The close of the home page: the places the firm has worked, on the grid the other pages use. A pencil rule
+   across the page's margins, the label in the first four columns, the sentence from the fifth, ending in the
+   link to Work. On a phone the label stands over the sentence. */
+.home-close { max-width: var(--page); margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; padding: 0 var(--gutter); }
+.home-close .close-rule { height: 14px; background-image: url(../img/pencil-rule.png); background-repeat: repeat-x; background-position: left center; background-size: auto 14px; }
+.home-close .close-grid { padding-top: 1.6rem; }
+.home-close .close-label { display: block; margin: 0 0 0.8rem; color: var(--slate); font-size: var(--fs-small); font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+.home-close .close-text { max-width: 31em; margin: 0; font-size: var(--fs-medium); font-weight: 300; line-height: 1.42; color: var(--ink-strong); }
+.home-close .close-text a { white-space: nowrap; }
+@media (min-width: 64rem) {
+  .home-close .close-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .home-close .close-label { grid-column: 1 / span 4; margin: 0.35rem 0 0; }
+  .home-close .close-grid > div { grid-column: 5 / span 8; }
+}
 .firm-text { max-width: 34em; margin: 0 auto; font-size: var(--fs-medium); font-weight: 300; line-height: 1.45; color: var(--ink-strong); text-wrap: balance; }
 
 /* Selected work on the home page is listed as the Work page lists every project, two to a line, but inside the
