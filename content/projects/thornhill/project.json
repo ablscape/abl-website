@@ -50,5 +50,17 @@
   "drawings": [],
   "legacyUrls": [
     "thornhill.html"
-  ]
+  ],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "05"
+      ],
+      [
+        "03",
+        "04"
+      ]
+    ]
+  }
 }

@@ -38,5 +38,13 @@
   "drawings": [],
   "legacyUrls": [
     "woodlandresidence.html"
-  ]
+  ],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03"
+      ]
+    ]
+  }
 }

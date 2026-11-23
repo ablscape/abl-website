@@ -56,5 +56,18 @@
       "alt": "Concept plan of a triangular island between Jefferson Street and North Main Street, planted at its wide end, with a street section beneath showing the raised planting bed between two lanes",
       "caption": "Gateway Triangle, concept plan and section, February 2020"
     }
-  ]
+  ],
+  "figures": {
+    "description": [
+      "06",
+      [
+        "02",
+        "03"
+      ],
+      [
+        "04",
+        "05"
+      ]
+    ]
+  }
 }

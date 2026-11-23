@@ -44,5 +44,14 @@
   ],
   "legacyUrls": [
     "greenspring.html"
-  ]
+  ],
+  "figures": {
+    "description": [
+      "01",
+      [
+        "04",
+        "05"
+      ]
+    ]
+  }
 }

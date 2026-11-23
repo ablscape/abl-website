@@ -335,8 +335,12 @@ a.travel-mark:hover { color: var(--ink-strong); }
      sides and foot, so that it has no edge. The statement stands over the plan's open ground, clear of the
      theater and its parking, which are the subject of the drawing. */
   .home-statement { margin-top: clamp(1.5rem, 3vw, 3rem); }
-  .home-statement.has-plan { min-height: min(calc(min(100vw, var(--plan-w, 1280px)) / (var(--plan-ratio, 2 / 1))), 90vh); }
-  .home-statement .statement-plan { left: 0; right: 0; width: min(100%, var(--plan-w, 1280px)); max-width: none; margin-inline: auto; aspect-ratio: auto; }
+  /* The plan is also kept to 78 percent of the window and 1,200 pixels at most (--plan-cap), so that a 2,621-pixel
+     file is never stretched past its pixels on a Retina screen: shown across a 1440 window it was "burry"
+     (Thomas, November 22, 2026). The statement and the credit keep to the plan's edges. */
+  .home-statement { --plan-cap: min(78vw, 1200px); }
+  .home-statement.has-plan { min-height: min(calc(min(100vw, var(--plan-w, 1280px), var(--plan-cap)) / (var(--plan-ratio, 2 / 1))), 90vh); }
+  .home-statement .statement-plan { left: 0; right: 0; width: min(100%, var(--plan-w, 1280px), var(--plan-cap)); max-width: none; margin-inline: auto; aspect-ratio: auto; }
   .home-statement .statement-plan::after {
     background:
       radial-gradient(ellipse 62% 46% at 20% 30%, rgb(var(--paper-rgb) / 0.93) 0%, rgb(var(--paper-rgb) / 0.88) 52%, rgb(var(--paper-rgb) / 0.45) 76%, rgb(var(--paper-rgb) / 0) 100%),
@@ -346,8 +350,8 @@ a.travel-mark:hover { color: var(--ink-strong); }
   .home-statement.has-plan { align-items: start; }
   /* The words and the credit keep to the plan: the text's block is no wider than the plan, so the statement
      starts inside the plan's left edge, and the credit stands at the plan's right edge, however wide the window. */
-  .home-statement .statement-inner { max-width: min(var(--page), var(--plan-w, 1280px)); padding-block: clamp(2.5rem, 5vw, 4.5rem) 0; }
-  .home-statement .statement-credit { right: max(clamp(1rem, 1.8vw, 2rem), calc((100% - min(100%, var(--plan-w, 1280px))) / 2 + 1.25rem)); }
+  .home-statement .statement-inner { max-width: min(var(--page), var(--plan-w, 1280px), var(--plan-cap)); padding-block: clamp(2.5rem, 5vw, 4.5rem) 0; }
+  .home-statement .statement-credit { right: max(clamp(1rem, 1.8vw, 2rem), calc((100% - min(100%, var(--plan-w, 1280px), var(--plan-cap))) / 2 + 1.25rem)); }
   .home-statement .statement-text { max-width: min(24em, 46vw); }
   /* Where words lie over the faded side of a drawing they clear it around themselves, with no box. */
   .statement.has-plan :is(.statement-text, h1, .page-lead p) { text-shadow: var(--haze-text); }
@@ -555,11 +559,26 @@ a.travel-mark:hover { color: var(--ink-strong); }
 .photo-row img { width: 100%; }
 .photo-row figure { margin: 0; }
 .photo-one figure { grid-column: 1 / -1; }
+/* The scale of the pictures on a project page (Thomas, November 22, 2026: "the full size of the sketches and how
+   far the photos sometimes go. something feels off"). Every picture ran the full width of the text, whatever it
+   was, each nearly a window tall. Now the lead has the full width by right; a photograph named alone stands alone
+   but no taller than about three quarters of the window, so a tall one grows narrower instead of running past the
+   fold; a plan sheet alone is allowed a little more, since the drawing is the content; pairs (7 to 5) and rows of
+   three carry the supporting photographs and the sheets whose drawing is small on the paper. On a phone every
+   picture runs the full width, as before. */
 @media (min-width: 56rem) {
+  /* The frame is given the width at which the picture reaches the cap (its proportions come as --w and --h), so
+     that the picture has its size before it loads; an image sized by its natural size alone has none until then,
+     and a lazy image with no size is never asked for. */
+  .photo-one figure { width: min(100%, calc(76vh * var(--w, 3) / var(--h, 2))); margin-inline: auto; }
+  .project-body > .plan:not(.plan-pair) .frame { width: min(100%, calc(84vh * var(--w, 3) / var(--h, 2))); margin-inline: auto; }
   .photo-pair { grid-template-columns: 7fr 5fr; align-items: end; }
+  .photo-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .photo-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
   /* A photograph the story keeps but does not show large ({ "small": "03" } in figures): a third of the width, at the right. */
   .photo-small figure { width: 34%; margin-left: auto; }
 }
+.sheet-row .plan { margin: 0; }
 /* Computer renderings ("rendering": true on a drawing) follow the photographs, smaller than they are: two to a
    line, equal, across the page, so that each is under half the width and no rendering is as wide as a photograph
    shown alone or as the larger of a pair. The firm asked that photographs of built work be more prominent than

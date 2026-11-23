@@ -36,8 +36,10 @@
   "legacyUrls": [],
   "figures": {
     "description": [
-      "02",
-      "03"
+      [
+        "02",
+        "03"
+      ]
     ]
   }
 }

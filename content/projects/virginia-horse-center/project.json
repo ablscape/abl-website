@@ -62,5 +62,15 @@
   ],
   "legacyUrls": [
     "vhc.html"
-  ]
+  ],
+  "figures": {
+    "description": [
+      "07",
+      [
+        "01",
+        "02"
+      ],
+      "03"
+    ]
+  }
 }

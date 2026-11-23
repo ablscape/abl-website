@@ -46,5 +46,14 @@
   ],
   "legacyUrls": [
     "sjcexpansion.html"
-  ]
+  ],
+  "figures": {
+    "description": [
+      [
+        "01",
+        "02",
+        "03"
+      ]
+    ]
+  }
 }

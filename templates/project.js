@@ -1,6 +1,6 @@
 'use strict';
 
-const { esc, paragraphs, picture, toCome, reviewNote, liftStyle } = require('../lib/html');
+const { esc, paragraphs, picture, toCome, reviewNote, liftStyle, frameStyle } = require('../lib/html');
 const { STORY_PARTS } = require('../lib/content');
 
 // One project page: the lead image; the title and summary across the page; the facts and the first part of the
@@ -41,28 +41,38 @@ module.exports = function projectPage(ctx, project, next) {
     return text ? `<figcaption>${text}</figcaption>` : '';
   };
 
-  const photoFigure = (photo, sizes) => `<figure>
+  const photoFigure = (photo, sizes) => `<figure${frameStyle(photo)}>
       <div class="frame" data-photo>${picture(ctx, project, photo, { sizes })}</div>
       ${caption(photo)}
     </figure>`;
 
-  // Photographs other than the lead, dealt out as one wide, then a pair, then one wide.
+  // Photographs other than the lead that "figures" does not place are dealt out in pairs, a last odd one alone.
+  // The scale of the page (November 22, 2026): the lead has the full width by right; a picture named alone in
+  // "figures" stands alone, no taller than about three quarters of the window; pairs and rows of three carry the
+  // supporting pictures and the sheets whose drawing is small on the paper.
   const cover = project.coverPhoto;
   const paired = project.drawings.map((d) => d.builtPhoto).filter(Boolean);
   const rest = project.photos.filter((photo) => photo !== cover && !paired.includes(photo) && !project.placed.has(photo));
   const groups = [];
-  for (let i = 0; i < rest.length;) {
-    if (groups.length % 2 === 0 || i === rest.length - 1) { groups.push(rest.slice(i, i + 1)); i += 1; }
-    else { groups.push(rest.slice(i, i + 2)); i += 2; }
-  }
-  const groupHtml = (group) => group.length === 1
-    ? `<div class="photo-row photo-one">\n    ${photoFigure(group[0], '(min-width: 1500px) 1400px, 100vw')}\n  </div>`
-    : `<div class="photo-row photo-pair">\n    ${group.map((p, i) => photoFigure(p, i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 42vw, 100vw')).join('\n    ')}\n  </div>`;
+  for (let i = 0; i < rest.length; i += 2) groups.push(rest.slice(i, i + 2));
+  const sheetFigure = (d, sizes) => `<figure class="plan">
+      <div class="frame" data-sheet${liftStyle(d)}>${picture(ctx, project, d, { sizes })}</div>
+      ${caption(d)}
+    </figure>`;
+  const groupHtml = (group) => {
+    if (group.length === 1) return `<div class="photo-row photo-one">\n    ${photoFigure(group[0], '(min-width: 1500px) 1400px, 100vw')}\n  </div>`;
+    const sheets = group.every((image) => image.isDrawing);
+    const photos = group.every((image) => !image.isDrawing);
+    const cls = group.length === 3 ? 'photo-trio' : photos ? 'photo-pair' : 'photo-halves';
+    const sizesOf = (i) => (group.length === 3 ? '(min-width: 900px) 32vw, 100vw'
+      : cls === 'photo-pair' ? (i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 42vw, 100vw') : '(min-width: 900px) 48vw, 100vw');
+    return `<div class="photo-row ${cls}${sheets ? ' sheet-row' : ''}">\n    ${group.map((image, i) => (image.isDrawing ? sheetFigure(image, sizesOf(i)) : photoFigure(image, sizesOf(i)))).join('\n    ')}\n  </div>`;
+  };
 
   const drawingHtml = (d) => {
     if (!d.builtPhoto) {
       return `<figure class="plan">
-      <div class="frame" data-sheet${liftStyle(d)}>${picture(ctx, project, d, { sizes: '(min-width: 1100px) 1100px, 100vw' })}</div>
+      <div class="frame" data-sheet${frameStyle(d)}>${picture(ctx, project, d, { sizes: '(min-width: 1100px) 1100px, 100vw' })}</div>
       ${caption(d)}
     </figure>`;
     }

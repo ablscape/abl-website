@@ -43,5 +43,14 @@
   ],
   "legacyUrls": [
     "wlu.html"
-  ]
+  ],
+  "figures": {
+    "description": [
+      "01",
+      [
+        "02",
+        "04"
+      ]
+    ]
+  }
 }
