@@ -114,10 +114,22 @@
     var timer = null;
     var paused = still;
 
+    var caption = hero.querySelector('[data-hero-caption]');
+    var name = function () {
+      if (!caption) return;
+      var slide = slides[index];
+      caption.textContent = slide.getAttribute('data-title') || '';
+      caption.setAttribute('href', slide.getAttribute('data-href') || caption.getAttribute('href'));
+    };
     var show = function (next) {
       slides[index].classList.remove('is-active');
       index = next % slides.length;
       slides[index].classList.add('is-active');
+      // The project's name fades out, changes and fades back while the photographs cross.
+      if (caption) {
+        caption.classList.add('is-changing');
+        window.setTimeout(function () { name(); caption.classList.remove('is-changing'); }, 500);
+      }
     };
     var start = function () {
       if (timer || paused || slides.length < 2) return;
@@ -145,15 +157,21 @@
     }
   }
 
-  // Work: one row of buttons narrows the list.
+  // Work: one row of buttons narrows the list. A button names a type, or a tag a project carries in data-tags
+  // ("selected" for the projects the firm features); "all" would show everything.
   var grid = document.querySelector('[data-project-grid]');
   var bar = document.querySelector('[data-filters]');
   if (grid && bar) {
     var buttons = bar.querySelectorAll('[data-filter]');
     var items = grid.querySelectorAll('[data-type]');
+    var matches = function (item, filter) {
+      if (filter === 'all' || item.getAttribute('data-type') === filter) return true;
+      var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
+      return tags.indexOf(filter) !== -1;
+    };
     var apply = function (filter) {
       each(items, function (item) {
-        var match = filter === 'all' || item.getAttribute('data-type') === filter;
+        var match = matches(item, filter);
         item.hidden = !match;
         if (match) item.classList.add('is-in');
       });
@@ -183,7 +201,7 @@
       button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === first));
     });
     each(items, function (item) {
-      item.hidden = !(first === 'all' || item.getAttribute('data-type') === first);
+      item.hidden = !matches(item, first);
     });
   }
 

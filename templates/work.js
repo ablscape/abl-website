@@ -5,21 +5,28 @@ const { esc, reviewNote } = require('../lib/html');
 const { projectCard, pageHead } = require('./parts');
 
 // Work: every project, two to a line inside the page's margins: the picture and, beneath it, the kind of
-// project, its name and its place. One row of buttons narrows the list: all, then each type.
+// project, its name and its place. One row of buttons narrows the list. The page opens on Selected, the
+// projects the firm marks "featured" (they stood on the home page as "Selected work" until November 22, 2026,
+// when Thomas moved them here: "under work the all is too much"); then one button for each type. There is no
+// All: forty-nine projects at once, twenty-nine of them houses, buried the institutional work. A Master plans
+// button was mocked and held back until the firm says which projects were master plans; four on record is
+// too few for a tab. Without scripts the whole list shows and the buttons stay hidden.
 module.exports = function work(ctx) {
   const { projects, site } = ctx;
   const types = TYPES.filter((type) => projects.some((p) => p.type === type));
-  const defaultFilter = 'all';
+  const selected = projects.filter((p) => p.featured);
+  const defaultFilter = selected.length ? 'selected' : types[0] || 'all';
 
-  const buttons = [['all', 'All']];
+  const buttons = [];
+  if (selected.length) buttons.push(['selected', 'Selected']);
   types.forEach((type) => buttons.push([type, type]));
 
-  const filters = buttons.length > 2 ? `<div class="filters" data-filters hidden>
+  const filters = buttons.length > 1 ? `<div class="filters" data-filters hidden>
   ${buttons.map(([value, label]) => `<button type="button" data-filter="${value}" aria-pressed="false">${label}</button>`).join('\n  ')}
 </div>` : '';
 
   const grid = projects.length ? `<ul class="project-grid project-list" data-project-grid data-default="${defaultFilter}">
-  ${projects.map((p) => `<li data-type="${p.type}">
+  ${projects.map((p) => `<li data-type="${p.type}"${p.featured ? ' data-tags="selected"' : ''}>
     ${projectCard(ctx, p, '(min-width: 1500px) 700px, (min-width: 768px) 48vw, 92vw')}
   </li>`).join('\n  ')}
 </ul>` : '<p class="empty">Project pages are on their way.</p>';

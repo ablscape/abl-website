@@ -1,7 +1,7 @@
 'use strict';
 
 const { esc, picture, liftStyle } = require('../lib/html');
-const { projectCard, sectionLabel, planBackdrop } = require('./parts');
+const { sectionLabel, planBackdrop } = require('./parts');
 
 // Home: photographs of built work across the whole width of the window, in a low band; a short account of the
 // firm; one of the firm's own plans across the whole width of the window, with the firm's statement set over
@@ -19,14 +19,19 @@ module.exports = function home(ctx) {
 
   // The photographs across the top. The band is lower than the photographs are, so each is trimmed a little at its
   // head and foot; a slide in site.json may say where its subject sits, as "focus": "50% 100%". Nothing is written
-  // beneath them: the line that named the project and its place came off at the firm's word. The photographs stop
-  // while the pointer rests on them, and a Pause button, shown only to a keyboard, stands in their corner.
+  // beneath them: the line that named the project and its place came off at the firm's word. Each photograph
+  // is named at the lower right, where the name of the project on show is a link to its page (one link, swapped by
+  // the script as the photographs change; without scripts it names the first): the home page's Selected work moved
+  // to Work on November 22, 2026, and the photographs are the home page's one door into the work.
+  // The photographs stop while the pointer rests on them, and a Pause button, shown only to a keyboard, stands
+  // in their corner.
   const place = (v) => (typeof v === 'string' && /^\d{1,3}% \d{1,3}%$/.test(v) ? v : '');
   let pictures = '';
   if (slides.length) {
-    const frames = slides.map((s, i) => `<div class="hero-slide${i === 0 ? ' is-active' : ''}"${place(s.focus) ? ` style="--focus: ${s.focus}"` : ''}>
+    const frames = slides.map((s, i) => `<div class="hero-slide${i === 0 ? ' is-active' : ''}"${place(s.focus) ? ` style="--focus: ${s.focus}"` : ''} data-title="${esc(s.project.title)}" data-href="${u(`/work/${s.project.slug}/`)}">
       ${picture(ctx, s.project, s.photo, { sizes: '100vw', lazy: i > 0 })}
     </div>`).join('\n    ');
+    const caption = `<a class="hero-caption" href="${u(`/work/${slides[0].project.slug}/`)}" data-hero-caption>${esc(slides[0].project.title)}</a>`;
     // The firm's name and its town stand over the photographs, in white at the lower left, as the opening of the
     // site: with the photographs alone the firm found that the page "just doesn't look like a home page", and it
     // wanted the statement kept over the plan below. The town is the last line of the address, without its ZIP code.
@@ -35,7 +40,7 @@ module.exports = function home(ctx) {
   <div class="hero-frame" data-photo>
     ${frames}
     <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-words"><p class="hero-title">${esc(site.name)}</p>${town ? `<p class="hero-place">${esc(town)}</p>` : ''}</div>
+    <div class="hero-words"><div class="hero-name"><p class="hero-title">${esc(site.name)}</p>${town ? `<p class="hero-place">${esc(town)}</p>` : ''}</div>${caption}</div>
   </div>
   <button class="hero-toggle" type="button" data-hero-toggle hidden>Pause</button>
 </section>`;
@@ -63,15 +68,10 @@ module.exports = function home(ctx) {
   // The hillside section stood here as a divider for an hour on November 22, 2026; the firm then put it at the foot of
   // every project page instead and asked for it to come off the home page.
 
-  const featured = projects.filter((p) => p.featured);
-  const shown = featured.length ? featured : projects.slice(0, 3);
-  const selected = shown.length ? `<section class="selected">
-  ${sectionLabel('Selected work')}
-  <ul class="project-list">
-    ${shown.map((p) => `<li>${projectCard(ctx, p, '(min-width: 1500px) 680px, (min-width: 768px) 46vw, 92vw')}</li>`).join('\n    ')}
-  </ul>
-  <p class="more"><a class="text-link" href="${u('/work/')}">All work</a></p>
-</section>` : '';
+  // The featured projects stood here as "Selected work" until November 22, 2026, when Thomas moved them to the
+  // opening tab of Work ("maybe that's where we put selected work and move it from the homepage"): the same five
+  // pictures on both pages weakened both. The home page ends at the plan while the drawings row is empty.
+  const selected = '';
 
   // The firm's own plans and sketches, each named by its project alone: the firm asked for the kind of drawing
   // ("Plan of the entrance") to be left out, and for the drawings and their names not to be links.
