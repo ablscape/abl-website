@@ -732,16 +732,19 @@ address a:hover { color: var(--ink-strong); border-bottom-color: var(--ink-stron
 .inquiry p:last-child { margin-bottom: 0; }
 .trap { position: absolute; left: -999rem; }
 
-/* Footer: a low band at the foot of every page in the green of the logo's "abl", with the essentials in white:
-   the "abl" at the left and, from the fifth column, the firm's name and address and its telephone and emails.
-   No picture, and no links to the pages, which repeated the header: in round 23 the firm asked for something to
-   come off the footer and for the band to be made smaller, everything was taken off, and the firm then said it
-   wanted the essentials kept. The green is a middle tone, so the words are full white and a weight heavier
-   than running text. */
-.site-footer { margin-top: clamp(5rem, 10vw, 9rem); background: var(--sage); color: #fff; font-size: var(--fs-small); font-weight: 500; line-height: 1.6; }
+/* Footer: a low band at the foot of every page in the green of the logo's "abl", laid out the way the foot of
+   one of the firm's sheets is: the "abl" at the lower left, and at the lower right a title block, two ruled
+   compartments with a small-capitals label over each entry, holding the firm's name and address and its
+   telephone. Thomas chose this over a block of compartments across the whole band (November 22, 2026); a
+   drawing title, location, date and sheet number were mocked and dropped, because they repeated the page's
+   own heading. The emails stay on People and Contact; they return as lines under the telephone once the firm
+   gives a third address. The rules are white at less than half strength, as the compartment lines on a sheet
+   are lighter than its lettering; the green is a middle tone, so the words are full white and a weight heavier
+   than running text. No links to the pages, which repeated the header. */
+.site-footer { margin-top: clamp(5rem, 10vw, 9rem); background: var(--sage); color: #fff; font-size: var(--fs-small); font-weight: 500; line-height: 1.5; }
 .footer-inner {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem var(--col-gap);
-  max-width: var(--page); margin: 0 auto; padding: clamp(2rem, 3vw, 2.75rem) var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem var(--col-gap);
+  max-width: var(--page); margin: 0 auto; padding: clamp(1.4rem, 2.4vw, 2rem) var(--gutter);
 }
 .site-footer p { margin: 0; }
 .site-footer a { border-bottom: 1px solid transparent; }
@@ -749,12 +752,14 @@ address a:hover { color: var(--ink-strong); border-bottom-color: var(--ink-stron
 .footer-mark, .footer-mark:hover { display: block; width: 4.75rem; color: #fff; border-bottom: 0; }
 .footer-mark:hover { opacity: 0.85; }
 .footer-mark svg { display: block; width: 100%; height: auto; fill: currentColor; }
-.footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1.25rem var(--col-gap); }
-.footer-name { font-weight: 600; }
-@media (min-width: 56rem) {
-  .footer-inner { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .footer-mark { grid-column: 1 / span 4; }
-  .footer-cols { grid-column: 5 / span 8; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 44rem; }
+.footer-block { display: grid; grid-template-columns: minmax(17rem, auto) minmax(11rem, auto); border: 1px solid rgb(255 255 255 / 0.45); }
+.footer-block > div { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.8rem 1.1rem 0.9rem; }
+.footer-block > div + div { border-left: 1px solid rgb(255 255 255 / 0.45); }
+.block-label { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(255 255 255 / 0.75); }
+.block-value { line-height: 1.45; }
+@media (max-width: 40rem) {
+  .footer-block { grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .footer-block > div + div { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.45); }
 }
 
 /* Pictures and passages fade in as they come into view. Without scripts everything simply shows.

@@ -17,10 +17,12 @@ function telHref(phone) {
 
 // The frame around every page: head, the header with the links at the left and the logo at the right,
 // the "abl" mark that travels with the page once the header has scrolled away, and the footer, a low band of
-// the logo's green that carries the essentials: the "abl", the firm's name and address, its telephone and its
-// emails. The five links stood there too until the firm asked for a smaller footer with the essentials alone;
-// they are in the header. The footer is marked the way a photograph is, so that the mark and the returning
-// links turn white wherever they pass over it.
+// the logo's green laid out like the foot of one of the firm's sheets: the "abl" at the lower left and a title
+// block at the lower right, two ruled compartments with a small-capitals label over each, holding the firm's
+// name and address and its telephone (the emails stay on People and Contact until the firm supplies a third
+// address). The five links stood there too until the firm asked for a smaller footer with the essentials
+// alone; they are in the header. The footer is marked the way a photograph is, so that the mark and the
+// returning links turn white wherever they pass over it.
 module.exports = function layout(ctx, page) {
   const { site, u } = ctx;
   const title = page.title ? `${page.title} | ${site.name}` : site.name;
@@ -94,9 +96,9 @@ ${page.body}
 <footer class="site-footer" data-photo>
   <div class="footer-inner">
     <a class="footer-mark" href="${u('/')}" aria-label="${esc(site.name)}, home">${markSvg()}</a>
-    <div class="footer-cols">
-      <p><span class="footer-name">${esc(site.name)}</span><br>${site.address.map(esc).join('<br>')}</p>
-      <p><a href="${telHref(site.phone)}">${esc(site.phone)}</a>${site.emails.map((e) => `<br><a href="mailto:${esc(e.address)}">${esc(e.address)}</a>`).join('')}</p>
+    <div class="footer-block">
+      <div><span class="block-label">Landscape architects</span><p class="block-value">${esc(site.name)}<br>${site.address.map(esc).join('<br>')}</p></div>
+      <div><span class="block-label">Telephone</span><p class="block-value"><a href="${telHref(site.phone)}">${esc(site.phone)}</a></p></div>
     </div>
   </div>
 </footer>
