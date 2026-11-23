@@ -49,7 +49,7 @@ module.exports = function contact(ctx) {
     <p><label for="f-budget">Approximate budget, if known <span class="optional">optional</span></label><input id="f-budget" name="budget" type="text"></p>
     <p><button type="submit">Send inquiry</button></p>
   </form>
-</div>
-${foot}`,
+</div>`,
+    foot,
   };
 };

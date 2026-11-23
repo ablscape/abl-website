@@ -53,7 +53,7 @@ module.exports = function work(ctx) {
   ${intro}
 </div>`, { figure: true })}
 ${filters}
-${grid}
-${foot}`,
+${grid}`,
+    foot,
   };
 };

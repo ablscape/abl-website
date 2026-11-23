@@ -75,7 +75,7 @@ ${intro}
 <div class="parts">
 ${blocks.join('\n')}
 ${certification}
-</div>
-${foot}`,
+</div>`,
+    foot,
   };
 };

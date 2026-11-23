@@ -93,7 +93,7 @@ ${ctx.showNotes ? '<p class="preview-bar">Preview build. Gray notes mark text an
 <main id="main">
 ${page.body}
 </main>
-<footer class="site-footer" data-photo>
+${page.foot ? `${page.foot}\n` : ''}<footer class="site-footer" data-photo>
   <div class="footer-inner">
     <a class="footer-mark" href="${u('/')}" aria-label="${esc(site.name)}, home">${markSvg()}</a>
     <div class="footer-block">

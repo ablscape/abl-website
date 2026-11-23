@@ -50,7 +50,7 @@ module.exports = function studio(ctx) {
 </div>`)}
 <section class="people">
   ${people.map((p) => person(ctx, p)).join('\n  ')}
-</section>
-${foot}`,
+</section>`,
+    foot,
   };
 };
