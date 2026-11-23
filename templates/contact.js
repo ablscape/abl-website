@@ -10,9 +10,15 @@ module.exports = function contact(ctx) {
   const { site, u } = ctx;
   const c = site.contact;
   const types = Array.isArray(c.projectTypes) ? c.projectTypes : [];
+  // The raised planting bed from the Gateway Triangle concept sheet (February 2020), cut from the full scan so that the
+  // flowers and the lettering "LEXINGTON, EST. 1778" are sharp, stands on the band at the right, over the firm's block:
+  // the town's welcome above the firm's address (Thomas, November 22, 2026: "these should totally go somewhere too").
+  // File static/assets/img/planter-1180.jpg, multiplied onto the page.
+  const foot = `<figure class="page-foot planter" aria-hidden="true"><img src="${u('/assets/img/planter-1180.jpg')}" width="1180" height="171" alt="" loading="lazy"></figure>`;
+
   return {
     title: 'Contact',
-    bodyClass: 'page-contact',
+    bodyClass: 'page-contact has-foot',
     description: `Contact ${site.name} at ${site.address.join(', ')}, or send a project inquiry.`,
     body: `${pageHead(ctx, site.contact && site.contact.backdrop, `<div class="page-head">
   <h1>Contact</h1>
@@ -43,6 +49,7 @@ module.exports = function contact(ctx) {
     <p><label for="f-budget">Approximate budget, if known <span class="optional">optional</span></label><input id="f-budget" name="budget" type="text"></p>
     <p><button type="submit">Send inquiry</button></p>
   </form>
-</div>`,
+</div>
+${foot}`,
   };
 };

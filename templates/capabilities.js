@@ -59,15 +59,23 @@ module.exports = function capabilities(ctx) {
 
   if (c.private) blocks.push(part('Private properties', `<p>${esc(c.private)}</p>`));
 
+  // The VMI tree-plan section A (May 2022), its barracks and title block gone, closes the page at the lower right: the
+  // road cut rests on the band and the sidewalks ride above it on their curbs, as the section draws them; the sheet's
+  // left end fades out. Thomas chose it for this page on November 22, 2026 ("what about" the sheet; "great").
+  // Files static/assets/img/vmi-section-{1920,2560}.jpg, multiplied onto the page.
+  const foot = `<figure class="page-foot vmi" aria-hidden="true"><img src="${u('/assets/img/vmi-section-1920.jpg')}" srcset="${u('/assets/img/vmi-section-1920.jpg')} 1920w, ${u('/assets/img/vmi-section-2560.jpg')} 2560w" sizes="45vw" width="1920" height="980" alt="" loading="lazy"></figure>`;
+
   return {
     title: 'Capabilities',
     description: c.lead || `What ${site.name} does.`,
+    bodyClass: 'page-capabilities has-foot',
     body: `${head}
 ${noteBlock}
 ${intro}
 <div class="parts">
 ${blocks.join('\n')}
 ${certification}
-</div>`,
+</div>
+${foot}`,
   };
 };
