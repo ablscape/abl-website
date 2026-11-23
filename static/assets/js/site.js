@@ -54,6 +54,22 @@
       if (nav) frame.appendChild(drawLinks(kind));
     });
 
+    // The mark is a link home, but the pictures' copies stand above it, so over a photograph or a drawing a click
+    // reached the picture instead (Thomas, November 23, 2026: "i should be able to click on the abl icon that
+    // travels"). An unseen link the mark's size stands on top of everything at the mark's place and takes the
+    // pointer and the keyboard; the drawn mark itself steps out of the tab order.
+    var hit = document.createElement('a');
+    hit.className = 'mark-hit';
+    hit.href = mark.getAttribute('href');
+    hit.setAttribute('aria-label', mark.getAttribute('aria-label') || 'Home');
+    document.body.appendChild(hit);
+    mark.setAttribute('aria-hidden', 'true');
+    mark.setAttribute('tabindex', '-1');
+    hit.addEventListener('mouseenter', function () { root.classList.add('mark-hover'); });
+    hit.addEventListener('mouseleave', function () { root.classList.remove('mark-hover'); });
+    hit.addEventListener('focus', function () { root.classList.add('mark-hover'); });
+    hit.addEventListener('blur', function () { root.classList.remove('mark-hover'); });
+
     // The links come back when the visitor scrolls up, drawn the way the mark is: one copy for the page
     // and one inside every picture, with the links themselves on top of everything, unseen, to take the
     // pointer and the keyboard.

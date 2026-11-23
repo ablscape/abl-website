@@ -193,7 +193,11 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
 .mark-ready .site-header .logo img { clip-path: inset(-1.5rem -1.5rem -1.5rem 38%); }
 @media (max-width: 40rem) { .travel-mark { right: auto; left: var(--edge-box); } }
 .travel-mark svg { display: block; width: 100%; height: auto; fill: currentColor; }
-a.travel-mark:hover { color: var(--ink-strong); }
+/* The unseen link that takes the click at the mark's place (the script makes it); the green marks darken under it. */
+.mark-hit { position: fixed; top: calc(var(--mark-top) + var(--mark-shift, 0px)); right: calc(var(--edge-box) + var(--logo-w) - var(--mark-w)); z-index: 6; display: block; width: var(--mark-w); aspect-ratio: 81.6 / 35.5; border: 0; }
+@media (max-width: 40rem) { .mark-hit { right: auto; left: var(--edge-box); } }
+.mark-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.mark-hover .travel-mark:not(.travel-mark-on-photo) { color: var(--ink-strong); }
 .travel-mark-on-photo, .travel-mark-on-sheet { pointer-events: none; }
 /* Over a photograph the mark is white, with a soft dark shadow: the firm asked once for its green with the glaze
    there and withdrew it the same minute ("i don't think that looks good with the glaze"). */
