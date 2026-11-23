@@ -74,6 +74,14 @@
      plans as drawn; one backdrop keeps its own colors with "asDrawn" in content/site.json. */
   --plan-key: hue-rotate(18deg);
 }
+
+/* On a large screen the page box grows with the window, at three fifths of the window's growth past 1,920 pixels,
+   to 2,176 at most: at 2560 the box is 1,920 and the content about seven tenths of the window. Thomas, November 22,
+   2026, of the pencil rule on a large screen: "too small"; "i just want it to look good - not too small but not
+   too large either". Laptops and 1920 windows are unchanged. */
+@media (min-width: 120rem) {
+  :root { --page: min(calc(96rem + 0.6 * (100vw - 120rem)), 136rem); }
+}
 @media (max-width: 40rem) { :root { --logo-w: 178px; --head-pad: 1.1rem; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -335,10 +343,12 @@ a.travel-mark:hover { color: var(--ink-strong); }
      sides and foot, so that it has no edge. The statement stands over the plan's open ground, clear of the
      theater and its parking, which are the subject of the drawing. */
   .home-statement { margin-top: clamp(1.5rem, 3vw, 3rem); }
-  /* The plan is also kept to 78 percent of the window and 1,200 pixels at most (--plan-cap), so that a 2,621-pixel
-     file is never stretched past its pixels on a Retina screen: shown across a 1440 window it was "burry"
-     (Thomas, November 22, 2026). The statement and the credit keep to the plan's edges. */
-  .home-statement { --plan-cap: min(78vw, 1200px); }
+  /* The plan is also kept to 78 percent of the window (--plan-cap), and to 1,200 pixels on a screen of two device
+     pixels to the pixel or 1,750 on a screen of one, so that the 2,621-pixel file is never stretched past its own
+     pixels: shown across a 1440 window on a Retina screen it was "burry" (Thomas, November 22, 2026). The
+     statement and the credit keep to the plan's edges. */
+  .home-statement { --plan-cap: min(78vw, 1750px); }
+  @media (min-resolution: 1.5dppx) { .home-statement { --plan-cap: min(78vw, 1200px); } }
   .home-statement.has-plan { min-height: min(calc(min(100vw, var(--plan-w, 1280px), var(--plan-cap)) / (var(--plan-ratio, 2 / 1))), 90vh); }
   .home-statement .statement-plan { left: 0; right: 0; width: min(100%, var(--plan-w, 1280px), var(--plan-cap)); max-width: none; margin-inline: auto; aspect-ratio: auto; }
   .home-statement .statement-plan::after {
