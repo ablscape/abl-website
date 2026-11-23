@@ -631,7 +631,7 @@ body.project-page .site-footer { margin-top: 0; }
 /* Capabilities: the VMI section at the lower right, the width of the hillside's block. Contact: the Lexington planter,
    low and wide, at the right inside the page's margin, its wall on the band. */
 .page-foot.vmi { height: clamp(11rem, 20vw, 21rem); }
-.page-foot.planter { height: clamp(4rem, 7vw, 7.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.page-foot.planter { height: clamp(3rem, 4.5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }  /* smaller at Thomas's word ("i think this could be smaller", November 22, 2026) */
 .page-foot.planter img { right: var(--gutter); }
 body.has-foot .site-footer { margin-top: 0; }
 @media (max-width: 40rem) { .page-foot { display: none; } body.has-foot .site-footer { margin-top: clamp(5rem, 10vw, 9rem); } }

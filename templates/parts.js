@@ -70,7 +70,16 @@ function pageHead(ctx, ref, inner, options) {
   // the visitor steps into the portfolio, and Contact, where a person arrives at the office. The firm wanted the
   // figure used sparingly, since the hillside section at the foot of every project page and the Elkton section on
   // Capabilities carry one each ("I don't want to overdo it with too many little people walking", November 22, 2026).
-  const figure = options && options.figure ? `<img class="scale-figure" src="${ctx.u('/assets/img/scale-figure.png')}" width="67" height="180" alt="">` : '';
+  // { figure: true } gives the Jackson Avenue man; { figure: 'cadets' } the two cadets from the VMI tree-plan section A
+  // (May 2022), cut from the full scan with the step profile, the path and the branches around them taken out, so that
+  // Work and Contact show different people (Thomas, November 22, 2026: "so we have different people in the contact
+  // and work pages"; "lets put the keydets in contact"). Both stand at the same height on the rule.
+  const figures = {
+    true: ['scale-figure.png', 67, 180],
+    cadets: ['scale-figures-vmi.png', 176, 212],
+  };
+  const chosen = options && options.figure ? figures[options.figure === true ? 'true' : options.figure] : null;
+  const figure = chosen ? `<img class="scale-figure${options.figure === 'cadets' ? ' is-cadets' : ''}" src="${ctx.u('/assets/img/' + chosen[0])}" width="${chosen[1]}" height="${chosen[2]}" alt="">` : '';
   // "shift" moves the drawing down a little on a wide screen ("2.75rem"), so that a line of it meets a line of
   // the text beside it; the credit moves with it.
   const shift = back.plan && ref && typeof ref.shift === 'string' && /^\d+(\.\d+)?rem$/.test(ref.shift) ? ` style="--shift: ${ref.shift}"` : '';

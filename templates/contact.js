@@ -22,7 +22,7 @@ module.exports = function contact(ctx) {
     description: `Contact ${site.name} at ${site.address.join(', ')}, or send a project inquiry.`,
     body: `${pageHead(ctx, site.contact && site.contact.backdrop, `<div class="page-head">
   <h1>Contact</h1>
-</div>`, { figure: true })}
+</div>`, { figure: 'cadets' })}
 <div class="contact-grid">
   <div class="contact-details">
     <address>
