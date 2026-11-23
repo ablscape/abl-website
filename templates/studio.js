@@ -35,14 +35,22 @@ function person(ctx, p) {
 module.exports = function studio(ctx) {
   const { site, people } = ctx;
 
+  // The trees and grasses left of the deck in the Jackson Avenue sections (February 2019) close the page at the lower
+  // left, running off the window's edge, their ground made level so that it rests on the green band along its whole
+  // length (each column of the scan lowered by the ground's rise at that point; Thomas: "i don't love the upslope",
+  // then "love it", November 22, 2026). The file is static/assets/img/grove-section-548.jpg, multiplied onto the page.
+  const foot = `<figure class="page-foot at-left" aria-hidden="true"><img src="${ctx.u('/assets/img/grove-section-548.jpg')}" width="548" height="587" alt="" loading="lazy"></figure>`;
+
   return {
     title: 'People',
     description: `The people of ${site.name}.`,
+    bodyClass: 'page-people has-foot',
     body: `${pageHead(ctx, site.studio && site.studio.backdrop, `<div class="page-head">
   <h1>People</h1>
 </div>`)}
 <section class="people">
   ${people.map((p) => person(ctx, p)).join('\n  ')}
-</section>`,
+</section>
+${foot}`,
   };
 };

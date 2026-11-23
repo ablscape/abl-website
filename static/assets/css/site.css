@@ -625,6 +625,9 @@ body.project-page .site-footer { margin-top: 0; }
    The block is as tall as the drawing and holds the band's margin; on a phone it is left out. */
 .page-foot { position: relative; width: 100%; max-width: var(--page); margin: clamp(2rem, 4vw, 3.5rem) auto 0; padding: 0 var(--gutter); height: clamp(11rem, 20vw, 21rem); pointer-events: none; }
 .page-foot img { position: absolute; right: calc(var(--gutter) - var(--edge)); bottom: -1px; height: 100%; width: auto; max-width: none; mix-blend-mode: multiply; }
+/* The People page's drawing stands at the lower left instead, a little taller, and runs off the window's left edge. */
+.page-foot.at-left { height: clamp(12rem, 22vw, 23rem); }
+.page-foot.at-left img { right: auto; left: calc(var(--gutter) - var(--edge)); }
 body.has-foot .site-footer { margin-top: 0; }
 @media (max-width: 40rem) { .page-foot { display: none; } body.has-foot .site-footer { margin-top: clamp(5rem, 10vw, 9rem); } }
 @media (max-width: 40rem) { .foot-section { display: none; } .project-next.has-section { min-height: 0; margin-top: clamp(4rem, 9vw, 8rem); } .project-next.has-section > a:first-child { max-width: none; } }
