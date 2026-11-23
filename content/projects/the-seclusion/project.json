@@ -17,12 +17,6 @@
   "cover": "02",
   "photos": [
     {
-      "file": "01",
-      "alt": "White barn with cupolas lit at dusk, string lights over the terrace and boulders in the foreground",
-      "caption": "The barn at dusk",
-      "credit": ""
-    },
-    {
       "file": "03",
       "alt": "Flagstone ceremony terrace on a lawn, with a metal arch and two stone urns against a view of wooded mountains, a bride seen from behind",
       "caption": "The ceremony terrace",
@@ -41,7 +35,6 @@
   ],
   "figures": {
     "description": [
-      "01",
       {
         "small": "03"
       }
