@@ -470,12 +470,13 @@ a.travel-mark:hover { color: var(--ink-strong); }
 .filters button:hover { color: var(--ink-strong); border-bottom-color: var(--accent); }
 .filters button[aria-pressed="true"] { color: var(--ink-strong); border-bottom-color: var(--accent); }
 .project-grid { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
-/* Projects are listed two to a line, on the Work page and under "Selected work" on the home page; on a phone, one
-   to a line. The list is wider than the text of the page: it keeps only a little space at the outer edges of the
-   window and a narrow space between the two pictures, so that the pictures are as large as two to a line allows.
-   Beneath each picture stand the kind of project, its name and its place. One project alone across the whole
-   window was tried and looked too large. */
-.project-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.75rem, 4.5vw, 4.25rem) clamp(0.6rem, 1vw, 1rem); max-width: none; margin: 0; padding: 0 clamp(1rem, 1.8vw, 2rem); list-style: none; }
+/* Projects are listed two to a line on the Work page; on a phone, one to a line. The list keeps the page's margins:
+   its outer edges end where the pencil rule above it ends (Thomas, November 22, 2026: "the photos should end
+   where the pencil line above it ends but no shorter"). It ran wider than the text, with a little space at the
+   edges of the window, from round 17 until then; three to a line and a list narrower than the text were mocked
+   the same evening and not taken. Beneath each picture stand the kind of project, its name and its place. One
+   project alone across the whole window was tried and looked too large. */
+.project-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.75rem, 4.5vw, 4.25rem) var(--col-gap); max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); list-style: none; }
 .project-list > li[hidden] { display: none; }
 @media (min-width: 48rem) { .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
