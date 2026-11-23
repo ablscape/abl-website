@@ -73,10 +73,17 @@
   },
   {
     "name": "Bugs Utsey",
-    "credentials": "",
-    "email": "",
+    "credentials": "VCH",
+    "email": "bugs@ablscape.com",
     "photo": "",
     "bio": [],
-    "facts": []
+    "facts": [
+      {
+        "label": "Certification",
+        "items": [
+          "Virginia Certified Horticulturist, Virginia Nursery & Landscape Association"
+        ]
+      }
+    ]
   }
 ]

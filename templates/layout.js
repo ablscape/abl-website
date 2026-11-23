@@ -19,8 +19,8 @@ function telHref(phone) {
 // the "abl" mark that travels with the page once the header has scrolled away, and the footer, a low band of
 // the logo's green laid out like the foot of one of the firm's sheets: the "abl" at the lower left and a title
 // block at the lower right, two ruled compartments with a small-capitals label over each, holding the firm's
-// name and address and its telephone (the emails stay on People and Contact until the firm supplies a third
-// address). The five links stood there too until the firm asked for a smaller footer with the essentials
+// name and address and its telephone and the three emails (the emails waited on People and Contact until the firm
+// supplied Bugs's address, November 23, 2026). The five links stood there too until the firm asked for a smaller footer with the essentials
 // alone; they are in the header. The footer is marked the way a photograph is, so that the mark and the
 // returning links turn white wherever they pass over it.
 module.exports = function layout(ctx, page) {
@@ -98,7 +98,7 @@ ${page.foot ? `${page.foot}\n` : ''}<footer class="site-footer" data-photo>
     <a class="footer-mark" href="${u('/')}" aria-label="${esc(site.name)}, home">${markSvg()}</a>
     <div class="footer-block">
       <div><span class="block-label">Landscape architects</span><p class="block-value">${esc(site.name)}<br>${site.address.map(esc).join('<br>')}</p></div>
-      <div><span class="block-label">Telephone</span><p class="block-value"><a href="${telHref(site.phone)}">${esc(site.phone)}</a></p></div>
+      <div><span class="block-label">${site.emails.length ? 'Telephone and email' : 'Telephone'}</span><p class="block-value"><a href="${telHref(site.phone)}">${esc(site.phone)}</a>${site.emails.map((e) => `<br><a href="mailto:${esc(e.address)}">${esc(e.address)}</a>`).join('')}</p></div>
     </div>
   </div>
 </footer>
