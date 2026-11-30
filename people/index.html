@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People | ABL Landscape Architecture</title>
+<meta name="description" content="The people of ABL Landscape Architecture.">
+<link rel="canonical" href="https://www.ablscape.com/people/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABL Landscape Architecture">
+<meta property="og:title" content="People | ABL Landscape Architecture">
+<meta property="og:description" content="The people of ABL Landscape Architecture.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+document.documentElement.className = 'js';
+// A page reached by a link opens at its top, wherever the last page was left, and whatever the browser or the
+// window showing the site does with the old position. Going back or forward keeps the browser's own place, and
+// so does a link to a named place on a page.
+(function () {
+  var byLink = false;
+  try { byLink = window.sessionStorage.getItem('abl-by-link') === '1'; window.sessionStorage.removeItem('abl-by-link'); } catch (e) { /* storage is optional */ }
+  document.addEventListener('click', function (event) {
+    var a = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!a || a.target === '_blank' || a.origin !== window.location.origin) return;
+    if (a.pathname === window.location.pathname && a.hash) return;
+    try { window.sessionStorage.setItem('abl-by-link', '1'); } catch (e) { /* storage is optional */ }
+  }, true);
+  var entry = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (!byLink && entry && entry.type === 'back_forward') return;
+  var touched = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+    window.addEventListener(type, function () { touched = true; }, { capture: true, passive: true });
+  });
+  var toTop = function () {
+    if (touched) return;
+    var name = '';
+    try { name = decodeURIComponent((window.location.hash || '').slice(1)); } catch (e) { /* not a name */ }
+    if (name && document.getElementById(name)) return;
+    if (window.pageYOffset > 0) window.scrollTo(0, 0);
+  };
+  toTop();
+  document.addEventListener('DOMContentLoaded', toTop);
+  window.addEventListener('load', function () { toTop(); window.setTimeout(toTop, 350); window.setTimeout(toTop, 1200); });
+  window.addEventListener('pageshow', function (event) { if (!event.persisted) toTop(); });
+})();
+</script>
+</head>
+<body class="page-people has-foot">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+      <a href="../work/index.html">Work</a>
+      <a href="../people/index.html" aria-current="page">People</a>
+      <a href="../capabilities/index.html">Capabilities</a>
+      <a href="../process/index.html">Process</a>
+      <a href="../contact/index.html">Contact</a>
+  </nav>
+  <a class="logo" href="../index.html"><img src="../assets/img/logo.svg" width="232" height="40" alt="ABL Landscape Architecture"></a>
+</header>
+<a class="travel-mark" href="../index.html" aria-label="ABL Landscape Architecture, home" data-travel-mark><svg viewBox="0 0 81.6 35.5" aria-hidden="true" focusable="false"><path d="M28.8 35.4V21A14.4 14.4 0 1 0 20.5 34.04V27.48A8.9 8.9 0 1 1 23.3 21V35.4ZM37.1 0V21A14.4 14.4 0 1 0 45.4 7.96V14.52A8.9 8.9 0 1 1 42.6 21V0ZM76 0H81.5V35.4H76Z"/></svg></a>
+<main id="main">
+<section class="statement page-statement has-plan">
+  <div class="statement-plan as-drawn" data-sheet aria-hidden="true" style="--focus: 50% 42%; --focus-phone: 22% 50%; --ratio: 2.2 / 1"><img src="../work/washington-and-lee-university/photos/04-1920.jpg" srcset="../work/washington-and-lee-university/photos/04-1280.jpg 1280w, ../work/washington-and-lee-university/photos/04-1920.jpg 1920w" sizes="(min-width: 1024px) 62vw, 100vw" width="2560" height="1280" alt="" decoding="async"></div>
+  <div class="statement-inner">
+    <div class="page-head">
+  <h1>People</h1>
+</div>
+  </div>
+  <p class="statement-credit">Washington and Lee University</p>
+</section>
+<div class="head-rule" aria-hidden="true"></div>
+<section class="people">
+  <article class="person person-no-photo">
+    <div class="person-side">
+      
+      <h2 class="person-name">Arthur Bartenstein, <span class="credentials">ASLA</span></h2>
+      
+      <p class="person-email"><a href="mailto:arthur@ablscape.com">arthur@ablscape.com</a></p>
+    </div>
+    <div class="person-text">
+      <p>Arthur was born in Lexington and raised in New Jersey, and he spent many of his childhood summers in Rockbridge County with his mother’s family at Sunnyside, their farm near the town. Part of the farm is now Kendal at Lexington, whose master plan he prepared with Dorsky Hodgson Architects.</p>
+<p>Arthur’s career has focused on the adaptation of historic and/or environmentally sensitive landscapes to contemporary needs and goals. His wide-ranging experience includes master planning and landscape architecture for university and corporate campuses, retirement communities, urban streetscapes, churches, private estates, regional parks, historic battlefields and public museum grounds.</p>
+<p>Arthur’s work has received numerous honors including four national and three state American Society of Landscape Architecture awards. Prior to founding ABL Landscape Architecture, Arthur practiced with Peter Walker and Partners and the SWA Group (based in California) as well as Hill Studio and Frazier Associates (based in Virginia).</p>
+<p>His practice took him across the country and abroad before he returned in 1990 to raise a family in Lexington, where he has lived since. His wife teaches preschool there, as she has for several decades, and their daughter followed him into design as an architect. Their son practices emergency medicine, a choice the family has forgiven.</p>
+      <dl class="person-facts">
+        <div>
+          <dt>Education</dt>
+          <dd>Master of Landscape Architecture, Harvard University Graduate School of Design, 1981<br>Bachelor of Arts, Hampshire College, Amherst, MA, 1976</dd>
+        </div>
+        <div>
+          <dt>Registration</dt>
+          <dd>Registered Landscape Architect, Commonwealth of Virginia<br>Registration #0406-000402</dd>
+        </div>
+        <div>
+          <dt>Professional and civic affiliations</dt>
+          <dd>American Society of Landscape Architects<br>Rockbridge Area Conservation Council<br>City of Lexington Tree Committee<br>Cultural Landscape Foundation<br>Historic Lexington Foundation<br>City of Lexington Architectural Review Board<br>Friends of Natural Bridge State Park</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+  <article class="person person-no-photo">
+    <div class="person-side">
+      
+      <h2 class="person-name">Kelly K. Morikawa, <span class="credentials">ISA</span></h2>
+      
+      <p class="person-email"><a href="mailto:kelly@ablscape.com">kelly@ablscape.com</a></p>
+    </div>
+    <div class="person-text">
+      <p>Kelly converted to full-time horticultural consultant following 18 years’ experience owning and operating a multi-crew landscape design, installation, and maintenance company in the Lexington / Rockbridge area. She combines passion for both plants and natural resource conservation with down-to-earth, real world experience.</p>
+      <dl class="person-facts">
+        <div>
+          <dt>Education</dt>
+          <dd>Virginia Commonwealth University, Art, 1995-1997<br>Horticultural and business courses and workshops at Blue Ridge Community College, Virginia Western Community College, Mid-Atlantic Horticulture Short Course, Trees Virginia and Lewis Ginter Botanical Garden</dd>
+        </div>
+        <div>
+          <dt>Certification</dt>
+          <dd>Certified Arborist, International Society of Arboriculture, since 2006<br>Virginia Certified Horticulturist, Virginia Nursery &amp; Landscape Association, since 2002</dd>
+        </div>
+        <div>
+          <dt>Professional and civic affiliations</dt>
+          <dd>International Society of Arboriculture<br>Virginia Nursery &amp; Landscape Association</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+  <article class="person person-no-photo">
+    <div class="person-side">
+      
+      <h2 class="person-name">Bugs Utsey, <span class="credentials">VCH</span></h2>
+      
+      <p class="person-email"><a href="mailto:bugs@ablscape.com">bugs@ablscape.com</a></p>
+    </div>
+    <div class="person-text">
+      <p></p>
+      <dl class="person-facts">
+        <div>
+          <dt>Certification</dt>
+          <dd>Virginia Certified Horticulturist, Virginia Nursery &amp; Landscape Association</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+</section>
+</main>
+<figure class="page-foot at-left" aria-hidden="true"><img src="../assets/img/grove-section-548.jpg" width="548" height="587" alt="" loading="lazy"></figure>
+<footer class="site-footer" data-photo>
+  <div class="footer-inner">
+    <a class="footer-mark" href="../index.html" aria-label="ABL Landscape Architecture, home"><svg viewBox="0 0 81.6 35.5" aria-hidden="true" focusable="false"><path d="M28.8 35.4V21A14.4 14.4 0 1 0 20.5 34.04V27.48A8.9 8.9 0 1 1 23.3 21V35.4ZM37.1 0V21A14.4 14.4 0 1 0 45.4 7.96V14.52A8.9 8.9 0 1 1 42.6 21V0ZM76 0H81.5V35.4H76Z"/></svg></a>
+    <div class="footer-block">
+      <div><span class="block-label">Landscape architects</span><p class="block-value">ABL Landscape Architecture<br>104 White Street<br>Lexington, Virginia 24450</p></div>
+      <div><span class="block-label">Telephone</span><p class="block-value"><a href="tel:+15404643736">540.464.3736</a></p></div>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
