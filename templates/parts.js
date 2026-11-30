@@ -2,9 +2,11 @@
 
 const { esc, picture, liftStyle } = require('../lib/html');
 
-// One project as it is listed on the home page and the Work page: its cover (a photograph or a drawing), its kind, title, place and year.
+// One project as it is listed on the home page and the Work page: its cover (a photograph or a drawing), its kind,
+// title and place. The year stood after the place until November 23, 2026, when the firm asked for the years to come
+// off ("Courthouse Square 2026"); a project's year stays in the facts on its own page.
 function projectCard(ctx, project, sizes) {
-  const meta = project.year ? `${project.location}, ${project.year}` : project.location;
+  const meta = project.location;
   const draft = ctx.showNotes && project.status === 'draft' ? '<span class="draft-tag">Draft</span>' : '';
   const cover = project.coverPhoto;
   return `<a class="card" href="${ctx.u(project.url)}">
@@ -12,6 +14,15 @@ function projectCard(ctx, project, sizes) {
       <span class="card-kind">${esc(project.type)}</span>
       <span class="card-title">${esc(project.title)}${draft}</span>
       <span class="card-meta">${esc(meta)}</span>
+    </a>`;
+}
+
+// One project as a tile on the home page: its cover and its name beneath, nothing else.
+function projectTile(ctx, project, sizes) {
+  const cover = project.coverPhoto;
+  return `<a class="card tile" href="${ctx.u(project.url)}">
+      <span class="card-image ${cover.isDrawing ? 'is-drawing' : 'is-photo'}"${cover.isDrawing ? ` data-sheet${liftStyle(cover)}` : ' data-photo'}>${picture(ctx, project, cover, { sizes })}</span>
+      <span class="tile-title">${esc(project.title)}</span>
     </a>`;
 }
 
@@ -95,4 +106,4 @@ function pageHead(ctx, ref, inner, options) {
 <div class="head-rule"${shift} aria-hidden="true">${figure}</div>`;
 }
 
-module.exports = { projectCard, sectionLabel, planBackdrop, pageHead };
+module.exports = { projectCard, projectTile, sectionLabel, planBackdrop, pageHead };

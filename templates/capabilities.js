@@ -16,11 +16,16 @@ module.exports = function capabilities(ctx) {
   const c = site.capabilities || {};
   const items = Array.isArray(c.items) ? c.items : [];
 
-  const head = pageHead(ctx, c.backdrop, `<div class="page-head has-lead">
+  // The heading stands alone over the drawing: the opening sentence that stood under it came off at the firm's
+  // word on November 23, 2026 ("remove ... the paragraph under the heading"), as did the sentence on private
+  // properties that closed the list. Both return only if the firm asks; "lead" and "private" in site.json hold them.
+  const head = pageHead(ctx, c.backdrop, c.lead ? `<div class="page-head has-lead">
   <h1>Capabilities</h1>
   <div class="page-lead">
-    <p>${c.lead ? esc(c.lead) : toCome(ctx, 'what the firm does, in a sentence')}</p>
+    <p>${esc(c.lead)}</p>
   </div>
+</div>` : `<div class="page-head">
+  <h1>Capabilities</h1>
 </div>`);
 
   const note = reviewNote(ctx, c.note);

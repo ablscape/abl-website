@@ -17,12 +17,12 @@ function telHref(phone) {
 
 // The frame around every page: head, the header with the links at the left and the logo at the right,
 // the "abl" mark that travels with the page once the header has scrolled away, and the footer, a low band of
-// the logo's green laid out like the foot of one of the firm's sheets: the "abl" at the lower left and a title
-// block at the lower right, two ruled compartments with a small-capitals label over each, holding the firm's
-// name and address and its telephone; the emails stay on People and Contact (they stood here for an hour on
-// November 23, 2026, once Bugs's address arrived, and Thomas had them taken off: "remove the emails from the bottom footer"). The five links stood there too until the firm asked for a smaller footer with the essentials
-// alone; they are in the header. The footer is marked the way a photograph is, so that the mark and the
-// returning links turn white wherever they pass over it.
+// the logo's green: the "abl" at the left and, beside it, two rows, the five links on one and on the other the
+// firm's name, address, telephone, the three emails and its certification. The firm asked for exactly this on
+// November 23, 2026 ("two rows. Site links on one; name, address, phone, emails and 'SWaM certified small
+// business' on the other. Remove the 'LANDSCAPE ARCHITECTS' and 'TELEPHONE' labels and the border"), in place of
+// the title block of two ruled compartments that stood at the right from November 22. The footer is marked the
+// way a photograph is, so that the mark and the returning links turn white wherever they pass over it.
 module.exports = function layout(ctx, page) {
   const { site, u } = ctx;
   const title = page.title ? `${page.title} | ${site.name}` : site.name;
@@ -96,9 +96,17 @@ ${page.body}
 ${page.foot ? `${page.foot}\n` : ''}<footer class="site-footer" data-photo>
   <div class="footer-inner">
     <a class="footer-mark" href="${u('/')}" aria-label="${esc(site.name)}, home">${markSvg()}</a>
-    <div class="footer-block">
-      <div><span class="block-label">Landscape architects</span><p class="block-value">${esc(site.name)}<br>${site.address.map(esc).join('<br>')}</p></div>
-      <div><span class="block-label">Telephone</span><p class="block-value"><a href="${telHref(site.phone)}">${esc(site.phone)}</a></p></div>
+    <div class="footer-rows">
+      <nav class="footer-nav" aria-label="Site">
+        ${links(false)}
+      </nav>
+      <p class="footer-line">
+        <span>${esc(site.name)}</span>
+        <span>${site.address.map(esc).join(', ')}</span>
+        <a href="${telHref(site.phone)}">${esc(site.phone)}</a>
+        ${(site.emails || []).map((e) => `<a href="mailto:${esc(e.address)}">${esc(e.address)}</a>`).join('\n        ')}${site.certification ? `
+        <span>${esc(site.certification)}</span>` : ''}
+      </p>
     </div>
   </div>
 </footer>

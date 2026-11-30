@@ -31,6 +31,8 @@ module.exports = function work(ctx) {
   </li>`).join('\n  ')}
 </ul>` : '<p class="empty">Project pages are on their way.</p>';
 
+  // The introduction under the heading came off at the firm's word on November 23, 2026 ("remove the intro text"),
+  // with the figure that stood on the rule beneath it; "work.intro" in site.json holds a sentence should one return.
   const w = site.work || {};
   const intro = w.intro ? `<div class="page-lead">
     ${reviewNote(ctx, w.introNote)}
@@ -46,12 +48,12 @@ module.exports = function work(ctx) {
 
   return {
     title: 'Work',
-    description: `Selected projects by ${site.name}: campus, civic, preservation and residential landscapes.`,
+    description: `Selected projects by ${site.name}: campus, civic, historic and residential landscapes.`,
     bodyClass: 'page-work has-foot',
     body: `${pageHead(ctx, site.work && site.work.backdrop, `<div class="page-head${intro ? ' has-lead' : ''}">
   <h1>Work</h1>
   ${intro}
-</div>`, { figure: true })}
+</div>`)}
 ${filters}
 ${grid}`,
     foot,

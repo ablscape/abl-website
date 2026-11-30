@@ -90,7 +90,23 @@
     // far down and rises with the page to its own place.
     var above = 0;
     var shifted = false;
-    var measure = function () { above = Math.max(0, header.getBoundingClientRect().top + window.pageYOffset); };
+    // The mark is placed from the logo's own box, measured here on load and whenever the header changes shape:
+    // the stylesheet's reckoning from --logo-w and --head-pad holds while the logo sits at the header's top, and
+    // in a window between 640 and 700 pixels wide the five links wrap to two lines, the header grows and the
+    // logo, centered in it, moves down and shrinks a little, so the mark stood 20 pixels above the logo's "abl"
+    // (the firm, November 23, 2026: "at some widths 'landscape architecture' drifts out of line with the 'abl'").
+    // The "abl" is the first 81.6 of the logo's 232 units and starts 4 units down.
+    var logo = header.querySelector('.logo img');
+    var place = function () {
+      if (!logo) return;
+      var h = header.getBoundingClientRect();
+      var l = logo.getBoundingClientRect();
+      if (!l.width) return;
+      root.style.setProperty('--mark-top', (l.top - h.top + l.width * 4 / 232) + 'px');
+      root.style.setProperty('--mark-left', l.left + 'px');
+      root.style.setProperty('--mark-w', (l.width * 81.6 / 232) + 'px');
+    };
+    var measure = function () { above = Math.max(0, header.getBoundingClientRect().top + window.pageYOffset); place(); };
     var update = function () {
       waiting = false;
       var y = window.pageYOffset;
@@ -113,13 +129,17 @@
     }, { passive: true });
     window.addEventListener('resize', function () { measure(); update(); });
     window.addEventListener('load', function () { measure(); update(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { measure(); update(); }).observe(header);
+    if (logo && !logo.complete) logo.addEventListener('load', function () { measure(); update(); });
     measure();
     update();
     root.classList.add('mark-ready');
   }
 
-  // Home: fade from one photograph to the next. The photographs stop while the pointer rests on them; a keyboard
-  // finds a Pause button in their corner; and they do not move for a visitor whose system asks for less motion.
+  // Home: fade from one photograph to the next, every six seconds (nine until November 23, 2026, when the firm asked
+  // for six). Two arrows at the lower right move between them by hand and restart the count. The photographs stop
+  // while the pointer rests on them; a keyboard finds a Pause button beside the arrows; and they do not move for a
+  // visitor whose system asks for less motion.
   var hero = document.querySelector('[data-hero]');
   if (hero) {
     var slides = hero.querySelectorAll('.hero-slide');
@@ -149,7 +169,7 @@
     };
     var start = function () {
       if (timer || paused || slides.length < 2) return;
-      timer = window.setInterval(function () { show(index + 1); }, 9000);
+      timer = window.setInterval(function () { show(index + 1); }, 6000);
     };
     var stop = function () {
       window.clearInterval(timer);
@@ -157,6 +177,16 @@
     };
 
     if (slides.length > 1) {
+      var hovered = false;
+      var step = function (by) {
+        show(index + by + slides.length);
+        stop();
+        if (!hovered) start();
+      };
+      var prev = hero.querySelector('[data-hero-prev]');
+      var next = hero.querySelector('[data-hero-next]');
+      if (prev) prev.addEventListener('click', function () { step(-1); });
+      if (next) next.addEventListener('click', function () { step(1); });
       toggle.hidden = false;
       toggle.textContent = paused ? 'Play' : 'Pause';
       toggle.addEventListener('click', function () {
@@ -167,8 +197,8 @@
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) stop(); else start();
       });
-      frame.addEventListener('mouseenter', stop);
-      frame.addEventListener('mouseleave', start);
+      frame.addEventListener('mouseenter', function () { hovered = true; stop(); });
+      frame.addEventListener('mouseleave', function () { hovered = false; start(); });
       start();
     }
   }
@@ -195,10 +225,12 @@
         button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === filter));
       });
     };
+    // A filter is named in the address by its slug ("#historic-landscapes"), so that a visitor can link to a tab.
+    var slug = function (name) { return name.toLowerCase().replace(/\s+/g, '-'); };
     var fromAddress = function () {
       var wanted = decodeURIComponent((window.location.hash || '').slice(1)).toLowerCase();
       var found = Array.prototype.filter.call(buttons, function (button) {
-        return button.getAttribute('data-filter').toLowerCase() === wanted;
+        return slug(button.getAttribute('data-filter')) === wanted;
       })[0];
       return found ? found.getAttribute('data-filter') : grid.getAttribute('data-default');
     };
@@ -207,7 +239,7 @@
         var filter = button.getAttribute('data-filter');
         apply(filter);
         if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', '#' + filter.toLowerCase());
+          window.history.replaceState(null, '', '#' + slug(filter));
         }
       });
     });
@@ -222,7 +254,7 @@
   }
 
   // Pictures and passages fade in as they come into view.
-  var targets = document.querySelectorAll('.project-list > li, .drawing-row > li, .photo-row, .plan, .statement-text, .firm-text, .person, .part-figure');
+  var targets = document.querySelectorAll('.project-list > li, .tile-row > li, .drawing-row > li, .photo-row, .plan, .statement-text, .firm-text, .person, .part-figure');
   if ('IntersectionObserver' in window && targets.length) {
     var seen = new IntersectionObserver(function (entries) {
       each(entries, function (entry) {

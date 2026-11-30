@@ -1,12 +1,14 @@
 'use strict';
 
-const { esc, picture, liftStyle, reviewNote } = require('../lib/html');
-const { sectionLabel, planBackdrop } = require('./parts');
+const { esc, picture, liftStyle } = require('../lib/html');
+const { sectionLabel, planBackdrop, projectTile } = require('./parts');
 
 // Home: photographs of built work across the whole width of the window, in a low band, each named with a link
-// to its project; one of the firm's own plans across the whole width of the window, with the firm's statement
-// set over it; and, to close, the places the firm has worked, with a link to Work. The account of the firm,
-// the featured projects and the row of drawings have each stood here and come off at the firm's word.
+// to its project and with a pair of arrows to move between them; one of the firm's own plans across the whole
+// width of the window, with the firm's statement set over it; and, to close, the projects the firm features, as
+// photo tiles with their names. The account of the firm, the firm's name and town over the photographs, the
+// featured projects as a list, the sentence naming the places the firm has worked, and the row of drawings have
+// each stood here and come off at the firm's word.
 module.exports = function home(ctx) {
   const { site, projects, u } = ctx;
 
@@ -21,11 +23,13 @@ module.exports = function home(ctx) {
   // The photographs across the top. The band is lower than the photographs are, so each is trimmed a little at its
   // head and foot; a slide in site.json may say where its subject sits, as "focus": "50% 100%". Nothing is written
   // beneath them: the line that named the project and its place came off at the firm's word. Each photograph
-  // is named at the lower right, where the name of the project on show is a link to its page (one link, swapped by
-  // the script as the photographs change; without scripts it names the first): the home page's Selected work moved
-  // to Work on November 22, 2026, and the photographs are the home page's one door into the work.
-  // The photographs stop while the pointer rests on them, and a Pause button, shown only to a keyboard, stands
-  // in their corner.
+  // is named at the lower left, where the name of the project on show is a link to its page (one link, swapped by
+  // the script as the photographs change; without scripts it names the first). At the lower right stand two small
+  // arrows, which the firm asked for on November 23, 2026, and the Pause button, shown only to a keyboard. The
+  // firm's name and its town stood over the photographs at the lower left, on a darkening of the photograph's
+  // foot, from round 24 until November 23, 2026, when the firm asked for the words and the darkening to come
+  // off ("remove the 'ABL Landscape Architecture / Lexington, Virginia' words over the photos and the darkening
+  // gradient with them"). The photographs stop while the pointer rests on them.
   const place = (v) => (typeof v === 'string' && /^\d{1,3}% \d{1,3}%$/.test(v) ? v : '');
   let pictures = '';
   if (slides.length) {
@@ -33,17 +37,17 @@ module.exports = function home(ctx) {
       ${picture(ctx, s.project, s.photo, { sizes: '100vw', lazy: i > 0 })}
     </div>`).join('\n    ');
     const caption = `<a class="hero-caption" href="${u(`/work/${slides[0].project.slug}/`)}" data-hero-caption>${esc(slides[0].project.title)}</a>`;
-    // The firm's name and its town stand over the photographs, in white at the lower left, as the opening of the
-    // site: with the photographs alone the firm found that the page "just doesn't look like a home page", and it
-    // wanted the statement kept over the plan below. The town is the last line of the address, without its ZIP code.
-    const town = (Array.isArray(site.address) && site.address.length ? String(site.address[site.address.length - 1]) : '').replace(/\s+\d{5}(-\d{4})?$/, '');
+    const arrow = (dir) => `<button class="hero-arrow" type="button" data-hero-${dir} aria-label="${dir === 'prev' ? 'Previous' : 'Next'} photograph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${dir === 'prev' ? 'M15 4.5 7.5 12 15 19.5' : 'M9 4.5 16.5 12 9 19.5'}"/></svg></button>`;
     pictures = `<section class="hero" data-hero aria-label="Photographs of selected projects">
   <div class="hero-frame" data-photo>
     ${frames}
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-words"><div class="hero-name"><p class="hero-title">${esc(site.name)}</p>${town ? `<p class="hero-place">${esc(town)}</p>` : ''}</div>${caption}</div>
+    ${caption}
+    <div class="hero-nav">
+      <button class="hero-toggle" type="button" data-hero-toggle hidden>Pause</button>
+      ${slides.length > 1 ? `${arrow('prev')}
+      ${arrow('next')}` : ''}
+    </div>
   </div>
-  <button class="hero-toggle" type="button" data-hero-toggle hidden>Pause</button>
 </section>`;
   }
   // The statement over one of the firm's plans, shown at its file's own size and centered: "backdrop" in site.json
@@ -71,20 +75,24 @@ module.exports = function home(ctx) {
   // pictures on both pages weakened both. The home page ends at the plan while the drawings row is empty.
   const selected = '';
 
-  // The close of the page: the places the firm has worked, in a sentence drawn from the project pages, on the
-  // grid the other pages use (a pencil rule, a small-capitals label in the first four columns, the text from the
-  // fifth), ending in a link that opens Work on its Selected tab. Thomas chose it on November 22, 2026 as the
-  // page's close once Selected work had moved to Work; the wording is the firm's to confirm (home.projectsNote).
+  // The close of the page: the projects the firm features, as photo tiles across the page with the name of each
+  // beneath it, under a pencil rule and the label "Projects", with a link to Work at the right. The firm asked for
+  // the tiles on November 23, 2026 ("replace the paragraph list with 4 to 6 photo tiles, project name under each"),
+  // in place of the sentence naming the places the firm has worked that Thomas had chosen as the close on
+  // November 22 ("projects" in site.json still holds it). The tiles are the featured projects, in their order, until
+  // the firm sends its ranked list for the showcase; "tiles" in site.json may name projects to show instead.
   const home = site.home || {};
-  const close = home.projects ? `<section class="home-close" aria-label="${esc(home.projectsLabel || 'Projects')}">
+  const named = Array.isArray(home.tiles) ? home.tiles.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) : [];
+  const tiles = (named.length ? named : projects.filter((p) => p.featured)).slice(0, 6);
+  const close = tiles.length ? `<section class="home-close home-tiles" aria-label="${esc(home.projectsLabel || 'Projects')}">
   <div class="close-rule" aria-hidden="true"></div>
-  <div class="close-grid">
+  <div class="close-head">
     <span class="close-label">${esc(home.projectsLabel || 'Projects')}</span>
-    <div>
-      ${reviewNote(ctx, home.projectsNote)}
-      <p class="close-text">${esc(home.projects)} <a class="text-link" href="${u('/work/')}">${esc(home.projectsLink || 'See the work')}</a></p>
-    </div>
+    <a class="text-link all-work" href="${u('/work/')}">${esc(home.projectsLink || 'All work')}</a>
   </div>
+  <ul class="tile-row">
+    ${tiles.map((p) => `<li>${projectTile(ctx, p, '(min-width: 64rem) 19vw, (min-width: 48rem) 31vw, 46vw')}</li>`).join('\n    ')}
+  </ul>
 </section>` : '';
 
   // The firm's own plans and sketches, each named by its project alone: the firm asked for the kind of drawing
