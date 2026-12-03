@@ -425,7 +425,7 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
    November 22 (`.close-grid` and `.close-text` keep its rules). Five tiles stand in one row on a computer, three
    to a row on a tablet, two on a phone. */
 .home-close { max-width: var(--page); margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; padding: 0 var(--gutter); }
-.home-close .close-rule { height: 14px; background-image: url(../img/pencil-rule.png); background-repeat: repeat-x; background-position: left center; background-size: auto 14px; }
+.home-close .close-rule { height: 14px; background-image: url(../img/pencil-heavy.png); background-repeat: repeat-x; background-position: left center; background-size: auto 14px; }  /* the home page's one rule: the heavy weight, as under a heading */
 .home-close .close-grid { padding-top: 1.6rem; }
 .home-close .close-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 1.6rem; }
 .home-close .close-label { display: block; margin: 0 0 0.8rem; color: var(--slate); font-size: var(--fs-small); font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
@@ -722,12 +722,22 @@ body.has-foot .site-footer { margin-top: 0; }
    same distance under it on every page. On a wide screen it clears the credit beneath the drawing, and a drawing
    moved down by "shift" moves it down as much. */
 /* Every rule on the site is a pencil line: a stretch of the ground line from the firm's Jackson Avenue sections
-   (February 2019), straightened, made to repeat without a seam and lightened, in static/assets/img/pencil-rule.png.
-   It is drawn as a background 14 px tall whose line runs through the middle (7 px down), in place of the 1 px
-   hairline that stood there before November 22, 2026, when the firm asked for the drawings' conventions to become
-   the site's; the drawings that stand on a rule (the hillside section, the Elkton section) are set 7 px lower to
-   meet it. A hairline that is part of a small table (the facts of a project) stays a hairline. */
-.pencil-rule, .head-rule::before, .part, .person, .parts-note, .project-next { background-image: url(../img/pencil-rule.png); background-repeat: repeat-x; background-position: left top; background-size: auto 14px; }
+   (February 2019), straightened and made to repeat without a seam. It is drawn as a background 14 px tall, in
+   place of the 1 px hairline that stood there before November 22, 2026, when the firm asked for the drawings'
+   conventions to become the site's; the drawings that stand on a rule (the hillside section, the Elkton section)
+   are set 7 px lower to meet it. A hairline that is part of a small table (the facts of a project) stays a hairline.
+   The line comes in two weights, as it does on the firm's sheets (on the Jackson Avenue sections the ground line
+   is twice the width of the house's linework). The heavy one (pencil-heavy.png) is the line under a page's
+   heading and any line a drawing stands on: the rule that opens the list of capabilities, where the Elkton
+   section stands, and the rule above "Next project", where the hillside's figure stands. The light one
+   (pencil-light.png), about seven tenths the width and a step paler, parts the items of a list: the capabilities,
+   the people, the parts of the process. One pale line did every job until December 3, 2026, when Thomas asked
+   for the line darker and for different weights in different places; with one dark line Capabilities carried
+   seven equal rules and read as ruled paper. Two weights and no third. Both files are drawn from
+   tools/pencil-master.png by tools/pencil_weights.py and keep the line in the same place, so either can stand
+   where the other did. */
+.pencil-rule, .head-rule::before, .part, .person, .parts-note, .project-next { background-image: url(../img/pencil-heavy.png); background-repeat: repeat-x; background-position: left top; background-size: auto 14px; }
+.part + .part, .person + .person, .parts-note { background-image: url(../img/pencil-light.png); }
 .head-rule { position: relative; max-width: var(--page); margin: 1.5rem auto 0; padding: 0 var(--gutter); }
 .head-rule::before { content: ""; display: block; height: 14px; background-position: left center; }
 .head-rule .scale-figure { position: absolute; left: calc(var(--gutter) + 0.6rem); bottom: 6px; height: 2.6rem; width: auto; }
