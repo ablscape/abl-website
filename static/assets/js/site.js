@@ -253,6 +253,179 @@
     });
   }
 
+  // The picture viewer. On a project page the frame of every picture is a link to the picture's largest file
+  // (templates/project.js). A click, a tap or the Enter key opens the picture as large as the window allows, on
+  // the page's own white, with its caption beneath it, its number among the page's pictures at the upper left
+  // and Close at the upper right (Thomas, December 3, 2026: "if we click on a picture, we can view it larger";
+  // he chose white over a dark surround, so that a sheet stays ink on the page). The arrows at the sides and
+  // the arrow keys move between the pictures, Home and End reach the first and the last, and Esc closes. A
+  // click on the picture enlarges it toward its file's own pixels, a drag moves it about, and a second click
+  // returns it. On a phone a swipe moves between the pictures, a pinch or a double tap enlarges, a drag down
+  // closes, and a tap hides the words. The browser's Back closes the viewer and stays on the page.
+  // The site's restraint holds here: the viewer fades in and out, a picture changes without sliding unless a
+  // finger carries it, and for a visitor whose system asks for less motion the viewer simply appears.
+  // The library is PhotoSwipe (static/assets/vendor/photoswipe/), loaded on project pages only. Without it, or
+  // without this script, a picture's link opens its file.
+  var gallery = document.querySelector('.project');
+  if (gallery && window.PhotoSwipeLightbox && window.PhotoSwipe && gallery.querySelector('a.frame[data-pswp-width]')) {
+    var chevron = '<svg aria-hidden="true" class="pswp__icn" viewBox="0 0 24 24" width="30" height="30"><path d="M15 4.5 7.5 12 15 19.5"/></svg>';
+    var heading = document.querySelector('.project-head h1');
+    var viewer = new window.PhotoSwipeLightbox({
+      gallery: gallery,
+      children: 'a.frame[data-pswp-width]',
+      pswpModule: window.PhotoSwipe,
+      mainClass: 'abl-viewer',
+      bgOpacity: 1,
+      showHideAnimationType: 'fade',
+      showAnimationDuration: 220,
+      hideAnimationDuration: 180,
+      zoom: false,
+      closeTitle: 'Close',
+      arrowPrevTitle: 'Previous picture',
+      arrowNextTitle: 'Next picture',
+      errorMsg: 'This picture could not be loaded.',
+      closeSVG: '<span class="pswp__word">Close</span><svg aria-hidden="true" class="pswp__icn" viewBox="0 0 24 24" width="26" height="26"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+      arrowPrevSVG: chevron,
+      arrowNextSVG: chevron,
+      preloaderSVG: '<span class="pswp__word">Loading</span>',
+      // The room kept clear around a picture: the bar above it, the caption beneath it and, in a window wide
+      // enough to show them, the arrows at its sides. The stylesheet's heights for the bar and the caption are
+      // these same numbers (".abl-viewer" in site.css); change the two together.
+      paddingFn: function (size) {
+        var wide = size.x >= 720;
+        var low = size.y < 500;
+        return { top: low ? 44 : (wide ? 56 : 52), bottom: low ? 44 : (wide ? 68 : 80), left: wide ? 76 : 0, right: wide ? 76 : 0 };
+      }
+    });
+
+    // What the viewer takes from a picture's link beyond its file: the caption, and the "lift" of a drawing made
+    // on gray paper, so that its paper is the white of the page here as well.
+    viewer.addFilter('domItemData', function (item, link) {
+      item.caption = link.getAttribute('data-caption') || '';
+      item.lift = link.style.getPropertyValue('--lift').trim();
+      return item;
+    });
+    viewer.on('slideInit', function (e) {
+      if (!e.slide.data.lift) return;
+      e.slide.container.classList.add('is-lifted');
+      e.slide.container.style.setProperty('--lift', e.slide.data.lift);
+    });
+    // "Close" is written on its button, so the button needs no tooltip saying so.
+    viewer.addFilter('uiElement', function (element, data) {
+      if (data.name === 'close') element.removeAttribute('title');
+      return element;
+    });
+
+    viewer.on('uiRegister', function () {
+      var pswp = viewer.pswp;
+      // The caption, beneath the picture.
+      pswp.ui.registerElement({
+        name: 'caption',
+        order: 30,
+        isButton: false,
+        appendTo: 'root',
+        onInit: function (element) {
+          var words = document.createElement('span');
+          element.appendChild(words);
+          pswp.on('change', function () {
+            words.textContent = (pswp.currSlide && pswp.currSlide.data.caption) || '';
+          });
+        }
+      });
+      // For a screen reader: which picture is on show and what it shows, said as the pictures change.
+      pswp.ui.registerElement({
+        name: 'status',
+        className: 'pswp__status visually-hidden',
+        order: 31,
+        isButton: false,
+        appendTo: 'root',
+        onInit: function (element) {
+          element.setAttribute('role', 'status');
+          pswp.on('change', function () {
+            var count = pswp.getNumItems();
+            var shows = (pswp.currSlide && pswp.currSlide.data.alt) || '';
+            var place = count > 1 ? 'Picture ' + (pswp.currIndex + 1) + ' of ' + count : '';
+            element.textContent = place && shows ? place + ': ' + shows : place || shows;
+          });
+        }
+      });
+    });
+    viewer.on('afterInit', function () {
+      var dialog = viewer.pswp.element;
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-label', (heading ? heading.textContent + ': ' : '') + 'pictures');
+    });
+
+    // Home and End reach the first and the last picture.
+    viewer.on('keydown', function (e) {
+      var event = e.originalEvent;
+      if (event.ctrlKey || event.metaKey || event.altKey || (event.key !== 'Home' && event.key !== 'End')) return;
+      viewer.pswp.goTo(event.key === 'Home' ? 0 : viewer.pswp.getNumItems() - 1);
+    });
+    // From the moment a picture is opened until the viewer is gone, the keys that would scroll the page behind
+    // it do nothing there (a space on a button still presses it). The library listens to the keyboard only once
+    // the viewer has faded in, so an Esc pressed during that moment is kept and closes the viewer as it arrives.
+    var whileOpen = function (event) {
+      var pswp = viewer.pswp;
+      if (!pswp || event.ctrlKey || event.metaKey || event.altKey) return;
+      var key = event.key;
+      var onButton = event.target && event.target.closest && event.target.closest('button');
+      if (/^(Arrow(Up|Down|Left|Right)|Page(Up|Down)|Home|End)$/.test(key) || (key === ' ' && !onButton)) event.preventDefault();
+      if (key === 'Escape' && !pswp.opener.isOpen && !pswp.isDestroying) pswp.on('openingAnimationEnd', function () { pswp.close(); });
+    };
+    viewer.on('destroy', function () { document.removeEventListener('keydown', whileOpen); });
+    // Whether a picture was opened from the keyboard or with the pointer decides where the keyboard's focus goes
+    // (below). The library judges by the place of the click, taking a click with no place for the keyboard's,
+    // and Safari gives a click made with the Enter key the place of the picture's middle; the click's own kind is
+    // read here instead, before the library sees the click. While the viewer is open a picture's link opens
+    // nothing else: a link that kept the focus behind the viewer would answer Enter by leaving the page for its file.
+    var byKeyboard = false;
+    gallery.addEventListener('click', function (event) {
+      if (!event.target.closest || !event.target.closest('a.frame[data-pswp-width]')) return;
+      if (viewer.pswp) { event.preventDefault(); return; }
+      byKeyboard = event.pointerType === '' || event.detail === 0 || (!event.clientX && !event.clientY);
+    }, true);
+
+    // The browser's Back closes the viewer and stays on the page; without this it would leave the project, and
+    // on a phone Back is how an open picture is most often dismissed. Opening the viewer adds an entry to the
+    // history, and closing it by any other means takes that entry away again. Where the history cannot be
+    // written (some embedded windows), the viewer works without it.
+    var held = false;
+    var marked = function () {
+      try { return !!(window.history.state && window.history.state.ablViewer); } catch (err) { return false; }
+    };
+    // A page reloaded while the viewer was open: the entry stays, and is an ordinary one again.
+    if (marked()) { try { window.history.replaceState(null, ''); } catch (err) { /* history is optional */ } }
+    viewer.on('beforeOpen', function () {
+      document.addEventListener('keydown', whileOpen);
+      // A picture opened from the keyboard: the focus moves into the viewer, and when the viewer closes it returns
+      // to the picture's link with its ring, so that the keyboard's place on the page is kept (the library does
+      // both once it knows no pointer opened the viewer). A picture opened with the pointer leaves the browser's
+      // focus on its link behind the viewer, and closing with Esc would then draw the keyboard's ring around
+      // that picture on the page; the link lets go of the focus. If Tab is used in the viewer after all, the
+      // focus still returns to the link.
+      var link = document.activeElement;
+      if (byKeyboard) viewer.pswp.options.initialPointerPos = null;
+      else if (link && link.matches && link.matches('.project a.frame')) link.blur();
+      try { window.history.pushState({ ablViewer: true }, ''); } catch (err) { /* history is optional */ }
+      held = marked();
+    });
+    viewer.on('close', function () {
+      var back = held && marked();
+      held = false;
+      if (back) window.history.back();
+    });
+    window.addEventListener('popstate', function () {
+      var pswp = viewer.pswp;
+      if (!held || !pswp) return;
+      held = false;
+      if (pswp.opener.isOpen) pswp.destroy();
+      else pswp.on('openingAnimationEnd', function () { pswp.destroy(); });
+    });
+
+    viewer.init();
+  }
+
   // Pictures and passages fade in as they come into view.
   var targets = document.querySelectorAll('.project-list > li, .tile-row > li, .drawing-row > li, .photo-row, .plan, .statement-text, .firm-text, .person, .part-figure');
   if ('IntersectionObserver' in window && targets.length) {

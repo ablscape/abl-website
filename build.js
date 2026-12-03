@@ -180,7 +180,8 @@ function brokenLinks() {
     const html = fs.readFileSync(full, 'utf8');
     const targets = [];
     html.replace(/\s(?:href|src|action)="([^"]*)"/g, (m, target) => { targets.push(target); return m; });
-    html.replace(/\ssrcset="([^"]*)"/g, (m, set) => { set.split(',').forEach((part) => targets.push(part.trim().split(/\s+/)[0])); return m; });
+    // "data-pswp-srcset" lists the sizes of a picture that the viewer on a project page may ask for.
+    html.replace(/\s(?:data-pswp-)?srcset="([^"]*)"/g, (m, set) => { set.split(',').forEach((part) => targets.push(part.trim().split(/\s+/)[0])); return m; });
     targets.forEach((target) => {
       if (!target || /^(https?:|mailto:|tel:|data:|#)/.test(target)) return;
       const clean = target.split('#')[0].split('?')[0];

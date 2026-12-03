@@ -36,13 +36,37 @@ module.exports = function projectPage(ctx, project, next) {
           ${paragraphs(project.description)}
         </div>`]];
 
+  const captionText = (image) => [image.caption ? esc(image.caption) : '', image.credit ? `Photograph: ${esc(image.credit)}.` : ''].filter(Boolean).join(' ');
   const caption = (image) => {
-    const text = [image.caption ? esc(image.caption) : '', image.credit ? `Photograph: ${esc(image.credit)}.` : ''].filter(Boolean).join(' ');
+    const text = captionText(image);
     return text ? `<figcaption>${text}</figcaption>` : '';
   };
 
+  // The frame of every picture on the page is a link to the picture's largest file (Thomas, December 3, 2026:
+  // "if we click on a picture, we can view it larger"). The script opens the picture in the viewer, as large as
+  // the window allows, with its own caption (static/assets/js/site.js, "The picture viewer"); the link carries
+  // what the viewer needs: the file's size, its other sizes and the caption. Without the script the link opens
+  // the file itself. "sheet" marks one of the firm's drawings, whose paper takes the page's color.
+  const frame = (image, o) => {
+    const base = `/work/${project.slug}/photos/`;
+    const largest = image.variants[image.variants.length - 1];
+    const height = Math.round(image.height * largest.width / image.width);
+    const srcset = image.variants.map((v) => `${u(base + v.name)} ${v.width}w`).join(', ');
+    const words = captionText(image);
+    const attrs = [
+      `class="frame${o.cls ? ` ${o.cls}` : ''}"`,
+      `${o.sheet ? 'data-sheet' : 'data-photo'}${o.style || ''}`,
+      `href="${u(base + largest.name)}"`,
+      `data-pswp-width="${largest.width}"`,
+      `data-pswp-height="${height}"`,
+      `data-pswp-srcset="${srcset}"`,
+      words ? `data-caption="${words}"` : '',
+    ].filter(Boolean);
+    return `<a ${attrs.join(' ')}>${picture(ctx, project, image, { sizes: o.sizes, lazy: o.lazy !== false })}</a>`;
+  };
+
   const photoFigure = (photo, sizes) => `<figure${frameStyle(photo)}>
-      <div class="frame" data-photo>${picture(ctx, project, photo, { sizes })}</div>
+      ${frame(photo, { sizes })}
       ${caption(photo)}
     </figure>`;
 
@@ -56,7 +80,7 @@ module.exports = function projectPage(ctx, project, next) {
   const groups = [];
   for (let i = 0; i < rest.length; i += 2) groups.push(rest.slice(i, i + 2));
   const sheetFigure = (d, sizes) => `<figure class="plan">
-      <div class="frame" data-sheet${liftStyle(d)}>${picture(ctx, project, d, { sizes })}</div>
+      ${frame(d, { sheet: true, style: liftStyle(d), sizes })}
       ${caption(d)}
     </figure>`;
   const groupHtml = (group) => {
@@ -69,41 +93,38 @@ module.exports = function projectPage(ctx, project, next) {
     return `<div class="photo-row ${cls}${sheets ? ' sheet-row' : ''}">\n    ${group.map((image, i) => (image.isDrawing ? sheetFigure(image, sizesOf(i)) : photoFigure(image, sizesOf(i)))).join('\n    ')}\n  </div>`;
   };
 
+  // A drawing beside the photograph of what was built from it: one caption under the two on the page, and in the
+  // viewer each picture under its own.
+  const planPairHtml = (plan, photo) => {
+    const words = [plan.caption, photo.caption, photo.credit ? `Photograph: ${photo.credit}.` : ''].filter(Boolean).map(esc).join(' ');
+    return `<figure class="plan plan-pair">
+      ${frame(plan, { cls: 'pair-plan', sheet: true, style: liftStyle(plan), sizes: '(min-width: 900px) 58vw, 100vw' })}
+      ${frame(photo, { cls: 'pair-photo', sizes: '(min-width: 900px) 42vw, 100vw' })}
+      ${words ? `<figcaption>${words}</figcaption>` : ''}
+    </figure>`;
+  };
+
   const drawingHtml = (d) => {
     if (!d.builtPhoto) {
       return `<figure class="plan">
-      <div class="frame" data-sheet${frameStyle(d)}>${picture(ctx, project, d, { sizes: '(min-width: 1100px) 1100px, 100vw' })}</div>
+      ${frame(d, { sheet: true, style: frameStyle(d), sizes: '(min-width: 1100px) 1100px, 100vw' })}
       ${caption(d)}
     </figure>`;
     }
     // The drawing and the place as built, side by side; one caption for the two.
-    const photo = d.builtPhoto;
-    const words = [d.caption, photo.caption, photo.credit ? `Photograph: ${photo.credit}.` : ''].filter(Boolean).map(esc).join(' ');
-    return `<figure class="plan plan-pair">
-      <div class="frame pair-plan" data-sheet${liftStyle(d)}>${picture(ctx, project, d, { sizes: '(min-width: 900px) 58vw, 100vw' })}</div>
-      <div class="frame pair-photo" data-photo>${picture(ctx, project, photo, { sizes: '(min-width: 900px) 42vw, 100vw' })}</div>
-      ${words ? `<figcaption>${words}</figcaption>` : ''}
-    </figure>`;
+    return planPairHtml(d, d.builtPhoto);
   };
 
   // Computer renderings stand after the photographs, two to a line and smaller, as plain pictures.
   const renderings = project.drawings.filter((d) => d !== cover && d.rendering === true);
   const renderingHtml = renderings.length ? `<div class="photo-row rendering-row${renderings.length === 1 ? ' is-single' : ''}">
     ${renderings.map((d) => `<figure>
-      <div class="frame" data-photo>${picture(ctx, project, d, { sizes: '(min-width: 900px) 48vw, 100vw' })}</div>
+      ${frame(d, { sizes: '(min-width: 900px) 48vw, 100vw' })}
       ${caption(d)}
     </figure>`).join('\n    ')}
   </div>` : '';
 
   // The pictures a part of the story names ("figures" in project.json) follow that part's text.
-  const planPairHtml = (plan, photo) => {
-    const words = [plan.caption, photo.caption, photo.credit ? `Photograph: ${photo.credit}.` : ''].filter(Boolean).map(esc).join(' ');
-    return `<figure class="plan plan-pair">
-      <div class="frame pair-plan" data-sheet${liftStyle(plan)}>${picture(ctx, project, plan, { sizes: '(min-width: 900px) 58vw, 100vw' })}</div>
-      <div class="frame pair-photo" data-photo>${picture(ctx, project, photo, { sizes: '(min-width: 900px) 42vw, 100vw' })}</div>
-      ${words ? `<figcaption>${words}</figcaption>` : ''}
-    </figure>`;
-  };
   const figureHtml = (entry) => {
     if (entry.kind === 'plan') return drawingHtml({ ...entry.image, builtPhoto: null });
     if (entry.kind === 'photo') return groupHtml([entry.image]);
@@ -167,9 +188,12 @@ module.exports = function projectPage(ctx, project, next) {
     description: project.summary,
     image: `/work/${project.slug}/photos/${largest}`,
     bodyClass: 'project-page',
+    // The picture viewer's library (PhotoSwipe, static/assets/vendor/photoswipe/) is loaded on project pages only.
+    styles: ['/assets/vendor/photoswipe/photoswipe.css'],
+    scripts: ['/assets/vendor/photoswipe/photoswipe.umd.min.js', '/assets/vendor/photoswipe/photoswipe-lightbox.umd.min.js'],
     body: `<article class="project">
   <figure class="project-hero ${cover.isDrawing ? 'is-drawing' : 'is-photo'}">
-    <div class="frame"${cover.isDrawing ? ` data-sheet${liftStyle(cover)}` : ' data-photo'}>${picture(ctx, project, cover, { sizes: '100vw', lazy: false })}</div>
+    ${frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false })}
     ${caption(cover)}
   </figure>
   <div class="project-body">

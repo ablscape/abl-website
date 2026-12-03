@@ -46,7 +46,7 @@ module.exports = function layout(ctx, page) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 ${page.image ? `<meta property="og:image" content="${esc(base + page.image)}">\n` : ''}<link rel="icon" href="${u('/favicon.ico')}" sizes="any">
-<link rel="stylesheet" href="${u('/assets/css/site.css')}">
+${(page.styles || []).map((href) => `<link rel="stylesheet" href="${u(href)}">\n`).join('')}<link rel="stylesheet" href="${u('/assets/css/site.css')}">
 <script>
 document.documentElement.className = 'js';
 // A page reached by a link opens at its top, wherever the last page was left, and whatever the browser or the
@@ -59,6 +59,8 @@ document.documentElement.className = 'js';
     var a = event.target && event.target.closest ? event.target.closest('a[href]') : null;
     if (!a || a.target === '_blank' || a.origin !== window.location.origin) return;
     if (a.pathname === window.location.pathname && a.hash) return;
+    // A picture on a project page opens in the viewer, on the same page: no page is being left.
+    if (a.hasAttribute('data-pswp-width')) return;
     try { window.sessionStorage.setItem('abl-by-link', '1'); } catch (e) { /* storage is optional */ }
   }, true);
   var entry = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
@@ -110,7 +112,7 @@ ${page.foot ? `${page.foot}\n` : ''}<footer class="site-footer" data-photo>
     </div>
   </div>
 </footer>
-<script src="${u('/assets/js/site.js')}" defer></script>
+${(page.scripts || []).map((src) => `<script src="${u(src)}" defer></script>\n`).join('')}<script src="${u('/assets/js/site.js')}" defer></script>
 </body>
 </html>
 `;
