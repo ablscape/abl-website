@@ -358,6 +358,19 @@ async def by_touch(p, engine, base, many):
         d = await state(pg)
         check(f'{tag}: a double tap enlarges', d['zoomed'] and d['rect'][2] > w0, f"{w0} to {d['rect'][2]}")
         await pg.touchscreen.tap(195, 420); await pg.wait_for_timeout(90); await pg.touchscreen.tap(195, 420); await pg.wait_for_timeout(900)
+        async def pinch(d0, d1, cx=195, cy=330, steps=12):
+            await cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': cx - d0, 'y': cy, 'id': 0}, {'x': cx + d0, 'y': cy, 'id': 1}]})
+            for i in range(1, steps + 1):
+                d = d0 + (d1 - d0) * i / steps
+                await cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': cx - d, 'y': cy, 'id': 0}, {'x': cx + d, 'y': cy, 'id': 1}]})
+                await pg.wait_for_timeout(16)
+            await cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+        await pinch(30, 170); await pg.wait_for_timeout(900)
+        d = await state(pg)
+        check(f'{tag}: a pinch enlarges, and never past the file\'s own size', d['zoomed'] and w0 < d['rect'][2] <= sizes[1][0] + 1, f"{w0} to {d['rect'][2]} of {sizes[1][0]}")
+        await pinch(170, 30); await pg.wait_for_timeout(900)
+        d = await state(pg)
+        check(f'{tag}: and a pinch the other way returns it', bool(d) and not d['zoomed'] and d['rect'][2] == w0, d and d['rect'][2])
         await swipe(195, 300, 195, 640, steps=10)
         check(f'{tag}: a drag down closes', await gone(pg))
         await pg.wait_for_timeout(300)

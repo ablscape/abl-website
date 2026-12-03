@@ -279,6 +279,9 @@
       showHideAnimationType: 'fade',
       showAnimationDuration: 220,
       hideAnimationDuration: 180,
+      // A picture is never shown larger than its file, by a click or by a pinch: the firm found an enlarged
+      // drawing blurry, and nothing on the pages is enlarged past its own pixels.
+      maxZoomLevel: 1,
       zoom: false,
       closeTitle: 'Close',
       arrowPrevTitle: 'Previous picture',
