@@ -33,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, 'preview')
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else None
 LINKS = '.project a.frame[data-pswp-width]'
+HEADS = {}
 results = []
 
 
@@ -82,13 +83,16 @@ async def y(pg):
 
 
 def pages():
-    """The built project pages: (slug, number of pictures, sizes of their largest files, has a lifted drawing)."""
+    """The built project pages: (slug, number of pictures that open, sizes of their largest files, has a lifted
+    drawing that opens). HEADS says what stands at the head of each: 'photo' or 'drawing'."""
     found = []
     for f in sorted(glob.glob(os.path.join(BUILD, 'work', '*', 'index.html'))):
         html = open(f, encoding='utf-8').read()
+        slug = os.path.basename(os.path.dirname(f))
         links = re.findall(r'<a class="frame[^>]*data-pswp-width="(\d+)" data-pswp-height="(\d+)"[^>]*>', html)
         lifted = bool(re.search(r'<a class="frame[^>]*--lift:', html))
-        found.append((os.path.basename(os.path.dirname(f)), len(links), [(int(w), int(h)) for w, h in links], lifted))
+        HEADS[slug] = 'photo' if 'class="project-hero is-photo"' in html else 'drawing'
+        found.append((slug, len(links), [(int(w), int(h)) for w, h in links], lifted))
     return found
 
 
@@ -121,7 +125,8 @@ async def by_mouse(p, engine, base, many):
     title = await pg.evaluate('document.querySelector(".project-head h1").textContent')
     check(f'{tag}: library loaded', await pg.evaluate('() => !!(window.PhotoSwipe && window.PhotoSwipeLightbox)'))
     frames = pg.locator(LINKS)
-    check(f'{tag}: every picture is a link', await frames.count() == n and n == await pg.evaluate('document.querySelectorAll(".project .frame").length'), n)
+    every = await pg.evaluate('document.querySelectorAll(".project .frame").length')
+    check(f'{tag}: every picture is a link, but a photograph at the head', await frames.count() == n and n == every - (1 if HEADS[slug] == 'photo' else 0), [n, every, HEADS[slug]])
     await frames.nth(1).scroll_into_view_if_needed(); await pg.wait_for_timeout(900)
     cur = await frames.nth(1).evaluate('el => getComputedStyle(el).cursor')
     check(f'{tag}: the cursor over a picture says it enlarges', cur == 'zoom-in', cur)
@@ -169,6 +174,10 @@ async def by_mouse(p, engine, base, many):
         await pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] / 2); await pg.wait_for_timeout(800)
         z = await state(pg)
         check(f'{tag}: a click enlarges the picture', z['zoomed'] and z['rect'][2] > box[2], f"{box[2]} to {z['rect'][2]}")
+        for _ in range(20):   # the caption fades out; give the fade time to end
+            if float(z['captionOpacity']) < 0.05:
+                break
+            await pg.wait_for_timeout(100); z = await state(pg)
         check(f'{tag}: the caption leaves while it is enlarged', float(z['captionOpacity']) < 0.05, z['captionOpacity'])
         await shot(pg, f'{tag}-enlarged')
         await pg.mouse.click(720, 450); await pg.wait_for_timeout(800)
@@ -247,6 +256,50 @@ async def by_mouse(p, engine, base, many):
         await shot(pg, f'{tag}-sheet')
         await pg.keyboard.press('Escape'); await gone(pg)
     check(f'{tag}: nothing in the console', not errors, errors[:3])
+    await b.close()
+
+
+async def at_the_head(p, engine, base, found):
+    """The picture at the head of a project page: a photograph there does not open, a drawing does."""
+    b = await launch(p, engine)
+    photo = next((f for f in found if HEADS[f[0]] == 'photo'), None)
+    drawing = next((f for f in found if HEADS[f[0]] == 'drawing' and f[1] > 1), None)
+    if photo:
+        slug, n, _, _ = photo
+        pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page(); errors = []; watch(pg, errors)
+        await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(900)
+        lead = pg.locator('.project-hero .frame')
+        what = await lead.evaluate('el => [el.tagName, el.hasAttribute("href"), getComputedStyle(el).cursor, el.tabIndex]')
+        check(f'{engine}: a photograph at the head is a plain picture, not a link', what[0] == 'DIV' and not what[1] and what[2] != 'zoom-in' and what[3] < 0, what)
+        url = pg.url
+        await lead.click(); await pg.wait_for_timeout(700)
+        check(f'{engine}: and a click on it opens nothing', await gone(pg, 100) and pg.url == url and await pg.evaluate('JSON.stringify(history.state)') == 'null')
+        await pg.locator(LINKS).first.scroll_into_view_if_needed(); await pg.wait_for_timeout(700)
+        await pg.locator(LINKS).first.click(); await pg.wait_for_timeout(1000)
+        s = await state(pg)
+        want = await pg.locator(LINKS).first.get_attribute('href')
+        check(f'{engine}: the first picture below it is the first in the viewer', bool(s) and s['counter'] == f'1 / {n}' and (s['src'] or '').split('-')[0] == want.split('/')[-1].split('-')[0], s and [s['counter'], s['src']])
+        await pg.keyboard.press('End'); await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(600)
+        s = await state(pg)
+        lead_file = (await pg.evaluate('document.querySelector(".project-hero img").currentSrc')).split('/')[-1].split('-')[0]
+        check(f'{engine}: and the photograph at the head is not among the viewer\'s pictures', bool(s) and s['counter'] == f'1 / {n}' and (s['src'] or '').split('-')[0] != lead_file, s and [s['counter'], s['src'], lead_file])
+        check(f'{engine}: nothing in the console at the head', not errors, errors[:3])
+        await pg.context.close()
+        if engine != 'firefox':
+            ctx = await b.new_context(**p.devices['iPhone 13']); pg = await ctx.new_page()
+            await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(900)
+            url = pg.url
+            await pg.locator('.project-hero .frame').tap(); await pg.wait_for_timeout(700)
+            check(f'{engine} as a phone: a tap on the photograph at the head opens nothing', await gone(pg, 100) and pg.url == url)
+            await ctx.close()
+    if drawing:
+        slug, n, _, _ = drawing
+        pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page()
+        await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(900)
+        await pg.locator('.project-hero a.frame').click(); await pg.wait_for_timeout(1000)
+        s = await state(pg)
+        check(f'{engine}: a drawing at the head opens, the first of the page\'s pictures', bool(s) and s['open'] and s['counter'] == f'1 / {n}', s and s['counter'])
+        await pg.context.close()
     await b.close()
 
 
@@ -451,6 +504,7 @@ async def main():
                 sys.exit('Chrome\'s engine is needed: python3 -m playwright install chromium')
             for engine in engines:
                 await by_mouse(p, engine, base, many)
+                await at_the_head(p, engine, base, found)
             await special(p, base, many, single, lifted)
             await slow(p, base, many)
             for engine in [e for e in engines if e != 'firefox']:   # Firefox has no phone to imitate

@@ -42,27 +42,36 @@ module.exports = function projectPage(ctx, project, next) {
     return text ? `<figcaption>${text}</figcaption>` : '';
   };
 
-  // The frame of every picture on the page is a link to the picture's largest file (Thomas, December 3, 2026:
-  // "if we click on a picture, we can view it larger"). The script opens the picture in the viewer, as large as
-  // the window allows, with its own caption (static/assets/js/site.js, "The picture viewer"); the link carries
-  // what the viewer needs: the file's size, its other sizes and the caption. Without the script the link opens
-  // the file itself. "sheet" marks one of the firm's drawings, whose paper takes the page's color.
+  // The frame of a picture on the page is a link to the picture's largest file (Thomas, December 3, 2026: "if we
+  // click on a picture, we can view it larger"). The script opens the picture in the viewer, as large as the
+  // window allows, with its own caption (static/assets/js/site.js, "The picture viewer"); the link carries what
+  // the viewer needs: the file's size, its other sizes and the caption. Without the script the link opens the
+  // file itself. "sheet" marks one of the firm's drawings, whose paper takes the page's color.
+  // "opens: false" leaves a picture out of the viewer: its frame is then a plain block, as every frame was before
+  // the viewer, and nothing happens under a click. The photograph at the head of the page is the one such picture
+  // (see the lead, below).
+  let openable = 0;   // how many of this page's pictures open; the viewer's library is loaded only if one does
   const frame = (image, o) => {
+    const cls = `class="frame${o.cls ? ` ${o.cls}` : ''}"`;
+    const kind = `${o.sheet ? 'data-sheet' : 'data-photo'}${o.style || ''}`;
+    const img = picture(ctx, project, image, { sizes: o.sizes, lazy: o.lazy !== false });
+    if (o.opens === false) return `<div ${cls} ${kind}>${img}</div>`;
+    openable += 1;
     const base = `/work/${project.slug}/photos/`;
     const largest = image.variants[image.variants.length - 1];
     const height = Math.round(image.height * largest.width / image.width);
     const srcset = image.variants.map((v) => `${u(base + v.name)} ${v.width}w`).join(', ');
     const words = captionText(image);
     const attrs = [
-      `class="frame${o.cls ? ` ${o.cls}` : ''}"`,
-      `${o.sheet ? 'data-sheet' : 'data-photo'}${o.style || ''}`,
+      cls,
+      kind,
       `href="${u(base + largest.name)}"`,
       `data-pswp-width="${largest.width}"`,
       `data-pswp-height="${height}"`,
       `data-pswp-srcset="${srcset}"`,
       words ? `data-caption="${words}"` : '',
     ].filter(Boolean);
-    return `<a ${attrs.join(' ')}>${picture(ctx, project, image, { sizes: o.sizes, lazy: o.lazy !== false })}</a>`;
+    return `<a ${attrs.join(' ')}>${img}</a>`;
   };
 
   const photoFigure = (photo, sizes) => `<figure${frameStyle(photo)}>
@@ -183,17 +192,26 @@ module.exports = function projectPage(ctx, project, next) {
 
   const largest = cover.variants[cover.variants.length - 1].name;
 
+  // The lead. A photograph at the head of the page does not open in the viewer: it stands across the page
+  // already, and Thomas asked for it to be left out the day the viewer was built ("the header photos i don' think
+  // need to be tap to enlarge", December 3, 2026). A drawing at the head still opens: on 11 pages it is the one
+  // picture, and its lettering is what a visitor enlarges a sheet to read. (Whether a drawing at the head should
+  // open was put to Thomas the same day; change "opens" here when he says.)
+  const lead = frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false, opens: Boolean(cover.isDrawing) });
+  // The viewer's library (PhotoSwipe, static/assets/vendor/photoswipe/) is loaded only on a project page with a
+  // picture that opens.
+  const viewer = openable > 0;
+
   return {
     title: project.title,
     description: project.summary,
     image: `/work/${project.slug}/photos/${largest}`,
     bodyClass: 'project-page',
-    // The picture viewer's library (PhotoSwipe, static/assets/vendor/photoswipe/) is loaded on project pages only.
-    styles: ['/assets/vendor/photoswipe/photoswipe.css'],
-    scripts: ['/assets/vendor/photoswipe/photoswipe.umd.min.js', '/assets/vendor/photoswipe/photoswipe-lightbox.umd.min.js'],
+    styles: viewer ? ['/assets/vendor/photoswipe/photoswipe.css'] : [],
+    scripts: viewer ? ['/assets/vendor/photoswipe/photoswipe.umd.min.js', '/assets/vendor/photoswipe/photoswipe-lightbox.umd.min.js'] : [],
     body: `<article class="project">
   <figure class="project-hero ${cover.isDrawing ? 'is-drawing' : 'is-photo'}">
-    ${frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false })}
+    ${lead}
     ${caption(cover)}
   </figure>
   <div class="project-body">
