@@ -315,7 +315,7 @@ async def at_the_head(p, engine, base, found):
     await b.close()
 
 
-async def special(p, base, many, single, lifted):
+async def special(p, base, many, single, lifted, found):
     """One picture alone; a drawing on gray paper; less motion; a slow and a missing file; no scripts."""
     b = await launch(p, 'chromium')
     if single:
@@ -338,6 +338,27 @@ async def special(p, base, many, single, lifted):
     s = await state(pg)
     check('a drawing on gray paper keeps its lift in the viewer', bool(s) and bool(lift) and f'brightness({lift})' in (s['filter'] or ''), s and s['filter'])
     await shot(pg, 'lifted')
+    await pg.context.close()
+    # A picture whose file is smaller than its place on the page opens at the size it has on the page: at the
+    # file's size it shrank under the click. (On December 3, 2026 the second photograph of Courthouse Square is one:
+    # 640 pixels wide, 1,025 on the page in this window. With larger originals the check finds none and says so.)
+    pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page(); tried = False
+    for slug, n, sizes, _ in found:
+        if tried or not any(w < 1000 for w, h in sizes):
+            continue
+        await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(600)
+        i = await pg.evaluate(f'[...document.querySelectorAll("{LINKS}")].findIndex(a => a.querySelector("img").getBoundingClientRect().width > +a.dataset.pswpWidth + 1)')
+        if i < 0:
+            continue
+        link = pg.locator(LINKS).nth(i)
+        await link.scroll_into_view_if_needed(); await pg.wait_for_timeout(700)
+        on = await link.evaluate('a => [a.querySelector("img").getBoundingClientRect().width, +a.dataset.pswpWidth]')
+        await link.click(); await pg.wait_for_timeout(1100)
+        s = await state(pg); tried = True
+        check('a picture whose file is smaller than its place on the page opens as large as it stands there', bool(s) and abs(s['rect'][2] - on[0]) <= 1.5 and s['rect'][2] > on[1], [slug, s and s['rect'][2], round(on[0]), on[1]])
+        await shot(pg, 'small-file')
+    if not tried:
+        print('note: no picture stands larger on the page than its file in a window 1,440 wide; nothing to check there')
     await pg.context.close()
     ctx = await b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
     pg = await ctx.new_page()
@@ -467,14 +488,14 @@ async def sweep(p, engine, base, found):
     bad = []; pictures = 0; plain = 0
     for slug, n, _, _ in found:
         await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(350)
-        links = await pg.evaluate(f'[...document.querySelectorAll("{LINKS}")].map(a => [a.getAttribute("href").split("/").slice(-1)[0], a.getAttribute("data-caption") || "", +a.dataset.pswpWidth, +a.dataset.pswpHeight])')
+        links = await pg.evaluate(f'[...document.querySelectorAll("{LINKS}")].map(a => [a.getAttribute("href").split("/").slice(-1)[0], a.getAttribute("data-caption") || "", +a.dataset.pswpWidth, +a.dataset.pswpHeight, a.querySelector("img").getBoundingClientRect().width])')
         if len(links) != n: bad.append(f'{slug}: {len(links)} links in the page, {n} in its file')
         if not links:   # the page is its lead and nothing else: nothing opens, and the viewer is not loaded
             plain += 1
             if await pg.evaluate('!!(window.PhotoSwipe || window.PhotoSwipeLightbox)'): bad.append(f'{slug}: loads the viewer with nothing to open')
             continue
         await pg.locator(LINKS).first.click(); await pg.wait_for_timeout(500)
-        for i, (name, cap, w, h) in enumerate(links):
+        for i, (name, cap, w, h, on_page) in enumerate(links):
             s = None
             for _ in range(50):
                 s = await state(pg)
@@ -490,8 +511,13 @@ async def sweep(p, engine, base, found):
                 if s['caption'] != cap: wrong.append(f"caption {s['caption']!r}")
                 if (s['src'] or '').split('-')[0] != name.split('-')[0]: wrong.append(f"file {s['src']}")
                 if s['natural'] and s['natural'][0] and abs(s['natural'][0] / s['natural'][1] - w / h) > 0.004: wrong.append('proportions')
-                if s['rect'] and s['rect'][2] > w + 1: wrong.append(f"enlarged past its file ({s['rect'][2]} of {w})")
+                # As large as its room allows (1,288 by 776 in this window) and no larger than its file; and where
+                # the page shows a small file larger than the file is, as large as the page shows it and no larger.
+                most = max(w, on_page); room = min(1440 - 152, (900 - 124) * w / h); due = min(most, room)
+                if s['rect'] and s['rect'][2] > most + 1: wrong.append(f"enlarged past its file ({s['rect'][2]} of {w})")
                 if s['rect'] and (s['rect'][2] > 1440 - 152 + 1 or s['rect'][3] > 900 - 124 + 1): wrong.append(f"outside its room {s['rect']}")
+                if s['rect'] and s['rect'][2] < min(on_page, room) - 1.5: wrong.append(f"smaller than it stands on the page ({s['rect'][2]} against {on_page:.0f})")
+                if s['rect'] and abs(s['rect'][2] - due) > 1.5: wrong.append(f"{s['rect'][2]} wide where {due:.0f} is due")
             if wrong: bad.append(f'{slug} {name}: ' + ', '.join(wrong))
             if i < len(links) - 1:
                 await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(60)
@@ -526,7 +552,7 @@ async def main():
             for engine in engines:
                 await by_mouse(p, engine, base, many)
                 await at_the_head(p, engine, base, found)
-            await special(p, base, many, single, lifted)
+            await special(p, base, many, single, lifted, found)
             await slow(p, base, many)
             for engine in [e for e in engines if e != 'firefox']:   # Firefox has no phone to imitate
                 await by_touch(p, engine, base, many)

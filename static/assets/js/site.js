@@ -311,6 +311,17 @@
     viewer.addFilter('domItemData', function (item, link) {
       item.caption = link.getAttribute('data-caption') || '';
       item.lift = link.style.getPropertyValue('--lift').trim();
+      // A picture never opens smaller than it stands on the page. The viewer shows a picture no larger than the
+      // size its link states, which is its largest file's. A few files are smaller than their place on the page
+      // (the second photograph of Courthouse Square is 640 pixels wide and stands 1,025 wide in a window of
+      // 1,440), and opened at the file's size such a picture shrank under the click. For those the size stated
+      // is the size on the page: the picture opens as it stands there, and no larger.
+      var shown = link.querySelector('img');
+      var onPage = shown ? shown.getBoundingClientRect().width : 0;
+      if (item.w && item.h && onPage > item.w) {
+        item.h = item.height = Math.round(item.h * onPage / item.w);
+        item.w = item.width = Math.round(onPage);
+      }
       return item;
     });
     viewer.on('slideInit', function (e) {
