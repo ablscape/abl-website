@@ -253,19 +253,22 @@
     });
   }
 
-  // The picture viewer. On a project page the frame of every picture is a link to the picture's largest file
-  // (templates/project.js). A click, a tap or the Enter key opens the picture as large as the window allows, on
-  // the page's own white, with its caption beneath it, its number among the page's pictures at the upper left
-  // and Close at the upper right (Thomas, December 3, 2026: "if we click on a picture, we can view it larger";
-  // he chose white over a dark surround, so that a sheet stays ink on the page). The arrows at the sides and
-  // the arrow keys move between the pictures, Home and End reach the first and the last, and Esc closes. A
-  // click on the picture enlarges it toward its file's own pixels, a drag moves it about, and a second click
-  // returns it. On a phone a swipe moves between the pictures, a pinch or a double tap enlarges, a drag down
-  // closes, and a tap hides the words. The browser's Back closes the viewer and stays on the page.
+  // The picture viewer. On a project page the frame of a picture is a link to the picture's largest file
+  // (templates/project.js; the picture at the head of the page is not one). A click, a tap or the Enter key
+  // opens the picture as large as the window allows and never larger than its file, on the page's own white,
+  // with its caption beneath it, its number among the page's pictures at the upper left and Close at the upper
+  // right (Thomas, December 3, 2026: "if we click on a picture, we can view it larger"; he chose white over a
+  // dark surround, so that a sheet stays ink on the page). The arrows at the sides and the arrow keys move
+  // between the pictures, Home and End reach the first and the last, and Esc closes, as does a click on the
+  // picture or beside it. On a phone a swipe moves between the pictures, a drag down closes, and a tap hides
+  // the words. The browser's Back closes the viewer and stays on the page.
+  // That is all it does. A picture opens to fit the window and is not enlarged further, by a click, a double
+  // tap, a pinch or the wheel: the viewer did enlarge for its first hours, and Thomas found it too much ("we
+  // should be able to click on it and for it to expand, but the whole zoom thing is too much").
   // The site's restraint holds here: the viewer fades in and out, a picture changes without sliding unless a
   // finger carries it, and for a visitor whose system asks for less motion the viewer simply appears.
-  // The library is PhotoSwipe (static/assets/vendor/photoswipe/), loaded on project pages only. Without it, or
-  // without this script, a picture's link opens its file.
+  // The library is PhotoSwipe (static/assets/vendor/photoswipe/), loaded only on a project page with a picture
+  // that opens. Without it, or without this script, a picture's link opens its file.
   var gallery = document.querySelector('.project');
   if (gallery && window.PhotoSwipeLightbox && window.PhotoSwipe && gallery.querySelector('a.frame[data-pswp-width]')) {
     var chevron = '<svg aria-hidden="true" class="pswp__icn" viewBox="0 0 24 24" width="30" height="30"><path d="M15 4.5 7.5 12 15 19.5"/></svg>';
@@ -279,9 +282,11 @@
       showHideAnimationType: 'fade',
       showAnimationDuration: 220,
       hideAnimationDuration: 180,
-      // A picture is never shown larger than its file, by a click or by a pinch: the firm found an enlarged
-      // drawing blurry, and nothing on the pages is enlarged past its own pixels.
-      maxZoomLevel: 1,
+      // No enlarging (see above): a click on the open picture closes the viewer, as a click beside it does, and
+      // a second tap is a tap like the first. "isContentZoomable", below, turns off the pinch, the wheel and
+      // the library's Z key.
+      imageClickAction: 'close',
+      doubleTapAction: false,
       zoom: false,
       closeTitle: 'Close',
       arrowPrevTitle: 'Previous picture',
@@ -313,6 +318,7 @@
       e.slide.container.classList.add('is-lifted');
       e.slide.container.style.setProperty('--lift', e.slide.data.lift);
     });
+    viewer.addFilter('isContentZoomable', function () { return false; });
     // "Close" is written on its button, so the button needs no tooltip saying so.
     viewer.addFilter('uiElement', function (element, data) {
       if (data.name === 'close') element.removeAttribute('title');

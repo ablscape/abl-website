@@ -2,10 +2,10 @@
 """Check the picture viewer on the project pages in real browsers.
 
 Builds the pages into preview/ (node build.js --portable --no-notes), serves them from this computer and puts
-the viewer through its paces: the mouse, the keyboard, the browser's Back, less motion, a phone with touch, and
-every picture of every project page. Run it after any change to the viewer (templates/project.js, the part of
-static/assets/js/site.js headed "The picture viewer", ".abl-viewer" in the stylesheet, or the library in
-static/assets/vendor/photoswipe/).
+the viewer through its paces: the mouse, the keyboard, the browser's Back, less motion, a phone with touch, the
+picture at the head of a page (which does not open), and every picture that does open, on every project page. Run
+it after any change to the viewer (templates/project.js, the part of static/assets/js/site.js headed "The picture
+viewer", ".abl-viewer" in the stylesheet, or the library in static/assets/vendor/photoswipe/).
 
 Usage:
     python3 tools/check_viewer.py [folder for screenshots]
@@ -84,7 +84,7 @@ async def y(pg):
 
 def pages():
     """The built project pages: (slug, number of pictures that open, sizes of their largest files, has a lifted
-    drawing that opens). HEADS says what stands at the head of each: 'photo' or 'drawing'."""
+    drawing that opens). HEADS says what stands at the head of each, 'photo' or 'drawing'; neither opens."""
     found = []
     for f in sorted(glob.glob(os.path.join(BUILD, 'work', '*', 'index.html'))):
         html = open(f, encoding='utf-8').read()
@@ -126,10 +126,10 @@ async def by_mouse(p, engine, base, many):
     check(f'{tag}: library loaded', await pg.evaluate('() => !!(window.PhotoSwipe && window.PhotoSwipeLightbox)'))
     frames = pg.locator(LINKS)
     every = await pg.evaluate('document.querySelectorAll(".project .frame").length')
-    check(f'{tag}: every picture is a link, but a photograph at the head', await frames.count() == n and n == every - (1 if HEADS[slug] == 'photo' else 0), [n, every, HEADS[slug]])
+    check(f'{tag}: every picture is a link, but the one at the head', await frames.count() == n and n == every - 1, [n, every])
     await frames.nth(1).scroll_into_view_if_needed(); await pg.wait_for_timeout(900)
     cur = await frames.nth(1).evaluate('el => getComputedStyle(el).cursor')
-    check(f'{tag}: the cursor over a picture says it enlarges', cur == 'zoom-in', cur)
+    check(f'{tag}: the pointer over a picture says it opens', cur == 'zoom-in', cur)
     await frames.nth(1).click(); await pg.wait_for_timeout(1000)
     y0 = await y(pg)
     s = await state(pg)
@@ -164,38 +164,45 @@ async def by_mouse(p, engine, base, many):
     check(f'{tag}: the arrow at the right', (await state(pg))['counter'] == f'2 / {n}')
     await pg.click('.pswp__button--arrow--prev'); await pg.wait_for_timeout(500)
     check(f'{tag}: the arrow at the left', (await state(pg))['counter'] == f'1 / {n}')
-    # A picture whose file is larger than its room enlarges on a click; one that is not closes.
-    # (the room in this window is 1,288 by 776)
-    large = next((i for i, (w, h) in enumerate(sizes) if w > 1300 and h > 790), None)
-    small = next((i for i, (w, h) in enumerate(sizes) if w <= 1288 and h <= 776), None)
-    if large is not None:
-        await pg.evaluate(f'window.pswp.goTo({large})'); await pg.wait_for_timeout(900)
-        box = (await state(pg))['rect']
-        await pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] / 2); await pg.wait_for_timeout(800)
-        z = await state(pg)
-        check(f'{tag}: a click enlarges the picture', z['zoomed'] and z['rect'][2] > box[2], f"{box[2]} to {z['rect'][2]}")
-        for _ in range(20):   # the caption fades out; give the fade time to end
-            if float(z['captionOpacity']) < 0.05:
-                break
-            await pg.wait_for_timeout(100); z = await state(pg)
-        check(f'{tag}: the caption leaves while it is enlarged', float(z['captionOpacity']) < 0.05, z['captionOpacity'])
-        await shot(pg, f'{tag}-enlarged')
-        await pg.mouse.click(720, 450); await pg.wait_for_timeout(800)
-        z = await state(pg)
-        check(f'{tag}: a second click returns it', not z['zoomed'] and abs(z['rect'][2] - box[2]) <= 1, z['rect'][2])
+    # A click on the open picture closes it, so a drag must not be taken for a click: dragged aside with the mouse,
+    # a picture gives way to the next and the viewer stays open.
+    async def drag(x0, y0, x1, y1, steps=12):
+        await pg.mouse.move(x0, y0); await pg.mouse.down()
+        for i in range(1, steps + 1):
+            await pg.mouse.move(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps); await pg.wait_for_timeout(16)
+        await pg.mouse.up()
+    await drag(900, 450, 500, 450); await pg.wait_for_timeout(900)
+    d = await state(pg)
+    check(f'{tag}: dragged aside with the mouse, a picture gives way to the next and the viewer stays open', bool(d) and d['counter'] == f'2 / {n}', d and d['counter'])
+    await drag(500, 450, 900, 450); await pg.wait_for_timeout(900)
+    d = await state(pg)
+    check(f'{tag}: and dragged back, it returns', bool(d) and d['counter'] == f'1 / {n}', d and d['counter'])
+    # A picture opens to fit the window and is not enlarged further: not by the library's Z key, not by the wheel
+    # with Ctrl held (a pinch on a trackpad). The pointer over it says a click puts it back.
+    large = next((i for i, (w, h) in enumerate(sizes) if w > 1300 and h > 790), 0)   # a file larger than its room
+    await pg.evaluate(f'window.pswp.goTo({large})'); await pg.wait_for_timeout(900)
+    box = (await state(pg))['rect']
+    cursor = await pg.evaluate('() => getComputedStyle([...document.querySelectorAll(".pswp__item[aria-hidden=\\"false\\"] img.pswp__img")].pop()).cursor')
+    check(f'{tag}: the pointer over an open picture says a click puts it back', cursor == 'zoom-out', cursor)
+    await pg.keyboard.press('z'); await pg.wait_for_timeout(500)
+    await pg.mouse.move(box[0] + box[2] / 2, box[1] + box[3] / 2)
+    await pg.keyboard.down('Control'); await pg.mouse.wheel(0, -400); await pg.keyboard.up('Control'); await pg.wait_for_timeout(500)
+    await pg.mouse.wheel(0, 300); await pg.wait_for_timeout(400)
+    z = await state(pg)
+    check(f'{tag}: nothing enlarges an open picture', bool(z) and not z['zoomed'] and z['rect'] == box and await y(pg) == y0, z and z['rect'])
     await pg.keyboard.press('Escape')
     check(f'{tag}: Esc closes', await gone(pg))
     await pg.wait_for_timeout(300)
     check(f'{tag}: the history is as it was', await pg.evaluate('JSON.stringify(history.state)') == 'null')
     check(f'{tag}: the page is where it was', abs(await y(pg) - y0) <= 1, [await y(pg), y0])
     check(f'{tag}: opened with the mouse, no ring is left on the page', await pg.evaluate(FOCUS) == 'none', await pg.evaluate(FOCUS))
-    if small is not None:
-        await frames.nth(small).scroll_into_view_if_needed(); await pg.wait_for_timeout(700)
-        await frames.nth(small).click(); await pg.wait_for_timeout(900)
-        sc = await state(pg)
-        await pg.mouse.click(sc['rect'][0] + 40, sc['rect'][1] + 40)
-        check(f'{tag}: a picture already at its file\'s size closes on a click', await gone(pg))
-        await pg.wait_for_timeout(300)
+    await frames.nth(large).scroll_into_view_if_needed(); await pg.wait_for_timeout(700)
+    await frames.nth(large).click(); await pg.wait_for_timeout(900)
+    sc = await state(pg)
+    await pg.mouse.click(sc['rect'][0] + sc['rect'][2] / 2, sc['rect'][1] + sc['rect'][3] / 2)
+    check(f'{tag}: a click on the open picture closes it', await gone(pg))
+    await pg.wait_for_timeout(300)
+    check(f'{tag}: and leaves the history as it was', await pg.evaluate('JSON.stringify(history.state)') == 'null')
     await frames.nth(1).scroll_into_view_if_needed(); await pg.wait_for_timeout(700)
     await frames.nth(1).click(); await pg.wait_for_timeout(900)
     y1 = await y(pg)
@@ -260,45 +267,50 @@ async def by_mouse(p, engine, base, many):
 
 
 async def at_the_head(p, engine, base, found):
-    """The picture at the head of a project page: a photograph there does not open, a drawing does."""
+    """The picture at the head of a project page, a photograph or a drawing, does not open. The pictures below it
+    do, and a page that is its lead and nothing else has no viewer at all."""
     b = await launch(p, engine)
-    photo = next((f for f in found if HEADS[f[0]] == 'photo'), None)
+    photo = next((f for f in found if HEADS[f[0]] == 'photo' and f[1] > 1), None)
     drawing = next((f for f in found if HEADS[f[0]] == 'drawing' and f[1] > 1), None)
-    if photo:
-        slug, n, _, _ = photo
+    alone = next((f for f in found if f[1] == 0), None)
+    for kind, page in (('photograph', photo), ('drawing', drawing)):
+        if not page:
+            continue
+        slug, n, _, _ = page
         pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page(); errors = []; watch(pg, errors)
         await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(900)
         lead = pg.locator('.project-hero .frame')
         what = await lead.evaluate('el => [el.tagName, el.hasAttribute("href"), getComputedStyle(el).cursor, el.tabIndex]')
-        check(f'{engine}: a photograph at the head is a plain picture, not a link', what[0] == 'DIV' and not what[1] and what[2] != 'zoom-in' and what[3] < 0, what)
+        check(f'{engine}: a {kind} at the head is a plain picture, not a link', what[0] == 'DIV' and not what[1] and what[2] != 'zoom-in' and what[3] < 0, what)
         url = pg.url
         await lead.click(); await pg.wait_for_timeout(700)
-        check(f'{engine}: and a click on it opens nothing', await gone(pg, 100) and pg.url == url and await pg.evaluate('JSON.stringify(history.state)') == 'null')
+        check(f'{engine}: and a click on the {kind} opens nothing', await gone(pg, 100) and pg.url == url and await pg.evaluate('JSON.stringify(history.state)') == 'null')
         await pg.locator(LINKS).first.scroll_into_view_if_needed(); await pg.wait_for_timeout(700)
         await pg.locator(LINKS).first.click(); await pg.wait_for_timeout(1000)
         s = await state(pg)
         want = await pg.locator(LINKS).first.get_attribute('href')
-        check(f'{engine}: the first picture below it is the first in the viewer', bool(s) and s['counter'] == f'1 / {n}' and (s['src'] or '').split('-')[0] == want.split('/')[-1].split('-')[0], s and [s['counter'], s['src']])
+        check(f'{engine}: the first picture below the {kind} is the first in the viewer', bool(s) and s['counter'] == f'1 / {n}' and (s['src'] or '').split('-')[0] == want.split('/')[-1].split('-')[0], s and [s['counter'], s['src']])
         await pg.keyboard.press('End'); await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(600)
         s = await state(pg)
         lead_file = (await pg.evaluate('document.querySelector(".project-hero img").currentSrc')).split('/')[-1].split('-')[0]
-        check(f'{engine}: and the photograph at the head is not among the viewer\'s pictures', bool(s) and s['counter'] == f'1 / {n}' and (s['src'] or '').split('-')[0] != lead_file, s and [s['counter'], s['src'], lead_file])
-        check(f'{engine}: nothing in the console at the head', not errors, errors[:3])
+        check(f'{engine}: and the {kind} at the head is not among the viewer\'s pictures', bool(s) and s['counter'] == f'1 / {n}' and (s['src'] or '').split('-')[0] != lead_file, s and [s['counter'], s['src'], lead_file])
+        check(f'{engine}: nothing in the console under a {kind} at the head', not errors, errors[:3])
         await pg.context.close()
         if engine != 'firefox':
             ctx = await b.new_context(**p.devices['iPhone 13']); pg = await ctx.new_page()
             await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(900)
             url = pg.url
             await pg.locator('.project-hero .frame').tap(); await pg.wait_for_timeout(700)
-            check(f'{engine} as a phone: a tap on the photograph at the head opens nothing', await gone(pg, 100) and pg.url == url)
+            check(f'{engine} as a phone: a tap on the {kind} at the head opens nothing', await gone(pg, 100) and pg.url == url)
             await ctx.close()
-    if drawing:
-        slug, n, _, _ = drawing
-        pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page()
-        await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(900)
-        await pg.locator('.project-hero a.frame').click(); await pg.wait_for_timeout(1000)
-        s = await state(pg)
-        check(f'{engine}: a drawing at the head opens, the first of the page\'s pictures', bool(s) and s['open'] and s['counter'] == f'1 / {n}', s and s['counter'])
+    if alone:
+        pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page(); errors = []; watch(pg, errors)
+        await pg.goto(f'{base}/work/{alone[0]}/index.html'); await pg.wait_for_timeout(900)
+        what = await pg.evaluate('() => [document.querySelectorAll(".project .frame").length, document.querySelectorAll(".project a.frame").length, document.querySelector(".project-hero .frame").tagName, !!(window.PhotoSwipe || window.PhotoSwipeLightbox), !!document.querySelector("link[href*=photoswipe], script[src*=photoswipe]")]')
+        check(f'{engine}: a page that is its lead and nothing else has no link and does not load the viewer', what == [1, 0, 'DIV', False, False], what)
+        url = pg.url
+        await pg.locator('.project-hero .frame').click(); await pg.wait_for_timeout(700)
+        check(f'{engine}: and a click on its picture opens nothing', await gone(pg, 100) and pg.url == url and not errors, errors[:3])
         await pg.context.close()
     await b.close()
 
@@ -313,16 +325,20 @@ async def special(p, base, many, single, lifted):
         s = await state(pg)
         check('one picture alone: no number, no arrows', bool(s) and not s['counterShown'] and all(a.endswith('/none') for a in s['arrows']), s and s['arrows'])
         await pg.context.close()
-    if lifted:
-        pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page()
-        await pg.goto(f'{base}/work/{lifted[0]}/index.html'); await pg.wait_for_timeout(700)
-        link = pg.locator('.project a.frame[style*="--lift"]').first
-        lift = (await link.evaluate('el => el.style.getPropertyValue("--lift")')).strip()
-        await link.scroll_into_view_if_needed(); await pg.wait_for_timeout(700); await link.click(); await pg.wait_for_timeout(1100)
-        s = await state(pg)
-        check('a drawing on gray paper keeps its lift in the viewer', bool(s) and f'brightness({lift})' in (s['filter'] or ''), s and s['filter'])
-        await shot(pg, 'lifted')
-        await pg.context.close()
+    # A drawing on gray paper keeps its lift in the viewer. Where no such drawing opens on any page (on December 3,
+    # 2026 the one on the site, the Lime Kiln plan, stands at the head of its page), the check lends the lift to a
+    # picture that does open, so that the day a gray sheet is set below a lead the viewer is known to carry it.
+    pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page()
+    await pg.goto(f'{base}/work/{(lifted or many)[0]}/index.html'); await pg.wait_for_timeout(700)
+    link = pg.locator('.project a.frame[style*="--lift"]').first if lifted else pg.locator(LINKS).first
+    if not lifted:
+        await link.evaluate('el => el.style.setProperty("--lift", "1.2")')
+    lift = (await link.evaluate('el => el.style.getPropertyValue("--lift")')).strip()
+    await link.scroll_into_view_if_needed(); await pg.wait_for_timeout(700); await link.click(); await pg.wait_for_timeout(1100)
+    s = await state(pg)
+    check('a drawing on gray paper keeps its lift in the viewer', bool(s) and bool(lift) and f'brightness({lift})' in (s['filter'] or ''), s and s['filter'])
+    await shot(pg, 'lifted')
+    await pg.context.close()
     ctx = await b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
     pg = await ctx.new_page()
     await pg.goto(f'{base}/work/{many[0]}/index.html'); await pg.wait_for_timeout(700)
@@ -406,11 +422,8 @@ async def by_touch(p, engine, base, many):
         await shot(pg, f'{engine}-phone-bare')
         await pg.touchscreen.tap(195, 120); await pg.wait_for_timeout(700)
         check(f'{tag}: and a tap brings them back', (await state(pg))['words'] is True)
-        w0 = (await state(pg))['rect'][2]
-        await pg.touchscreen.tap(195, 420); await pg.wait_for_timeout(90); await pg.touchscreen.tap(195, 420); await pg.wait_for_timeout(900)
-        d = await state(pg)
-        check(f'{tag}: a double tap enlarges', d['zoomed'] and d['rect'][2] > w0, f"{w0} to {d['rect'][2]}")
-        await pg.touchscreen.tap(195, 420); await pg.wait_for_timeout(90); await pg.touchscreen.tap(195, 420); await pg.wait_for_timeout(900)
+        before = (await state(pg))['rect']
+
         async def pinch(d0, d1, cx=195, cy=330, steps=12):
             await cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': cx - d0, 'y': cy, 'id': 0}, {'x': cx + d0, 'y': cy, 'id': 1}]})
             for i in range(1, steps + 1):
@@ -418,12 +431,15 @@ async def by_touch(p, engine, base, many):
                 await cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': cx - d, 'y': cy, 'id': 0}, {'x': cx + d, 'y': cy, 'id': 1}]})
                 await pg.wait_for_timeout(16)
             await cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
-        await pinch(30, 170); await pg.wait_for_timeout(900)
+        await pinch(30, 170); await pg.wait_for_timeout(800)
         d = await state(pg)
-        check(f'{tag}: a pinch enlarges, and never past the file\'s own size', d['zoomed'] and w0 < d['rect'][2] <= sizes[1][0] + 1, f"{w0} to {d['rect'][2]} of {sizes[1][0]}")
-        await pinch(170, 30); await pg.wait_for_timeout(900)
+        check(f'{tag}: a pinch does not enlarge the picture', bool(d) and not d['zoomed'] and d['rect'] == before, d and d['rect'])
+        await pinch(170, 30); await pg.wait_for_timeout(800)
         d = await state(pg)
-        check(f'{tag}: and a pinch the other way returns it', bool(d) and not d['zoomed'] and d['rect'][2] == w0, d and d['rect'][2])
+        check(f'{tag}: nor does the opposite pinch change or close it', bool(d) and d['rect'] == before, d and d['rect'])
+        await pg.touchscreen.tap(195, 330); await pg.wait_for_timeout(90); await pg.touchscreen.tap(195, 330); await pg.wait_for_timeout(800)
+        d = await state(pg)
+        check(f'{tag}: nor does a double tap (two taps: the words go and return)', bool(d) and not d['zoomed'] and d['rect'] == before and d['words'] is True, d and [d['rect'], d['words']])
         await swipe(195, 300, 195, 640, steps=10)
         check(f'{tag}: a drag down closes', await gone(pg))
         await pg.wait_for_timeout(300)
@@ -448,10 +464,15 @@ async def sweep(p, engine, base, found):
     b = await launch(p, engine)
     pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page(); errors = []; watch(pg, errors)
     pg.on('requestfailed', lambda r: errors.append('request failed: ' + r.url))
-    bad = []; pictures = 0
+    bad = []; pictures = 0; plain = 0
     for slug, n, _, _ in found:
         await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(350)
         links = await pg.evaluate(f'[...document.querySelectorAll("{LINKS}")].map(a => [a.getAttribute("href").split("/").slice(-1)[0], a.getAttribute("data-caption") || "", +a.dataset.pswpWidth, +a.dataset.pswpHeight])')
+        if len(links) != n: bad.append(f'{slug}: {len(links)} links in the page, {n} in its file')
+        if not links:   # the page is its lead and nothing else: nothing opens, and the viewer is not loaded
+            plain += 1
+            if await pg.evaluate('!!(window.PhotoSwipe || window.PhotoSwipeLightbox)'): bad.append(f'{slug}: loads the viewer with nothing to open')
+            continue
         await pg.locator(LINKS).first.click(); await pg.wait_for_timeout(500)
         for i, (name, cap, w, h) in enumerate(links):
             s = None
@@ -476,7 +497,7 @@ async def sweep(p, engine, base, found):
                 await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(60)
         await pg.keyboard.press('Escape')
         if not await gone(pg): bad.append(f'{slug}: did not close')
-    check(f'{engine}: every picture of every project page ({len(found)} pages, {pictures} pictures)', not bad and not errors, (bad + errors)[:4])
+    check(f'{engine}: every picture that opens, on every project page ({len(found)} pages, {pictures} pictures, {plain} pages with nothing to open)', not bad and not errors, (bad + errors)[:4])
     await b.close()
 
 

@@ -48,7 +48,7 @@ module.exports = function projectPage(ctx, project, next) {
   // the viewer needs: the file's size, its other sizes and the caption. Without the script the link opens the
   // file itself. "sheet" marks one of the firm's drawings, whose paper takes the page's color.
   // "opens: false" leaves a picture out of the viewer: its frame is then a plain block, as every frame was before
-  // the viewer, and nothing happens under a click. The photograph at the head of the page is the one such picture
+  // the viewer, and nothing happens under a click. The picture at the head of the page is the one such picture
   // (see the lead, below).
   let openable = 0;   // how many of this page's pictures open; the viewer's library is loaded only if one does
   const frame = (image, o) => {
@@ -192,14 +192,15 @@ module.exports = function projectPage(ctx, project, next) {
 
   const largest = cover.variants[cover.variants.length - 1].name;
 
-  // The lead. A photograph at the head of the page does not open in the viewer: it stands across the page
-  // already, and Thomas asked for it to be left out the day the viewer was built ("the header photos i don' think
-  // need to be tap to enlarge", December 3, 2026). A drawing at the head still opens: on 11 pages it is the one
-  // picture, and its lettering is what a visitor enlarges a sheet to read. (Whether a drawing at the head should
-  // open was put to Thomas the same day; change "opens" here when he says.)
-  const lead = frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false, opens: Boolean(cover.isDrawing) });
+  // The lead. The picture at the head of the page does not open in the viewer, photograph or drawing: it stands
+  // across the page already, and Thomas asked for it to be left out the day the viewer was built ("the header
+  // photos i don' think need to be tap to enlarge", then "like the header pictures", December 3, 2026). For an
+  // hour a drawing at the head still opened, so that its lettering could be enlarged; then the enlarging came out
+  // of the viewer at his word, and opened, a drawing at the head is no larger than it stands here (measured the
+  // same day in a window 1,440 by 900: of the 29 drawings that head a page none opened larger, 27 smaller).
+  const lead = frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false, opens: false });
   // The viewer's library (PhotoSwipe, static/assets/vendor/photoswipe/) is loaded only on a project page with a
-  // picture that opens.
+  // picture that opens: a page that is its lead and nothing else has none.
   const viewer = openable > 0;
 
   return {
