@@ -262,9 +262,13 @@
   // between the pictures, Home and End reach the first and the last, and Esc closes, as does a click on the
   // picture or beside it. On a phone a swipe moves between the pictures, a drag down closes, and a tap hides
   // the words. The browser's Back closes the viewer and stays on the page.
-  // That is all it does. A picture opens to fit the window and is not enlarged further, by a click, a double
-  // tap, a pinch or the wheel: the viewer did enlarge for its first hours, and Thomas found it too much ("we
-  // should be able to click on it and for it to expand, but the whole zoom thing is too much").
+  // On a computer that is all it does: a picture opens to fit the window and nothing enlarges it further, not a
+  // click, the wheel or a key. The viewer did enlarge for its first hours, and Thomas found it too much ("we
+  // should be able to click on it and for it to expand, but the whole zoom thing is too much"). On a touch
+  // screen one gesture stays, at his word the same day: two fingers spread on an open picture enlarge it,
+  // toward its file's own pixels and never past them, and two fingers brought together return it (and, from
+  // there, close the viewer). On a phone an opened picture is hardly larger than it stands on the page, the
+  // gesture has no button to show, and it is the one a phone's owner expects. A double tap does nothing.
   // The site's restraint holds here: the viewer fades in and out, a picture changes without sliding unless a
   // finger carries it, and for a visitor whose system asks for less motion the viewer simply appears.
   // The library is PhotoSwipe (static/assets/vendor/photoswipe/), loaded only on a project page with a picture
@@ -282,11 +286,13 @@
       showHideAnimationType: 'fade',
       showAnimationDuration: 220,
       hideAnimationDuration: 180,
-      // No enlarging (see above): a click on the open picture closes the viewer, as a click beside it does, and
-      // a second tap is a tap like the first. "isContentZoomable", below, turns off the pinch, the wheel and
-      // the library's Z key.
+      // No enlarging but by two fingers on a touch screen (see above): a click on the open picture closes the
+      // viewer, as a click beside it does, a second tap is a tap like the first, and the viewer shows no
+      // button for enlarging. The wheel and the library's Z key are turned away further down. Two fingers
+      // never take a picture past its own size.
       imageClickAction: 'close',
       doubleTapAction: false,
+      maxZoomLevel: 1,
       zoom: false,
       closeTitle: 'Close',
       arrowPrevTitle: 'Previous picture',
@@ -329,7 +335,9 @@
       e.slide.container.classList.add('is-lifted');
       e.slide.container.style.setProperty('--lift', e.slide.data.lift);
     });
-    viewer.addFilter('isContentZoomable', function () { return false; });
+    // The wheel does nothing over an open picture: with Ctrl held, which is also how a trackpad's pinch
+    // arrives, the library would enlarge it.
+    viewer.on('wheel', function (e) { e.preventDefault(); });
     // "Close" is written on its button, so the button needs no tooltip saying so.
     viewer.addFilter('uiElement', function (element, data) {
       if (data.name === 'close') element.removeAttribute('title');
@@ -376,9 +384,10 @@
       dialog.setAttribute('aria-label', (heading ? heading.textContent + ': ' : '') + 'pictures');
     });
 
-    // Home and End reach the first and the last picture.
+    // Home and End reach the first and the last picture. The library's Z key, which would enlarge, does nothing.
     viewer.on('keydown', function (e) {
       var event = e.originalEvent;
+      if (event.key === 'z' || event.key === 'Z' || event.keyCode === 90) { e.preventDefault(); return; }
       if (event.ctrlKey || event.metaKey || event.altKey || (event.key !== 'Home' && event.key !== 'End')) return;
       viewer.pswp.goTo(event.key === 'Home' ? 0 : viewer.pswp.getNumItems() - 1);
     });

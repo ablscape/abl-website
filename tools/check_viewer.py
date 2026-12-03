@@ -177,8 +177,9 @@ async def by_mouse(p, engine, base, many):
     await drag(500, 450, 900, 450); await pg.wait_for_timeout(900)
     d = await state(pg)
     check(f'{tag}: and dragged back, it returns', bool(d) and d['counter'] == f'1 / {n}', d and d['counter'])
-    # A picture opens to fit the window and is not enlarged further: not by the library's Z key, not by the wheel
-    # with Ctrl held (a pinch on a trackpad). The pointer over it says a click puts it back.
+    # On a computer a picture opens to fit the window and nothing enlarges it further: not the library's Z key, not
+    # the wheel with Ctrl held (which is also how a trackpad's pinch arrives). The pointer over it says a click
+    # puts it back. (Two fingers on a touch screen do enlarge it: see by_touch.)
     large = next((i for i, (w, h) in enumerate(sizes) if w > 1300 and h > 790), 0)   # a file larger than its room
     await pg.evaluate(f'window.pswp.goTo({large})'); await pg.wait_for_timeout(900)
     box = (await state(pg))['rect']
@@ -407,7 +408,7 @@ async def slow(p, base, many):
 
 
 async def by_touch(p, engine, base, many):
-    """A phone: a tap, a swipe, a double tap, a drag down, Back."""
+    """A phone: a tap, a swipe, a double tap, two fingers, a drag down, Back."""
     tag = f'{engine} as a phone'
     slug, n, sizes, _ = many
     b = await launch(p, engine)
@@ -452,15 +453,37 @@ async def by_touch(p, engine, base, many):
                 await cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': cx - d, 'y': cy, 'id': 0}, {'x': cx + d, 'y': cy, 'id': 1}]})
                 await pg.wait_for_timeout(16)
             await cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
-        await pinch(30, 170); await pg.wait_for_timeout(800)
-        d = await state(pg)
-        check(f'{tag}: a pinch does not enlarge the picture', bool(d) and not d['zoomed'] and d['rect'] == before, d and d['rect'])
-        await pinch(170, 30); await pg.wait_for_timeout(800)
-        d = await state(pg)
-        check(f'{tag}: nor does the opposite pinch change or close it', bool(d) and d['rect'] == before, d and d['rect'])
+        # A double tap is two taps and enlarges nothing. Two fingers are the one way to enlarge an open picture
+        # (Thomas kept the pinch for phones, December 3, 2026): spread, they enlarge it toward its file's own
+        # size and never past it; brought together, they return it; brought together again, they close it.
         await pg.touchscreen.tap(195, 330); await pg.wait_for_timeout(90); await pg.touchscreen.tap(195, 330); await pg.wait_for_timeout(800)
         d = await state(pg)
-        check(f'{tag}: nor does a double tap (two taps: the words go and return)', bool(d) and not d['zoomed'] and d['rect'] == before and d['words'] is True, d and [d['rect'], d['words']])
+        check(f'{tag}: a double tap does not enlarge (two taps: the words go and return)', bool(d) and not d['zoomed'] and d['rect'] == before and d['words'] is True, d and [d['rect'], d['words']])
+        await pinch(30, 90); await pg.wait_for_timeout(900)
+        d = await state(pg)
+        check(f'{tag}: two fingers spread enlarge the picture', bool(d) and d['zoomed'] and before[2] < d['rect'][2] <= sizes[1][0] + 1, d and f"{before[2]} to {d['rect'][2]} of {sizes[1][0]}")
+        for _ in range(20):   # the caption fades out; give the fade time to end
+            if not d or float(d['captionOpacity']) < 0.05:
+                break
+            await pg.wait_for_timeout(100); d = await state(pg)
+        check(f'{tag}: the caption leaves while it is enlarged', bool(d) and float(d['captionOpacity']) < 0.05, d and d['captionOpacity'])
+        await shot(pg, f'{engine}-phone-enlarged')
+        await pinch(30, 190); await pg.wait_for_timeout(900)
+        await pinch(30, 190); await pg.wait_for_timeout(900)
+        d = await state(pg)
+        check(f'{tag}: and never past its file\'s own size', bool(d) and d['zoomed'] and abs(d['rect'][2] - sizes[1][0]) <= 1, d and f"{d['rect'][2]} of {sizes[1][0]}")
+        await pinch(170, 30); await pg.wait_for_timeout(900)
+        d = await state(pg)
+        for _ in range(20):
+            if not d or float(d['captionOpacity']) > 0.95:
+                break
+            await pg.wait_for_timeout(100); d = await state(pg)
+        check(f'{tag}: two fingers brought together return it, and its caption', bool(d) and not d['zoomed'] and d['rect'] == before and float(d['captionOpacity']) > 0.95, d and [d['rect'], d['captionOpacity']])
+        await pinch(170, 30)
+        check(f'{tag}: brought together again, they close the viewer', await gone(pg))
+        await pg.wait_for_timeout(300)
+        check(f'{tag}: and the history is as it was', await pg.evaluate('JSON.stringify(history.state)') == 'null' and slug in pg.url)
+        await frames.nth(1).tap(); await pg.wait_for_timeout(1100)
         await swipe(195, 300, 195, 640, steps=10)
         check(f'{tag}: a drag down closes', await gone(pg))
         await pg.wait_for_timeout(300)
