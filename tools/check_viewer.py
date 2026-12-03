@@ -129,7 +129,7 @@ async def by_mouse(p, engine, base, many):
     check(f'{tag}: every picture is a link, but the one at the head', await frames.count() == n and n == every - 1, [n, every])
     await frames.nth(1).scroll_into_view_if_needed(); await pg.wait_for_timeout(900)
     cur = await frames.nth(1).evaluate('el => getComputedStyle(el).cursor')
-    check(f'{tag}: the pointer over a picture says it opens', cur == 'zoom-in', cur)
+    check(f'{tag}: the pointer over a picture that opens is the hand of a link, no magnifying glass', cur == 'pointer', cur)
     await frames.nth(1).click(); await pg.wait_for_timeout(1000)
     y0 = await y(pg)
     s = await state(pg)
@@ -178,13 +178,13 @@ async def by_mouse(p, engine, base, many):
     d = await state(pg)
     check(f'{tag}: and dragged back, it returns', bool(d) and d['counter'] == f'1 / {n}', d and d['counter'])
     # On a computer a picture opens to fit the window and nothing enlarges it further: not the library's Z key, not
-    # the wheel with Ctrl held (which is also how a trackpad's pinch arrives). The pointer over it says a click
-    # puts it back. (Two fingers on a touch screen do enlarge it: see by_touch.)
+    # the wheel with Ctrl held (which is also how a trackpad's pinch arrives). The pointer over it is the plain
+    # arrow. (Two fingers on a touch screen do enlarge it: see by_touch.)
     large = next((i for i, (w, h) in enumerate(sizes) if w > 1300 and h > 790), 0)   # a file larger than its room
     await pg.evaluate(f'window.pswp.goTo({large})'); await pg.wait_for_timeout(900)
     box = (await state(pg))['rect']
     cursor = await pg.evaluate('() => getComputedStyle([...document.querySelectorAll(".pswp__item[aria-hidden=\\"false\\"] img.pswp__img")].pop()).cursor')
-    check(f'{tag}: the pointer over an open picture says a click puts it back', cursor == 'zoom-out', cursor)
+    check(f'{tag}: the pointer over an open picture is the plain arrow, no magnifying glass', cursor in ('default', 'auto'), cursor)
     await pg.keyboard.press('z'); await pg.wait_for_timeout(500)
     await pg.mouse.move(box[0] + box[2] / 2, box[1] + box[3] / 2)
     await pg.keyboard.down('Control'); await pg.mouse.wheel(0, -400); await pg.keyboard.up('Control'); await pg.wait_for_timeout(500)
@@ -282,7 +282,7 @@ async def at_the_head(p, engine, base, found):
         await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(900)
         lead = pg.locator('.project-hero .frame')
         what = await lead.evaluate('el => [el.tagName, el.hasAttribute("href"), getComputedStyle(el).cursor, el.tabIndex]')
-        check(f'{engine}: a {kind} at the head is a plain picture, not a link', what[0] == 'DIV' and not what[1] and what[2] != 'zoom-in' and what[3] < 0, what)
+        check(f'{engine}: a {kind} at the head is a plain picture, not a link', what[0] == 'DIV' and not what[1] and what[2] not in ('zoom-in', 'pointer') and what[3] < 0, what)
         url = pg.url
         await lead.click(); await pg.wait_for_timeout(700)
         check(f'{engine}: and a click on the {kind} opens nothing', await gone(pg, 100) and pg.url == url and await pg.evaluate('JSON.stringify(history.state)') == 'null')
