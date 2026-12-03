@@ -203,9 +203,17 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
 .mark-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .mark-hover .travel-mark:not(.travel-mark-on-photo) { color: var(--ink-strong); }
 .travel-mark-on-photo, .travel-mark-on-sheet { pointer-events: none; }
-/* Over a photograph the mark is white, with a soft dark shadow: the firm asked once for its green with the glaze
-   there and withdrew it the same minute ("i don't think that looks good with the glaze"). */
-.travel-mark-on-photo { color: #fff; filter: drop-shadow(0 1px 9px rgba(0, 0, 0, 0.3)); }
+/* Over a photograph the mark is white: the firm asked once for its green with the glaze there and withdrew it the
+   same minute ("i don't think that looks good with the glaze"). Its shadow is as dark beside the letters as the
+   shadow of the links that return beneath it (.float-links-on-photo, below). With one soft shadow (9 pixels of
+   blur at 30 percent) the mark washed out over a pale sky while the links held (Thomas, December 3, 2026: "with
+   this background, the ABL doesn't seem to pop out like the work/people/capabilities/process/contact"); he chose
+   this from a mock-up of three. The mark's strokes are heavier than the links' letters and these shadows build on
+   one another, so the links' own three would lie more than twice as dark here; these three were set by measuring the
+   ground beside the letters. On a pale ground the mark's shadow darkens it by 28 of 255 at two pixels from a
+   letter and the links' by 32 (61 and 71 at one pixel), each measured with the other hidden; the one soft shadow
+   darkened it by 15. Change the two together. */
+.travel-mark-on-photo { color: #fff; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.7)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.2)); }
 .travel-mark-on-sheet { filter: var(--haze); }
 /* Rules later in this file that set "position" on a picture (the plan behind the statement) still apply. */
 .carries-mark { position: relative; z-index: 2; clip-path: inset(0); }
