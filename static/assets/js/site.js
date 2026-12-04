@@ -74,8 +74,10 @@
     // and one inside every picture, with the links themselves on top of everything, unseen, to take the
     // pointer and the keyboard.
     var floating = null;
+    var pageLinks = null;
     if (nav) {
-      document.body.appendChild(drawLinks(''));
+      pageLinks = drawLinks('');
+      document.body.appendChild(pageLinks);
       floating = document.createElement('nav');
       floating.className = 'float-nav';
       floating.setAttribute('aria-label', 'Main, repeated while scrolling');
@@ -106,7 +108,148 @@
       root.style.setProperty('--mark-left', l.left + 'px');
       root.style.setProperty('--mark-w', (l.width * 81.6 / 232) + 'px');
     };
-    var measure = function () { above = Math.max(0, header.getBoundingClientRect().top + window.pageYOffset); place(); };
+    // A word of the links, or the mark, is never cut by the side of a photograph. Each picture's own copy changes
+    // the look exactly at the picture's edge. That is right where the head or the foot of a picture passes behind a
+    // word, and wrong where a picture's side falls inside one: on the Work page in a window about 780 wide
+    // "Contact" lay across the left picture's edge, the gap and the right picture's edge and came out in three
+    // pieces, white, dark, white (Thomas, December 3, 2026: "look at the contact - it looks weird"). From a mock-up
+    // of the word kept whole and dark and the word kept whole and white he chose white.
+    // So, wherever a photograph's side cuts a word or the mark: if what is left of it lies in the gap between two
+    // photographs standing side by side (or is a sliver of three pixels or less at its end), it stays white, and a
+    // strip of the white look, with its shadow, is laid over the gap, with paper beneath the pictures to hide the
+    // page's own dark copy; if more of it than that runs out onto the open
+    // page, where a white letter would be lost, it is drawn as the page draws
+    // it, dark on a soft white patch, and a strip of that look is laid over the part on the photograph, so that the
+    // word reads in one piece beside the dark words that follow it. The strips belong to the page and are as tall
+    // as the pictures beside them, so the look still changes exactly where a picture's head or foot passes.
+    // A drawing counts as the page here: the links and the mark are dark over both.
+    var strips = document.createElement('div');
+    strips.className = 'look-strips';
+    strips.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(strips);
+    var laid = '';
+    var GAP = 48;      // the widest space between two pictures that still reads as the gap between them
+    var inward = function (x, way) {
+      var dpr = window.devicePixelRatio || 1;
+      return way > 0 ? Math.ceil(x * dpr - 0.01) / dpr : Math.floor(x * dpr + 0.01) / dpr;
+    };
+    var whole = function () {
+      var sx = window.pageXOffset;
+      var sy = window.pageYOffset;
+      var photos = [];
+      each(document.querySelectorAll('.carries-mark[data-photo]'), function (frame) {
+        var r = frame.getBoundingClientRect();
+        if (r.width >= 2 && r.height >= 2) photos.push({ l: r.left, r: r.right, t: r.top + sy, b: r.bottom + sy });
+      });
+      var things = [];
+      if (pageLinks) each(pageLinks.children, function (word, i) {
+        var r = word.getBoundingClientRect();
+        if (r.width) things.push({ word: i, l: r.left, r: r.right });
+      });
+      var m = mark.getBoundingClientRect();
+      if (m.width) things.push({ word: -1, l: m.left, r: m.right });
+      var plan = [];
+      things.forEach(function (thing) {
+        var width = thing.r - thing.l;
+        var near = photos.filter(function (p) { return p.r > thing.l - GAP && p.l < thing.r + GAP; });
+        if (!near.some(function (p) { return p.r > thing.l + 1.5 && p.l < thing.r - 1.5; })) return;
+        var edges = [];
+        near.forEach(function (p) { edges.push(p.t, p.b); });
+        edges.sort(function (a, b) { return a - b; });
+        for (var k = 0; k < edges.length - 1; k += 1) {
+          var y0 = edges[k];
+          var y1 = edges[k + 1];
+          if (y1 - y0 < 0.5) continue;
+          var mid = (y0 + y1) / 2;
+          var here = near.filter(function (p) { return p.t <= mid && p.b >= mid; }).sort(function (a, b) { return a.l - b.l; });
+          // The parts of it over photographs in this band, joined where they touch.
+          var over = [];
+          here.forEach(function (p) {
+            var a = Math.max(p.l, thing.l);
+            var b = Math.min(p.r, thing.r);
+            if (b - a <= 0) return;
+            var last = over[over.length - 1];
+            if (last && a <= last[1] + 0.5) last[1] = Math.max(last[1], b); else over.push([a, b]);
+          });
+          var covered = over.reduce(function (sum, c) { return sum + c[1] - c[0]; }, 0);
+          if (covered < 1.5 || width - covered < 1.5) continue;       // not over a photograph here, or wholly over one
+          // The parts of it not over photographs: in a gap between two pictures, or out on the page.
+          var rest = [];
+          var x = thing.l;
+          over.forEach(function (c) { if (c[0] - x > 0.5) rest.push([x, c[0]]); x = c[1]; });
+          if (thing.r - x > 0.5) rest.push([x, thing.r]);
+          var onPage = 0;
+          rest.forEach(function (piece) {
+            var left = -Infinity;
+            var right = Infinity;
+            here.forEach(function (p) {
+              if (p.r <= piece[0] + 0.5) left = Math.max(left, p.r);
+              if (p.l >= piece[1] - 0.5) right = Math.min(right, p.l);
+            });
+            piece.gap = right - left <= GAP ? [left, right] : null;
+            if (!piece.gap) onPage += piece[1] - piece[0];
+          });
+          if (onPage > 3) {
+            // It runs out onto the page: dark, with a strip of the page's look over each part on a photograph.
+            over.forEach(function (c) { plan.push({ word: thing.word, white: false, l: c[0] - 14, r: c[1] + 14, t: y0, b: y1, soft: 'both' }); });
+          } else {
+            // It stays white: a strip of the white look across each gap, and over a sliver at its end.
+            // A strip's side that meets a picture's edge is drawn back to the screen's next whole pixel inside
+            // the gap, so that no strip lies over a picture's last column of pixels. That leaves, at most, one
+            // column of the screen between the picture and the strip, and what shows there differs by browser:
+            // Chrome draws the picture's own white copy in it, Safari and Firefox let the page through, and the
+            // page's dark copy of the word showed as a dark tick across each white letter. So under the pictures
+            // ("under", below) a patch of paper the word's size covers the page's copy from two pixels inside
+            // one picture to two pixels inside the next, and nothing dark is left to show.
+            rest.forEach(function (piece) {
+              if (piece.gap) plan.push({ word: thing.word, white: true, gap: true, l: inward(piece.gap[0], 1), r: inward(piece.gap[1], -1), t: y0, b: y1, soft: '', under: [piece.gap[0] - 2, piece.gap[1] + 2] });
+              else if (piece[0] <= thing.l + 0.5) plan.push({ word: thing.word, white: true, l: piece[0] - 16, r: inward(piece[1], -1), t: y0, b: y1, soft: 'left', under: [piece[0] - 2, piece[1] + 2] });
+              else plan.push({ word: thing.word, white: true, l: inward(piece[0], 1), r: piece[1] + 16, t: y0, b: y1, soft: 'right', under: [piece[0] - 2, piece[1] + 2] });
+            });
+          }
+        }
+      });
+      var sign = plan.map(function (s) { return [s.word, s.white ? 1 : 0, s.gap ? 1 : 0, Math.round(s.l * 2), Math.round(s.r * 2), Math.round(s.t * 2), Math.round(s.b * 2), s.soft].join(' '); }).join('|');
+      if (sign === laid) return;
+      laid = sign;
+      strips.textContent = '';
+      plan.forEach(function (s) {
+        if (s.r - s.l < 0.5) return;
+        var strip = document.createElement('div');
+        strip.className = 'look-strip' + (s.white ? ' is-white' : ' is-dark') + (s.gap ? ' is-gap' : '') + (s.soft ? ' fades-' + s.soft : '');
+        strip.style.left = (s.l + sx) + 'px';
+        strip.style.top = s.t + 'px';
+        strip.style.width = (s.r - s.l) + 'px';
+        strip.style.height = (s.b - s.t) + 'px';
+        if (s.word < 0) {
+          strip.appendChild(copyOfMark(s.white ? 'on-photo' : 'on-page'));
+        } else {
+          var row = drawLinks(s.white ? 'on-photo' : '');
+          row.children[s.word].className = 'is-whole';
+          strip.appendChild(row);
+        }
+        strips.appendChild(strip);
+        if (!s.under) return;
+        // The paper beneath a white word: above the page's own copy, beneath the pictures.
+        var under = document.createElement('div');
+        under.className = 'look-under';
+        under.style.left = (s.under[0] + sx) + 'px';
+        under.style.top = s.t + 'px';
+        under.style.width = (s.under[1] - s.under[0]) + 'px';
+        under.style.height = (s.b - s.t) + 'px';
+        if (s.word < 0) {
+          var paper = document.createElement('span');
+          paper.className = 'travel-mark-paper';
+          under.appendChild(paper);
+        } else {
+          var blank = drawLinks('');
+          blank.children[s.word].className = 'is-whole';
+          under.appendChild(blank);
+        }
+        strips.appendChild(under);
+      });
+    };
+    var measure = function () { above = Math.max(0, header.getBoundingClientRect().top + window.pageYOffset); place(); whole(); };
     var update = function () {
       waiting = false;
       var y = window.pageYOffset;
@@ -130,6 +273,11 @@
     window.addEventListener('resize', function () { measure(); update(); });
     window.addEventListener('load', function () { measure(); update(); });
     if (window.ResizeObserver) new ResizeObserver(function () { measure(); update(); }).observe(header);
+    // The pictures move when the page's layout does: when its length changes, when the typeface arrives and the
+    // links take their true widths, and when the Work page's buttons rearrange its list (below).
+    if (window.ResizeObserver) new ResizeObserver(function () { whole(); }).observe(document.body);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); });
+    root.addEventListener('abl:layout', function () { whole(); });
     if (logo && !logo.complete) logo.addEventListener('load', function () { measure(); update(); });
     measure();
     update();
@@ -224,6 +372,8 @@
       each(buttons, function (button) {
         button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === filter));
       });
+      // The list has rearranged itself: the mark and the links are kept whole against the pictures' new places.
+      try { root.dispatchEvent(new Event('abl:layout')); } catch (e) { /* an old browser keeps the old strips */ }
     };
     // A filter is named in the address by its slug ("#historic-landscapes"), so that a visitor can link to a tab.
     var slug = function (name) { return name.toLowerCase().replace(/\s+/g, '-'); };

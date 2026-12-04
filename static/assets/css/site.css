@@ -217,6 +217,31 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
 .travel-mark-on-sheet { filter: var(--haze); }
 /* Rules later in this file that set "position" on a picture (the plan behind the statement) still apply. */
 .carries-mark { position: relative; z-index: 2; clip-path: inset(0); }
+/* Where the side of a photograph cuts a word of the links, or the mark, the script lays a strip of one look over
+   the rest of it, so that it reads in one piece ("whole" in site.js; Thomas, December 3, 2026, of "Contact" lying
+   across two pictures on the Work page: "it looks weird"). A strip belongs to the page: it lies over the gap
+   between two pictures, or over the edge of one, as tall as the pictures beside it, above them, and carries its
+   own copy of the links or of the mark, fixed at the same place and clipped to the strip, the way a picture
+   does. A strip whose end lies in the open (over a photograph or the page, not against a picture's edge) fades
+   out there, so that the shadow or the white patch it carries has no edge. */
+.look-strips { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+.look-strip { position: absolute; z-index: 3; clip-path: inset(0); pointer-events: none; }
+.look-strip.fades-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 0.875rem); mask-image: linear-gradient(to right, transparent, #000 0.875rem); }
+.look-strip.fades-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 0.875rem); mask-image: linear-gradient(to left, transparent, #000 0.875rem); }
+.look-strip.fades-both { -webkit-mask-image: linear-gradient(to right, transparent, #000 0.875rem, #000 calc(100% - 0.875rem), transparent); mask-image: linear-gradient(to right, transparent, #000 0.875rem, #000 calc(100% - 0.875rem), transparent); }
+.look-strip .float-links span { visibility: hidden; }
+.look-strip .float-links span.is-whole { visibility: inherit; }
+/* Where a word or the mark is kept white, the page's own dark word, or green mark, lies under it. A patch of paper
+   the word's size hides it: in a strip of its own beneath the pictures and above the page's copy, reaching two
+   pixels in under each picture, so that nothing dark shows in the column of the screen where a picture's edge
+   and the white strip meet (Safari and Firefox showed a dark tick across the letters there). */
+.look-under { position: absolute; z-index: 1; clip-path: inset(0); pointer-events: none; }
+.look-under .float-links { text-shadow: none; }
+.look-under .float-links::before { content: none; }
+.look-under .float-links span { visibility: hidden; }
+.look-under .float-links span.is-whole { visibility: inherit; color: transparent; background: var(--paper); }
+.travel-mark-paper { position: fixed; top: calc(var(--mark-top) + var(--mark-shift, 0px)); left: var(--mark-left, auto); right: calc(var(--edge-box) + var(--logo-w) - var(--mark-w)); width: var(--mark-w); aspect-ratio: 81.6 / 35.5; background: var(--paper); }
+@media (max-width: 40rem) { .travel-mark-paper { right: auto; left: var(--mark-left, var(--edge-box)); } }
 
 /* The links return when the visitor scrolls back up, where they stood in the header (on a phone, beneath the
    mark), drawn the way the mark is. Over the page and over
