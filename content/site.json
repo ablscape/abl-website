@@ -25,6 +25,11 @@
   "certification": "SWaM certified small business",
   "hero": [
     {
+      "project": "white-street-residence",
+      "photo": "01",
+      "focus": "50% 52%"
+    },
+    {
       "project": "montpelier-visitor-arrival",
       "photo": "01"
     },
