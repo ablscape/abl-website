@@ -1,0 +1,79 @@
+{
+  "title": "614 Stonewall Street",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 20,
+  "summary": "The owner's own garden in Lexington: terraced raised beds, stone walls and a lawn behind the house, used as a testing ground for plants and hardscape.",
+  "reviewNote": "Text from the old site. The year the garden was begun, and whether it is still 'in progress', are to confirm. The plan of July 2015 and the beds as built are set side by side.",
+  "description": [
+    "ABL owner's garden. Experimental testing grounds for design ideas and both plant and hardscape materials. Landscape in progress."
+  ],
+  "cover": "01",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "Wood-sided house above a lawn, with terraced raised beds of vegetables and stone walls stepping down the slope",
+      "caption": "The garden from the street side",
+      "credit": ""
+    },
+    {
+      "file": "07",
+      "alt": "Terraced beds of vegetables seen from above, with a gardener walking away between them carrying a basket",
+      "caption": "The beds in use",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "Stone retaining wall and a concrete walk beside the house, under trees in autumn color",
+      "caption": "Wall and walk",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Terraced raised beds of vegetables and herbs seen from above, with stone and timber edges",
+      "caption": "The beds from above",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "Two boulders set in gravel at the foot of a stone wall, with ferns and a concrete walk",
+      "caption": "Boulders at the wall",
+      "credit": ""
+    }
+  ],
+  "drawings": [
+    {
+      "file": "05",
+      "alt": "Hand-colored plan of a house with terraced beds behind it, a stone retaining wall along the drive and trees along the street",
+      "caption": "Plan, July 2015"
+    },
+    {
+      "file": "06",
+      "alt": "Hand-colored site plan of the house, its terraced garden and the neighboring lots along Stonewall Street",
+      "caption": "Site plan, July 2015"
+    }
+  ],
+  "figures": {
+    "description": [
+      {
+        "plan": "05",
+        "built": "03"
+      },
+      [
+        "02",
+        "04"
+      ],
+      "07",
+      "06"
+    ]
+  },
+  "legacyUrls": [
+    "614stonewall.html"
+  ]
+}

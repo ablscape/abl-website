@@ -1,0 +1,48 @@
+{
+  "title": "Vineyard Hill",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "2018",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 37,
+  "summary": "A plan of November 2018 for an old stone house in Rockbridge County: terrace, garage and drive, a proposed pavilion, a cutting garden and the vineyard.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come. The two photographs are 1,280-pixel web copies from the old site; the year they were taken and who took them are to come.",
+  "description": [
+    "The plan of November 2018 arranges the ground around the stone house: a patio at its side, the garage and a parking court on the drive, a pavilion proposed on the slope, a cutting garden below and the rows of the vineyard above."
+  ],
+  "cover": "01",
+  "photos": [
+    {
+      "file": "02",
+      "alt": "Two-story stone farmhouse with a porch and a standing-seam roof, a large tree before it and lawn",
+      "caption": "The house",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Stone house porch with a flag and white steps, looking out over trees to the mountains",
+      "caption": "From the porch",
+      "credit": ""
+    }
+  ],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Plan of a stone house among large trees with a patio, a garage, a drive, a proposed pavilion, a cutting garden and vineyard rows",
+      "caption": "Plan, November 2018"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03"
+      ]
+    ]
+  }
+}

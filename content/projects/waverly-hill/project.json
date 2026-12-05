@@ -1,0 +1,112 @@
+{
+  "title": "Waverly Hill",
+  "location": "Staunton, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 23,
+  "summary": "Renovation of the Arthur A. Shurcliff gardens at Waverly Hill, Lawrence Bottomley's Georgian house in Staunton: terraces, a reflecting pool, picket-fenced gardens and the view across the valley.",
+  "reviewNote": "Text from the old site. The year, which parts are Shurcliff's and which the firm's renovation, and whether the Shurcliff plan or the firm's own can be shown, are to confirm. The last picture is the firm's model of the garden.",
+  "description": [
+    "Renovations and update to Arthur A. Shurcliff gardens gracing Lawrence Bottomley's Georgian style Waverly Hill in Staunton, Virginia."
+  ],
+  "cover": "01",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "Brick Georgian house with a slate roof and dormers across a lawn, with low plantings at its base",
+      "caption": "The garden front",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "Brick house seen through large trees across a lawn, with a wing to the right",
+      "caption": "The approach",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Arched French doors of a brick house opening onto a terrace, with a reflecting pool and beds of red tulips",
+      "caption": "Reflecting pool and tulips",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "Stone-paved terrace along the house with beds of red and white tulips and a view over the valley",
+      "caption": "The terrace in spring",
+      "credit": ""
+    },
+    {
+      "file": "05",
+      "alt": "Terrace with a white trellis screen, garden furniture, a rill and beds of tulips",
+      "caption": "Terrace and trellis",
+      "credit": ""
+    },
+    {
+      "file": "06",
+      "alt": "Gravel walk between beds of hostas and ferns, with a stone urn and steps up to a hedge",
+      "caption": "The gravel walk",
+      "credit": ""
+    },
+    {
+      "file": "07",
+      "alt": "Pool terrace with brick steps, iron railings and lanterns, looking across a wide valley to the mountains",
+      "caption": "The pool terrace and the valley",
+      "credit": ""
+    },
+    {
+      "file": "08",
+      "alt": "White picket gate and finials set in a low stone wall under a large tree",
+      "caption": "Picket gate",
+      "credit": ""
+    },
+    {
+      "file": "09",
+      "alt": "White picket fence and arched gate against a brick wall, with roses over the arch and lavender in front",
+      "caption": "Fence and arbor",
+      "credit": ""
+    },
+    {
+      "file": "10",
+      "alt": "White picket fence along a lawn, with daylilies and perennials in the bed before it",
+      "caption": "Fence and daylilies",
+      "credit": ""
+    }
+  ],
+  "drawings": [
+    {
+      "file": "11",
+      "alt": "Computer model of the brick house and its garden: terraces, a lawn and a drive among trees",
+      "caption": "Model of the garden",
+      "rendering": true
+    }
+  ],
+  "legacyUrls": [
+    "waverlyhill.html"
+  ],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03"
+      ],
+      [
+        "04",
+        "05"
+      ],
+      "07",
+      [
+        "06",
+        "08"
+      ],
+      [
+        "09",
+        "10"
+      ]
+    ]
+  }
+}

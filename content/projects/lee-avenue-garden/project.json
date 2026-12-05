@@ -1,0 +1,89 @@
+{
+  "title": "Lee Avenue Garden",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 22,
+  "summary": "Three garden rooms for a historic Italian Renaissance style house in Lexington: a hedged front lawn, an elliptical lawn off the living room and a raised-planter sun court off the kitchen.",
+  "reviewNote": "Text from the old site. The plan of July 2015 is taken to be this garden (its front lawn, ellipse garden and kitchen garden match the text); confirm. The plan is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the year and the client's agreement to show the house are to confirm.",
+  "description": [
+    "Garden design and construction oversight for defined garden spaces gracing an historic, Italian Renaissance style home. Gardens include hedged front lawn viewed from street and front-porch; shrub-bordered elliptical lawn viewed from living room; and raised planter sun-court viewed from kitchen."
+  ],
+  "cover": "08",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "Two-story house with a deep porch behind an iron fence and a hedged front lawn under large trees",
+      "caption": "The house from the street",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "Gravel court with curving beds of roses and perennials, a birdbath and a table under an umbrella",
+      "caption": "The sun court",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Oval lawn bordered by shrubs and perennials, with a brick house behind",
+      "caption": "The elliptical lawn",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "White lattice gate in a tall hedge, with a stone path and ferns",
+      "caption": "Gate in the hedge",
+      "credit": ""
+    },
+    {
+      "file": "05",
+      "alt": "Checkered court of pavers and gravel with a sundial on a stone pedestal and a raised bed of perennials",
+      "caption": "The sun court and its sundial",
+      "credit": ""
+    },
+    {
+      "file": "06",
+      "alt": "White pergola on brick piers over a gravel walk, with flowering shrubs",
+      "caption": "The pergola",
+      "credit": ""
+    },
+    {
+      "file": "08",
+      "alt": "White-columned porch of a town house with a flag, a young tree in the lawn and a brick walk through new beds",
+      "caption": "The house from the street",
+      "credit": ""
+    }
+  ],
+  "drawings": [
+    {
+      "file": "07",
+      "alt": "Hand-colored plan of a corner lot: the house, a front lawn, an elliptical garden behind, a kitchen garden of raised beds and a hedged drive",
+      "caption": "Plan, July 2015"
+    }
+  ],
+  "figures": {
+    "description": [
+      "07",
+      [
+        "03",
+        "02"
+      ],
+      [
+        "05",
+        "06"
+      ],
+      [
+        "04",
+        "01"
+      ]
+    ]
+  },
+  "legacyUrls": [
+    "leeavenuegarden.html"
+  ]
+}

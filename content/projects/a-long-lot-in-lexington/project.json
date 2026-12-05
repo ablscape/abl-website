@@ -1,0 +1,37 @@
+{
+  "title": "A long lot in Lexington",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "2020",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 41,
+  "summary": "Two plans of 2020 for a long, narrow lot in Lexington: residence and garage at the street, lawn and a pergola behind, and a studio at the far end.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "Two plans of 2020 for a deep lot. Both keep the residence and garage at the street and run the garden back through a lawn and existing trees to a studio at the far end; Plan C adds a pergola at the house, a small pool among the trees, a swing and a shed."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Plan of a long lot: residence and garage at the street, a lawn, existing trees, a small pool and a studio at the far end",
+      "caption": "Alternative B, 2020"
+    },
+    {
+      "file": "02",
+      "alt": "Plan of the same lot with a pergola at the house, a pool among the trees, a swing and a shed",
+      "caption": "Alternative C, 2020"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      "02"
+    ]
+  }
+}

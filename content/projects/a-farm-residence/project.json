@@ -1,0 +1,27 @@
+{
+  "title": "A farm residence",
+  "location": "Virginia",
+  "client": "",
+  "year": "2011",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 30,
+  "summary": "A plan for the grounds of a farm residence, 2011: the house and pool in a bowl of lawn, an orchard on the rise above, and the drive brought in from the road.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come. The place is not on the sheet. \"Virginia\" is assumed for the place; the sheet names none.",
+  "description": [
+    "The plan of January 2011 sets the house and its pool at the center of a bowl of lawn, with rows of orchard trees on the slope above and loose groups of trees on the drive. Two drives meet at the road in a loop, and outbuildings stand at the edges of the fields. The sheet names the farm but not its place."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of a farm: a house and pool at the center of a lawn, rows of orchard trees above, drives looping to the road",
+      "caption": "Plan, January 2011"
+    }
+  ],
+  "legacyUrls": []
+}

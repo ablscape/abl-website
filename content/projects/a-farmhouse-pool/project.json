@@ -1,0 +1,37 @@
+{
+  "title": "A pool on a hillside",
+  "location": "Virginia",
+  "client": "",
+  "year": "2012",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 31,
+  "summary": "Two studies for a pool beside a house on a steep hillside, December 2012: one close against the house, one set lower in its own hedge.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come. The place is not on the sheets. \"Virginia\" is assumed for the place; the sheet names none.",
+  "description": [
+    "Two alternatives for a pool on a steep, contoured hillside, drawn in December 2012. In the first the pool and its terrace sit against the house among the existing trees; in the second the pool is set farther down the slope inside a clipped hedge, with a terrace at the house above it."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Plan of a pool and terrace beside a house on a steep contoured slope, trees around",
+      "caption": "Alternative A, December 2012"
+    },
+    {
+      "file": "02",
+      "alt": "Plan of a pool set down a contoured slope inside a hedge, with a terrace at the house above",
+      "caption": "Alternative C, December 2012"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      "02"
+    ]
+  }
+}

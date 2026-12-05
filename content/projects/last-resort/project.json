@@ -1,0 +1,105 @@
+{
+  "title": "Last Resort",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 24,
+  "summary": "Stone terraces, steps and planting joining a house addition and a new garage in Rockbridge County.",
+  "reviewNote": "Text from the old site. The year, the plan and the client's agreement to show the house are to confirm.",
+  "description": [
+    "Patio and planting design connecting house addition and new garage."
+  ],
+  "cover": "01",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "Terraced stone walls with clipped boxwood and stone steps rising to a house among trees",
+      "caption": "The terraces",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "House with a stone base and wood siding above a stone terrace and lawn",
+      "caption": "House and terrace",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Flagstone terrace edged with stone, with hydrangeas and hostas in bloom",
+      "caption": "Terrace and hydrangeas",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "Stone entrance porch with a metal roof and a glass door, with flowers along the walk",
+      "caption": "The entrance",
+      "credit": ""
+    },
+    {
+      "file": "05",
+      "alt": "Terrace rimmed with clipped boxwood on a stone wall, with a table under a red umbrella",
+      "caption": "Boxwood terrace",
+      "credit": ""
+    },
+    {
+      "file": "06",
+      "alt": "Terrace with a red umbrella, iron chairs and a boxwood hedge, with the wood-sided house behind",
+      "caption": "The terrace",
+      "credit": ""
+    },
+    {
+      "file": "07",
+      "alt": "Garden with a weeping willow, a Japanese maple and lawn panels between gravel paths",
+      "caption": "The garden and the willow",
+      "credit": ""
+    },
+    {
+      "file": "08",
+      "alt": "Gravel path under a red maple and willows, between planting beds",
+      "caption": "Path under the maples",
+      "credit": ""
+    },
+    {
+      "file": "09",
+      "alt": "Stone and wood house above a lawn, with a stone retaining wall and a parked cart at the garage",
+      "caption": "House, lawn and wall",
+      "credit": ""
+    },
+    {
+      "file": "10",
+      "alt": "Stone steps through fothergilla and ferns on a wooded bank, a walker's legs at the top",
+      "caption": "Steps through the woodland garden",
+      "credit": ""
+    }
+  ],
+  "drawings": [],
+  "legacyUrls": [
+    "lastresort.html"
+  ],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03"
+      ],
+      "10",
+      [
+        "04",
+        "05"
+      ],
+      [
+        "06",
+        "07"
+      ],
+      [
+        "08",
+        "09"
+      ]
+    ]
+  }
+}

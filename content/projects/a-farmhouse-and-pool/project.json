@@ -1,0 +1,71 @@
+{
+  "title": "A farmhouse and its pool",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "2019",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 38,
+  "summary": "Studies of 2019 for a farmhouse in Rockbridge County: where to set a pool and a tennis court in the fields and along the stream, and the terrace that came of it.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "Three plans of September 2019 try the pool and a tennis court in different places on the farm: up the slope among the trees, in a hedged garden by the stream, close to the outbuildings. Two alternatives of November bring the pool nearer the house, and the plan of December sets it on a terrace against the house, with a section through house, pool and trees."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Plan of a farmhouse, outbuildings and fields with a pool up the slope among trees and a stream",
+      "caption": "Plan A, September 2019"
+    },
+    {
+      "file": "02",
+      "alt": "Plan of the farm with a pool and a tennis court in a hedged garden by the stream",
+      "caption": "Plan B, September 2019"
+    },
+    {
+      "file": "03",
+      "alt": "Plan of the farm with a pool and a tennis court beside the outbuildings",
+      "caption": "Plan C, September 2019"
+    },
+    {
+      "file": "04",
+      "alt": "Plan of the farm with the pool brought nearer the house",
+      "caption": "Alternative 1, November 2019"
+    },
+    {
+      "file": "05",
+      "alt": "Plan of the farm with the pool beside the outbuilding above the house",
+      "caption": "Alternative 2, November 2019"
+    },
+    {
+      "file": "06",
+      "alt": "Plan of the house with a pool on a walled terrace against it, lawn and trees around",
+      "caption": "Plan, December 2019"
+    },
+    {
+      "file": "07",
+      "alt": "Section through the house, a planted bank, the pool and two trees, with figures",
+      "caption": "Section, December 2019"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03",
+        "04"
+      ],
+      [
+        "05",
+        "06"
+      ],
+      "07"
+    ]
+  }
+}

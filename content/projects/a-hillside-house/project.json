@@ -1,0 +1,45 @@
+{
+  "title": "A hillside house",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "2021",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 43,
+  "summary": "Three sections of August 2021 through a stone house on a steep hillside and the planting that holds the slope below it.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "Three sections of August 2021 show the flat-roofed stone house on its slope: the planted bank at the living-room end, a deck reaching out over the hillside, and the long fall of meadow and shrubs from the house down to the road."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Section through a flat-roofed stone house with a figure at the window and shrubs on the slope below",
+      "caption": "Section B1, August 2021"
+    },
+    {
+      "file": "02",
+      "alt": "Section of a deck reaching from the house over a planted hillside, with a figure",
+      "caption": "Section B2, August 2021"
+    },
+    {
+      "file": "03",
+      "alt": "Long section from the house down a meadow slope with shrubs to the road and a car",
+      "caption": "Section, August 2021"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03"
+      ]
+    ]
+  }
+}

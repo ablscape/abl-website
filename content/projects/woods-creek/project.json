@@ -1,0 +1,59 @@
+{
+  "title": "Woods Creek",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "2022",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 46,
+  "summary": "A site analysis and four plans of late 2022 for a house above Woods Creek in Lexington: lawn, meadow, a wetlands garden and the views kept open.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "An analysis of November 2022 reads the slopes and drainage of the lot. Four plans that followed, A to D, try the same elements in different arrangements: lawn and native grass meadow, a wetlands garden toward the creek, a fire-pit terrace and a pavilion, a vegetable garden and a fenced run for the dogs, with the view to Thornhill and the village rooflines kept open."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Site analysis of a lot: slopes colored yellow, green and blue around a house, with drainage lines",
+      "caption": "Site analysis, November 2022"
+    },
+    {
+      "file": "02",
+      "alt": "Blue-pencil plan of a house above a creek with lawn, meadow, a wetlands garden and a pavilion",
+      "caption": "Plan C, November 2022"
+    },
+    {
+      "file": "03",
+      "alt": "Blue-pencil plan with a native grass meadow across the lot, a fire-pit patio and benches",
+      "caption": "Plan A, December 2022"
+    },
+    {
+      "file": "04",
+      "alt": "Blue-pencil plan with lawn to the creek, a fire-pit patio and a fenced area for dogs",
+      "caption": "Plan B, December 2022"
+    },
+    {
+      "file": "05",
+      "alt": "Blue-pencil plan with a meadow, a wetlands garden and a pavilion toward the creek",
+      "caption": "Plan D, December 2022"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03"
+      ],
+      [
+        "04",
+        "05"
+      ]
+    ]
+  }
+}

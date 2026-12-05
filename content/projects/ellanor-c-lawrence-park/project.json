@@ -1,0 +1,62 @@
+{
+  "year": "",
+  "collaborators": [
+    "Versar Inc."
+  ],
+  "status": "draft",
+  "featured": false,
+  "photos": [
+    {
+      "file": "02",
+      "alt": "Brick farmhouse with a stone wing beside a redbud in bloom, with a low stone wall along the drive",
+      "caption": "Walney house",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Stone and clapboard mill building among trees, with a stone retaining wall below",
+      "caption": "",
+      "credit": ""
+    }
+  ],
+  "legacyUrls": [
+    "ecl.html"
+  ],
+  "title": "Ellanor C. Lawrence Park Cultural Landscape Report",
+  "location": "Fairfax County, Virginia",
+  "client": "",
+  "type": "Historic landscapes",
+  "role": "Cultural landscape report and treatment plan",
+  "order": 14,
+  "summary": "A cultural landscape report and treatment plan for a 650-acre Fairfax County park holding the remains of an eighteenth-century family farm and a commercial water mill.",
+  "reviewNote": "Existing text from the current site; its photographs are not yet brought over. The year and the four-part story are still to come.",
+  "description": [
+    "Cultural landscape report and treatment plan for 650-acre park in Fairfax County featuring remains of both a family farm and commercial water mill dating from early 1700s. Project involved proposal for road realignment preserving historic farmstead, and establishment of new visitor center. Project completed in collaboration with Versar Inc."
+  ],
+  "cover": "02",
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of the Walney farmstead area along Walney Road: woodland in green, the farm buildings, a realigned road and the sites of a visitor center and a maintenance yard",
+      "caption": "Walney treatment plan, January 2015"
+    },
+    {
+      "file": "04",
+      "alt": "Computer rendering from the air of the park: the realigned road, the farmstead, fields and a pond",
+      "caption": "Aerial view of the treatment plan",
+      "rendering": true
+    },
+    {
+      "file": "05",
+      "alt": "Computer rendering of the arrival: a path and lawn leading toward the farm buildings among trees",
+      "caption": "Arrival at the farmstead",
+      "rendering": true
+    }
+  ],
+  "figures": {
+    "description": [
+      "01",
+      "03"
+    ]
+  }
+}

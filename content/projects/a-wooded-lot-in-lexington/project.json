@@ -1,0 +1,27 @@
+{
+  "title": "A wooded lot in Lexington",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "2022",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 45,
+  "summary": "A plan of September 2022 for a house on a forested hillside lot in Lexington: screening, a long vista, a drive circle and the gardens behind.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "The plan of September 2022 works within the existing forest: native shrubs and understory trees at the woods’ edge, heavier screening toward the neighbors, a long vista kept open to the overlook, a drive circle at the carport, and a deck for a future pavilion with a path to the gardens."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of a house on a forested lot with a drive circle, a long vista, screening along the boundaries and notes",
+      "caption": "Plan, September 2022"
+    }
+  ],
+  "legacyUrls": []
+}
