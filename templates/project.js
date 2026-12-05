@@ -32,9 +32,14 @@ module.exports = function projectPage(ctx, project, next) {
           <h2>${label}</h2>
           ${paragraphs(project.story[key])}
         </section>`])
-    : [['description', `<div class="story-part">
+    : project.hasText
+      ? [['description', `<div class="story-part">
           ${paragraphs(project.description)}
-        </div>`]];
+        </div>`]]
+      // A draft still waiting for its text: a gray marker in previews with notes, nothing otherwise.
+      : [['description', toCome(ctx, 'the account of the project') ? `<div class="story-part">
+          <p>${toCome(ctx, 'the account of the project')}</p>
+        </div>` : '']];
 
   const captionText = (image) => [image.caption ? esc(image.caption) : '', image.credit ? `Photograph: ${esc(image.credit)}.` : ''].filter(Boolean).join(' ');
   const caption = (image) => {
@@ -157,7 +162,7 @@ module.exports = function projectPage(ctx, project, next) {
     <header class="project-head">
       <p class="project-kind">${esc(project.type)}</p>
       <h1>${esc(project.title)}</h1>
-      <p class="project-summary">${esc(project.summary)}</p>
+      ${project.summary ? `<p class="project-summary">${esc(project.summary)}</p>` : (toCome(ctx, 'summary') ? `<p class="project-summary">${toCome(ctx, 'summary')}</p>` : '')}
     </header>
     <div class="project-facts">
       ${titleBlock}

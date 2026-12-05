@@ -68,7 +68,9 @@ function openItems() {
     if (!p.year) items.push(`${p.title}: year is missing`);
     if (!isText(p.client)) items.push(`${p.title}: client is missing`);
     if (!isText(p.role)) items.push(`${p.title}: role is missing`);
-    if (!p.hasStory) items.push(`${p.title}: has a description but no four-part story yet`);
+    if (!isText(p.summary)) items.push(`${p.title}: summary is missing`);
+    if (!p.hasText) items.push(`${p.title}: the account of the project is missing`);
+    else if (!p.hasStory) items.push(`${p.title}: has a description but no four-part story yet`);
     else STORY_PARTS.forEach(([key, label]) => {
       if (!Array.isArray(p.story[key]) || !p.story[key].length) items.push(`${p.title}: story part "${label}" is empty`);
     });
