@@ -184,6 +184,25 @@ module.exports = function projectPage(ctx, project, next) {
   while (g < groups.length) body.push(groupHtml(groups[g++]));
   if (renderingHtml) body.push(renderingHtml);
 
+  // Videos close the pictures: two to a line in halves, a last odd one alone, like the photographs. A video is
+  // its first frame and a play button until a visitor presses it; nothing moves unasked, nothing loads before
+  // then ("preload" is none), and it plays where it stands, with the browser's own controls. Thomas asked for the
+  // videos from his flight over the White Street Residence on December 5, 2026 and approved this from a mock-up
+  // ("yes you can add the videos"). The frame is marked as a photograph so that the mark and the returning links
+  // are white over it. Without the script the browser's controls are there from the start.
+  const videoFigure = (video) => `<figure class="video" style="--w: ${video.width}; --h: ${video.height}">
+      <div class="frame video-frame" data-photo data-video>
+        <video controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="none" width="${video.width}" height="${video.height}" poster="${u(`/work/${project.slug}/videos/${video.file}.jpg`)}" aria-label="${esc(video.alt)}">
+          <source src="${u(`/work/${project.slug}/videos/${video.file}.mp4`)}" type="video/mp4">
+        </video>
+      </div>
+      ${video.caption ? `<figcaption>${esc(video.caption)}</figcaption>` : ''}
+    </figure>`;
+  for (let i = 0; i < project.videos.length; i += 2) {
+    const pair = project.videos.slice(i, i + 2);
+    body.push(`<div class="photo-row video-row ${pair.length === 2 ? 'photo-halves' : 'photo-one'}">\n    ${pair.map(videoFigure).join('\n    ')}\n  </div>`);
+  }
+
   // The firm's section through a hillside house (August 2021) closes every project page: the figure stands on the
   // rule above "Next project" and the slope runs down to the road, which rests on the green foot of the page. The
   // firm asked for exactly this ("the guy is a top the line above next project and have it go down to the green

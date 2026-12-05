@@ -133,6 +133,13 @@ visible.forEach((p) => {
   p.photos.concat(p.drawings).forEach((image) => image.variants.forEach((v) => {
     fs.copyFileSync(path.join(ROOT, 'content/projects', p.slug, 'photos', v.name), path.join(to, v.name));
   }));
+  if (p.videos.length) {
+    const videosTo = path.join(OUT, 'work', p.slug, 'videos');
+    fs.mkdirSync(videosTo, { recursive: true });
+    p.videos.forEach((video) => ['mp4', 'jpg'].forEach((ext) => {
+      fs.copyFileSync(path.join(ROOT, 'content/projects', p.slug, 'videos', `${video.file}.${ext}`), path.join(videosTo, `${video.file}.${ext}`));
+    }));
+  }
 });
 
 const pages = [];
@@ -181,7 +188,7 @@ function brokenLinks() {
     if (!entry.name.endsWith('.html')) return;
     const html = fs.readFileSync(full, 'utf8');
     const targets = [];
-    html.replace(/\s(?:href|src|action)="([^"]*)"/g, (m, target) => { targets.push(target); return m; });
+    html.replace(/\s(?:href|src|action|poster)="([^"]*)"/g, (m, target) => { targets.push(target); return m; });
     // "data-pswp-srcset" lists the sizes of a picture that the viewer on a project page may ask for.
     html.replace(/\s(?:data-pswp-)?srcset="([^"]*)"/g, (m, set) => { set.split(',').forEach((part) => targets.push(part.trim().split(/\s+/)[0])); return m; });
     targets.forEach((target) => {

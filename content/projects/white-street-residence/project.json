@@ -7,10 +7,10 @@
   "role": "",
   "collaborators": [],
   "status": "draft",
-  "featured": false,
+  "featured": true,
   "order": 50,
   "summary": "",
-  "reviewNote": "Opened on December 5, 2026 for Thomas's photographs, taken from the air that day; he gave the title, and the place is taken from the photographs' own record. No text yet, at his word. The summary, the year, the firm's role, the account of the project and the firm's word that a residence may be named by its street are to come. Two videos from the same flight are waiting for a decision on how the site should show video.",
+  "reviewNote": "Opened on December 5, 2026 for Thomas's photographs and videos, taken from the air that day; he gave the title, and the place is taken from the photographs' own record. No text yet, at his word. The summary, the year, the firm's role, the account of the project and the firm's word that a residence may be named by its street are to come.",
   "cover": "01",
   "photos": [
     {
@@ -36,6 +36,18 @@
       "alt": "The front of the brick house from the lawn, its porch on white columns and a brick walk crossing the grass",
       "caption": "",
       "credit": ""
+    }
+  ],
+  "videos": [
+    {
+      "file": "01",
+      "alt": "The camera passes slowly across the front of the house, from one end of the porch to the other",
+      "caption": ""
+    },
+    {
+      "file": "02",
+      "alt": "The camera crosses the front lawn at a distance from the house, past the brick walk and the young trees",
+      "caption": ""
     }
   ],
   "drawings": [],

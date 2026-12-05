@@ -667,6 +667,25 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
 .project a.frame:focus-visible { outline: none; }
 .project a.frame:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 2px solid var(--accent); box-shadow: inset 0 0 0 2px var(--paper); pointer-events: none; }
 
+/* A video on a project page. It stands in the rows of pictures as its first frame with a play button over it,
+   drawn like the home page's arrows (a thin white line with a soft shadow), and plays where it stands once the
+   visitor presses it: nothing on the site moves unasked. Thomas asked for the videos of the White Street
+   Residence on December 5, 2026 and approved them from a mock-up. The frame carries its own white copy of the
+   mark and the links, as a photograph does, so it is clipped at its own edge; while a video fills the screen
+   the clip and the copies are set aside (.is-full, from the script). */
+.video-frame { position: relative; aspect-ratio: var(--w, 16) / var(--h, 9); background: var(--fill); }
+.video-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.video-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.video-play svg { display: block; width: 4.25rem; height: 4.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; opacity: 0.92; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.3)); transition: opacity 0.2s ease; }
+.video-play circle { fill: rgb(0 0 0 / 0.18); }
+.video-play:hover svg { opacity: 1; }
+.video-play:focus-visible { outline: none; }
+.video-play:focus-visible svg { opacity: 1; outline: 2px solid #fff; outline-offset: 4px; border-radius: 50%; }
+.video-play[hidden] { display: none; }
+.video-frame.is-full { clip-path: none; }
+.video-frame.is-full > :is(.travel-mark, .float-links) { display: none; }
+@media (max-width: 40rem) { .video-play svg { width: 3.5rem; height: 3.5rem; } }
+
 /* The viewer itself. The library's own stylesheet (static/assets/vendor/photoswipe/photoswipe.css) comes before
    this one and is left as it is; these rules give the viewer the site's paper, ink and type. Thomas chose white
    over a dark surround (December 3, 2026), so that one of the firm's sheets stays ink on the page; the viewer's

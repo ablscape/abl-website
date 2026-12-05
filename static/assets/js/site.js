@@ -605,6 +605,40 @@
     viewer.init();
   }
 
+  // A video on a project page is its first frame and a play button until the visitor presses it. The page is
+  // written with the browser's own controls, so that a video works without this script; here they are put away
+  // until the video starts, and the button is drawn over the still. Nothing loads before the press.
+  each(document.querySelectorAll('[data-video]'), function (frame) {
+    var video = frame.querySelector('video');
+    if (!video) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'video-play';
+    button.setAttribute('aria-label', 'Play the video' + (video.getAttribute('aria-label') ? ': ' + video.getAttribute('aria-label') : ''));
+    button.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30"/><path d="M26 21 44 32 26 43Z"/></svg>';
+    video.controls = false;
+    frame.appendChild(button);
+    var started = function () {
+      button.hidden = true;
+      video.controls = true;
+    };
+    button.addEventListener('click', function () {
+      started();
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+      video.focus();
+    });
+    video.addEventListener('play', started);
+    // A frame is clipped at its own edge (it carries its own copy of the mark). While its video fills the
+    // screen the clip is set aside, so that no browser can cut the picture to the frame's place on the page.
+    var full = function () {
+      var el = document.fullscreenElement || document.webkitFullscreenElement;
+      frame.classList.toggle('is-full', !!el && (el === video || frame.contains(el)));
+    };
+    document.addEventListener('fullscreenchange', full);
+    document.addEventListener('webkitfullscreenchange', full);
+  });
+
   // Pictures and passages fade in as they come into view.
   var targets = document.querySelectorAll('.project-list > li, .tile-row > li, .drawing-row > li, .photo-row, .plan, .statement-text, .firm-text, .person, .part-figure');
   if ('IntersectionObserver' in window && targets.length) {
