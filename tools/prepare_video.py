@@ -10,7 +10,7 @@ after any videos already in the folder.
 
 The copy is 1,920 pixels wide (or the original's width, if smaller), 30 frames a second, in H.264, which every
 browser plays, at about 10 megabits a second at most: a 15-second clip from a camera's 4K file of 195 MB comes
-out near 20 MB. Sound is kept if the original has any. Location data and other camera details are removed, so
+out near 20 MB. The copy is H.264 High profile at level 4.0, which phones' own decoders accept. Sound is kept if the original has any. Location data and other camera details are removed, so
 a client's address never travels inside a file.
 
 Needs ffmpeg and ffprobe on the path (https://ffmpeg.org).
@@ -63,7 +63,11 @@ def main():
              "-map", "0:v:0", "-map", "0:a:0?", "-map_metadata", "-1", "-map_chapters", "-1",
              "-vf", f"scale={width}:-2:flags=lanczos,fps=30000/1001,format=yuv420p",
              "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "10M", "-bufsize", "20M",
-             "-profile:v", "high", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+             # High profile at level 4.0 with no more than three reference frames: the form every phone's and
+             # computer's own decoder accepts at this size. Left to itself the encoder kept five and marked the
+             # file level 5.0, which a hardware decoder may refuse.
+             "-profile:v", "high", "-level:v", "4.0", "-refs", "3",
+             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
              "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out])
         # The still is the copy's own first frame, so nothing jumps when the video starts.
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", out, "-frames:v", "1", "-q:v", "3",
