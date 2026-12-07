@@ -663,6 +663,16 @@
       button.setAttribute('aria-label', stopped ? (ended ? 'Play the video again' : 'Play the video') : 'Pause the video');
     };
     var run = function () { var playing = video.play(); if (playing && playing.catch) playing.catch(function () {}); };
+    // A video may be played a little faster or slower than its file runs ("speed" in the project's file; 1.1 is a
+    // tenth faster). Thomas asked for the White Street video sped up "ever, ever so slightly" (December 7, 2026).
+    // The player does it with the file's own frames, each shown a little sooner. A file made faster would need
+    // pictures between the camera's frames, and a tenth-faster stretch made that way lost a quarter of the
+    // lawn's fine detail and pulsed three times a second as the frames fell on and off the camera's own.
+    var speed = parseFloat(video.getAttribute('data-speed'));
+    var pace = function () { if (speed > 0 && video.playbackRate !== speed) { video.defaultPlaybackRate = speed; video.playbackRate = speed; } };
+    pace();
+    video.addEventListener('loadedmetadata', pace);
+    video.addEventListener('play', pace);
     if (calm) { video.removeAttribute('autoplay'); video.pause(); }
     button.addEventListener('click', function () {
       stopped = !stopped;

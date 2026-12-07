@@ -234,10 +234,13 @@ module.exports = function projectPage(ctx, project, next) {
   // cinematic"), and approved it from a recording of the page ("that looks great"). It is the one place on the
   // site where something starts moving unasked besides the home page's photographs. A leading video with
   // "rest": true plays once and stays on its last picture, where the button plays it again: the same day, having
-  // seen the loop, he asked for the video "to stop when the path leading up to the house is centered".
+  // seen the loop, he asked for the video "to stop when the path leading up to the house is centered". "speed"
+  // (1.1 for a tenth faster) is the rate the page plays the file at: later that morning he asked for it sped up
+  // "ever, ever so slightly", and the page's player does that with the file's own frames, where a faster file
+  // would have had to be made of in-between pictures, which came out soft (see the script).
   const vbase = `/work/${project.slug}/videos/`;
   const leadVideoHtml = leadVideo ? `<div class="frame video-frame lead-video" data-photo data-lead-video style="--w: ${leadVideo.width}; --h: ${leadVideo.height}">
-      <video autoplay muted${leadVideo.rest ? '' : ' loop'} playsinline preload="auto" disablepictureinpicture width="${leadVideo.width}" height="${leadVideo.height}" poster="${u(`${vbase}${leadVideo.file}.jpg`)}" aria-label="${esc(leadVideo.alt)}">
+      <video autoplay muted${leadVideo.rest ? '' : ' loop'}${Number(leadVideo.speed) > 0 && Number(leadVideo.speed) !== 1 ? ` data-speed="${Number(leadVideo.speed)}"` : ''} playsinline preload="auto" disablepictureinpicture width="${leadVideo.width}" height="${leadVideo.height}" poster="${u(`${vbase}${leadVideo.file}.jpg`)}" aria-label="${esc(leadVideo.alt)}">
         ${leadVideo.small ? `<source src="${u(`${vbase}${leadVideo.file}-small.mp4`)}" type="video/mp4" media="(max-width: 40rem)">\n        ` : ''}<source src="${u(`${vbase}${leadVideo.file}.mp4`)}" type="video/mp4">
       </video>
     </div>` : '';
