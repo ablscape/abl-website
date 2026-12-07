@@ -39,12 +39,7 @@
     }
   ],
   "videos": [
-    {
-      "file": "05",
-      "lead": true,
-      "alt": "The camera crosses the front lawn slowly, at a distance from the house, past a red-leaved shrub, the brick walk and the young trees",
-      "caption": ""
-    }
+    { "file": "06", "lead": true, "rest": true, "alt": "The camera crosses the front lawn slowly, past a red-leaved shrub, and comes to rest facing the house, where the brick walk runs straight to the front door", "caption": "" }
   ],
   "drawings": [],
   "legacyUrls": []

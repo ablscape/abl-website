@@ -232,10 +232,12 @@ module.exports = function projectPage(ctx, project, next) {
   // one exists (videos/NN-small.mp4). Thomas asked for it on the White Street Residence page on December 7, 2026
   // ("make the video the main picture ... this kind of video that begins automatically and is kind of
   // cinematic"), and approved it from a recording of the page ("that looks great"). It is the one place on the
-  // site where something starts moving unasked besides the home page's photographs.
+  // site where something starts moving unasked besides the home page's photographs. A leading video with
+  // "rest": true plays once and stays on its last picture, where the button plays it again: the same day, having
+  // seen the loop, he asked for the video "to stop when the path leading up to the house is centered".
   const vbase = `/work/${project.slug}/videos/`;
   const leadVideoHtml = leadVideo ? `<div class="frame video-frame lead-video" data-photo data-lead-video style="--w: ${leadVideo.width}; --h: ${leadVideo.height}">
-      <video autoplay muted loop playsinline preload="auto" disablepictureinpicture width="${leadVideo.width}" height="${leadVideo.height}" poster="${u(`${vbase}${leadVideo.file}.jpg`)}" aria-label="${esc(leadVideo.alt)}">
+      <video autoplay muted${leadVideo.rest ? '' : ' loop'} playsinline preload="auto" disablepictureinpicture width="${leadVideo.width}" height="${leadVideo.height}" poster="${u(`${vbase}${leadVideo.file}.jpg`)}" aria-label="${esc(leadVideo.alt)}">
         ${leadVideo.small ? `<source src="${u(`${vbase}${leadVideo.file}-small.mp4`)}" type="video/mp4" media="(max-width: 40rem)">\n        ` : ''}<source src="${u(`${vbase}${leadVideo.file}.mp4`)}" type="video/mp4">
       </video>
     </div>` : '';
