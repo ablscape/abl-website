@@ -103,10 +103,9 @@ ${page.foot ? `${page.foot}\n` : ''}<footer class="site-footer" data-photo>
         ${links(false)}
       </nav>
       <p class="footer-line">
-        <span>${esc(site.name)}</span>
         <span>${site.address.map(esc).join(', ')}</span>
         <a href="${telHref(site.phone)}">${esc(site.phone)}</a>${site.certification ? `
-        <span>${esc(site.certification)}</span>` : ''}
+        <span class="footer-cert">${esc(site.certification)}</span>` : ''}
       </p>
     </div>
   </div>
