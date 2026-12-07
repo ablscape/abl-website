@@ -178,7 +178,7 @@
     }
   },
   "home": {
-    "tiles": ["courthouse-square", "virginia-horse-center", "virginia-military-institute", "washington-and-lee-university", "kendal-at-lexington"],
+    "tiles": ["courthouse-square", "virginia-horse-center", "virginia-military-institute", "washington-and-lee-university", "white-street-residence"],
     "projectsLabel": "Projects",
     "projects": "Courthouse Square and the Main Street triangle in Lexington, Washington and Lee University, Virginia Military Institute, Kendal at Lexington, the Virginia Horse Center, the visitor arrival at James Madison’s Montpelier, the Virginia Tech War Memorial, Oak Grove Cemetery, the Children’s Garden at James Madison University’s Carrier Arboretum, two Fairfax County parks, and houses and farms in Rockbridge County and the Shenandoah Valley.",
     "projectsLink": "See the work",

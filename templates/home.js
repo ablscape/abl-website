@@ -80,10 +80,14 @@ module.exports = function home(ctx) {
   // the tiles on November 23, 2026 ("replace the paragraph list with 4 to 6 photo tiles, project name under each"),
   // in place of the sentence naming the places the firm has worked that Thomas had chosen as the close on
   // November 22 ("projects" in site.json still holds it). The tiles are the featured projects, in their order, until
-  // the firm sends its ranked list for the showcase; "tiles" in site.json may name projects to show instead.
+  // the firm sends its ranked list for the showcase; "tiles" in site.json may name projects to show instead. A
+  // named project that is still a draft is not on the live site, and the row would stand one short there, so its
+  // place is taken by the next featured project that is not already in the row, until the draft is published.
   const home = site.home || {};
-  const named = Array.isArray(home.tiles) ? home.tiles.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) : [];
-  const tiles = (named.length ? named : projects.filter((p) => p.featured)).slice(0, 6);
+  const asked = Array.isArray(home.tiles) ? home.tiles : [];
+  const named = asked.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
+  const spare = projects.filter((p) => p.featured && !named.includes(p));
+  const tiles = (named.length ? named.concat(spare).slice(0, asked.length) : projects.filter((p) => p.featured)).slice(0, 6);
   const close = tiles.length ? `<section class="home-close home-tiles" aria-label="${esc(home.projectsLabel || 'Projects')}">
   <div class="close-rule" aria-hidden="true"></div>
   <div class="close-head">
