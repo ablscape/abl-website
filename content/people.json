@@ -76,12 +76,28 @@
     "credentials": "VCH",
     "email": "bugs@ablscape.com",
     "photo": "",
-    "bio": [],
+    "bio": [
+      "Bugs joined ABL in 2023 as a landscape designer, photographer, and architectural draftsman, following a varied career path of diverse experiences and skill sets. He grew up in Charleston, SC, where the scenic Low Country inspired a love of nature and plants. He has a keen interest in and enjoys using native plant material in designs to create sustainable, resilient landscapes. Outside of ABL, he runs a small native plant nursery, and he enjoys playing the piano, cooking, gardening, and hiking with his husband and three dogs."
+    ],
     "facts": [
+      {
+        "label": "Education",
+        "items": [
+          "Columbia College Chicago, BA in Photography, 2012"
+        ]
+      },
       {
         "label": "Certification",
         "items": [
-          "Virginia Certified Horticulturist, Virginia Nursery & Landscape Association"
+          "Virginia Certified Horticulturist, Virginia Nursery & Landscape Association, since 2026"
+        ]
+      },
+      {
+        "label": "Professional and civic affiliations",
+        "items": [
+          "Virginia Nursery & Landscape Association",
+          "Rockbridge Area Master Gardeners Association, Vice President 2024-2025",
+          "Virginia Native Plant Society"
         ]
       }
     ]
