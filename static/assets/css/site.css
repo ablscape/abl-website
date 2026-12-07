@@ -50,7 +50,7 @@
   --gutter: clamp(1.25rem, 5.5vw, 5.25rem);
   --col-gap: clamp(1.25rem, 2.6vw, 2.75rem);
   --edge: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); /* window edge to content edge */
-  --logo-w: 232px;         /* width of the logo in the header */
+  --logo-w: clamp(200px, calc(50vw - 120px), 232px); /* width of the logo in the header: 232 px, a little less in a window under 704 px wide (see the links' rule) */
   --head-pad: 1.75rem;     /* the header's top padding */
   /* The traveling "abl" is the "abl" of the header logo: the same size, at the same place, so that it carries on
      from the logo's own letters when the header scrolls away. The logo's drawing is 232 units wide; its "abl" is
@@ -158,7 +158,15 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
    words (whose x-height is 9.25 px at the logo's 232 px; a link's is 8.2 px here): the firm found the top left
    "boring" at the size of a caption, and at the size of running text found the words "bigger than the logo". On
    a phone they keep the smaller size, so that five stand on one line. */
-.site-nav, .float-nav, .float-links { display: flex; flex-wrap: wrap; gap: clamp(1.3rem, 2.6vw, 2.4rem); font-size: 1rem; line-height: 1; }
+.site-nav, .float-nav, .float-links { display: flex; flex-wrap: wrap; gap: clamp(0.875rem, min(calc(10.625vw - 54px), max(1.3rem, 2.6vw)), 2.4rem); font-size: 1rem; line-height: 1; }
+/* The five links stand on one line at every width. In a window between 640 and about 680 pixels wide they did
+   not fit beside the logo, and "Contact" dropped to a line of its own (Thomas, December 7, 2026: "there's a
+   certain width after which the contacts in the top header jumps down a line, I don't like that"). So under 704
+   pixels the space between the links gives way, from 20.8 pixels to 14 at 640, and the logo with it, from 232
+   pixels to 200 (--logo-w above; the mark and the returning links are reckoned from it and follow), which leaves
+   the row about 25 pixels to spare at 640, 10 with a scrollbar; and the links never wrap. Under 640 the phone's
+   arrangement takes over, as before. */
+@media (min-width: 40rem) { .site-nav, .float-nav, .float-links { flex-wrap: nowrap; white-space: nowrap; } }
 .site-nav a, .float-nav a { padding: 0.35rem 0 0.4rem; color: var(--ink); border-bottom: 1px solid transparent; }
 .site-nav a:hover, .float-nav a:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
 .site-nav a[aria-current="page"], .float-nav a[aria-current="page"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
