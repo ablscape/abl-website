@@ -105,8 +105,7 @@ ${page.foot ? `${page.foot}\n` : ''}<footer class="site-footer" data-photo>
       <p class="footer-line">
         <span>${esc(site.name)}</span>
         <span>${site.address.map(esc).join(', ')}</span>
-        <a href="${telHref(site.phone)}">${esc(site.phone)}</a>
-        ${(site.emails || []).map((e) => `<a href="mailto:${esc(e.address)}">${esc(e.address)}</a>`).join('\n        ')}${site.certification ? `
+        <a href="${telHref(site.phone)}">${esc(site.phone)}</a>${site.certification ? `
         <span>${esc(site.certification)}</span>` : ''}
       </p>
     </div>

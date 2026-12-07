@@ -91,7 +91,7 @@ async def go(pg, url):
 
 
 HIDE_PAGE = 'body > .float-links, body > .travel-mark { visibility: hidden !important; }'
-SCENES = [('work/index.html', 780, 600, 60), ('index.html', 1024, 400, 10)]     # page, width, height, how far to scroll back up
+SCENES = [('work/index.html', 780, 600, 60), ('index.html', 1024, 340, 10)]     # page, width, height, how far to scroll back up (the home page's tiles reach the links only in a low window)
 
 
 async def one_width(b, base, pages, width):
