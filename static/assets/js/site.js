@@ -253,7 +253,12 @@
     var update = function () {
       waiting = false;
       var y = window.pageYOffset;
-      var shift = Math.max(0, above - y);
+      // Pulled down past its top, a page in Safari reports a position below zero, and the browser moves the mark
+      // down with the page by itself. Counted here as well, the pull moved the mark twice: on a phone the "abl"
+      // dropped away from the logo's words and lay over the page's title until the page sprang back (Thomas,
+      // December 7, 2026: "the ABL does this when you scroll up too far which looks weird"). So a position
+      // below zero counts as zero.
+      var shift = Math.max(0, above - Math.max(0, y));
       if (shift > 0 || shifted) {
         root.style.setProperty('--mark-shift', shift + 'px');
         shifted = shift > 0;
@@ -648,12 +653,12 @@
     if (!video) return;
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var stopped = calm;        // by the visitor's wish, as against merely out of view
+    var ended = false;         // a video that plays once has reached its last picture
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'video-pause';
     button.innerHTML = '<svg class="when-playing" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 9v14M20 9v14"/></svg><svg class="when-paused" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 9 23 16 12 23Z"/></svg>';
     var show = function () {
-    var ended = false;         // a video that plays once has reached its last picture
       button.setAttribute('aria-pressed', stopped ? 'true' : 'false');
       button.setAttribute('aria-label', stopped ? (ended ? 'Play the video again' : 'Play the video') : 'Pause the video');
     };
@@ -664,12 +669,12 @@
       if (stopped) video.pause(); else { ended = false; run(); }
       show();
     });
+    video.addEventListener('ended', function () { stopped = true; ended = true; show(); });
     show();
     frame.appendChild(button);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         if (stopped) return;
-    video.addEventListener('ended', function () { stopped = true; ended = true; show(); });
         if (entries[0].isIntersecting) run(); else video.pause();
       }, { threshold: 0.05 }).observe(frame);
     }
