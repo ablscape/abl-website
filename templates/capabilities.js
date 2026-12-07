@@ -34,11 +34,11 @@ module.exports = function capabilities(ctx) {
 </div>` : '';
 
   const paras = Array.isArray(c.intro) ? c.intro : [];
-  // The firm's section through a modern front entry in Elkton (June 2020) stands in the empty columns beside the
-  // firm's introduction, its ground line resting on the rule beneath, as the firm mocked it up (November 22, 2026).
-  const figure = `<figure class="intro-figure" aria-hidden="true"><img src="${u('/assets/img/entry-section-1280.jpg')}" srcset="${u('/assets/img/entry-section-1280.jpg')} 1280w, ${u('/assets/img/entry-section-1920.jpg')} 1920w" sizes="(min-width: 64rem) 30vw, 60vw" width="2788" height="3178" alt="" loading="lazy"></figure>`;
-  const intro = paras.length || c.certification ? `<section class="page-intro has-figure">
-  ${figure}
+  // The firm's section through a modern front entry in Elkton (June 2020) stood in the empty columns beside the
+  // firm's introduction, its ground line resting on the rule beneath, from November 22 to December 7, 2026, when
+  // Thomas moved it to the foot of the Process page, the one page with no drawing there (see process.js). The
+  // stylesheet keeps its rules (.intro-figure) should it return.
+  const intro = paras.length || c.certification ? `<section class="page-intro">
   ${paras.length ? `<p class="intro-lead">${esc(paras[0])}</p>` : ''}
   ${paragraphs(paras.slice(1))}
 </section>` : '';

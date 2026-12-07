@@ -99,14 +99,24 @@ module.exports = function process(ctx) {
     return part(String(i + 1).padStart(2, '0'), sec.title, text, pictureOf(sec), quote(sec.quote));
   });
 
+  // The firm's section through a modern front entry in Elkton (June 2020) closes the page at the lower left: the
+  // flagstone at the foot of its steps rests on the green band, the terrace's line runs off the window's left edge,
+  // and its labels fade out at the right, where the file cuts the longest of them. It stood beside the
+  // Capabilities introduction until December 7, 2026, when Thomas, seeing that Process was the one page with no
+  // drawing at its foot, asked about moving it here and approved it from a mock-up ("yes lets move it"). Files
+  // static/assets/img/entry-section-{1280,1920}.jpg, multiplied onto the page; hidden on a phone, as every foot is.
+  const foot = `<figure class="page-foot at-left entry" aria-hidden="true"><img src="${u('/assets/img/entry-section-1280.jpg')}" srcset="${u('/assets/img/entry-section-1280.jpg')} 1280w, ${u('/assets/img/entry-section-1920.jpg')} 1920w" sizes="24vw" width="2788" height="3178" alt="" loading="lazy"></figure>`;
+
   return {
     title: 'Process',
     description: `How ${site.name} works: research into the history of a site, design in dialogue with the client, mock-ups before construction, and the firm's presence until the planting is established.`,
+    bodyClass: 'has-foot',
     body: `${head}
 ${noteBlock}
 ${introBlock}
 <div class="parts">
 ${blocks.join('\n')}
 </div>`,
+    foot,
   };
 };

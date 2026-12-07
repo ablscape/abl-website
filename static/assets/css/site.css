@@ -800,6 +800,12 @@ body.project-page .site-footer { margin-top: 0; }
 .page-foot.vmi { height: clamp(11rem, 20vw, 21rem); }
 .page-foot.planter { height: clamp(3rem, 4.5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }  /* smaller at Thomas's word ("i think this could be smaller", November 22, 2026) */
 .page-foot.planter img { right: var(--gutter); }
+/* Process: the Elkton entry section at the lower left, taller than the others because the drawing is (a wall and a
+   roof over a man on a terrace). The flagstone at the foot of its steps lies 2.08 percent above the file's lower
+   edge, so the picture hangs that far below the block and the flagstone's line rests on the band; the labels fade
+   out at the right, where the file cuts the longest of them. */
+.page-foot.entry { height: clamp(14rem, 25vw, 26rem); }
+.page-foot.entry img { height: 102.3%; bottom: -2.13%; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent 99%); mask-image: linear-gradient(to right, #000 82%, transparent 99%); }
 body.has-foot .site-footer { margin-top: 0; }
 @media (max-width: 40rem) { .page-foot { display: none; } body.has-foot .site-footer { margin-top: clamp(5rem, 10vw, 9rem); } }
 @media (max-width: 40rem) { .foot-section { display: none; } .project-next.has-section { min-height: 0; margin-top: clamp(4rem, 9vw, 8rem); } .project-next.has-section > a:first-child { max-width: none; } }
