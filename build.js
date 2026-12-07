@@ -136,8 +136,8 @@ visible.forEach((p) => {
   if (p.videos.length) {
     const videosTo = path.join(OUT, 'work', p.slug, 'videos');
     fs.mkdirSync(videosTo, { recursive: true });
-    p.videos.forEach((video) => ['mp4', 'jpg'].forEach((ext) => {
-      fs.copyFileSync(path.join(ROOT, 'content/projects', p.slug, 'videos', `${video.file}.${ext}`), path.join(videosTo, `${video.file}.${ext}`));
+    p.videos.forEach((video) => ['.mp4', '.jpg'].concat(video.small ? ['-small.mp4'] : []).forEach((ext) => {
+      fs.copyFileSync(path.join(ROOT, 'content/projects', p.slug, 'videos', `${video.file}${ext}`), path.join(videosTo, `${video.file}${ext}`));
     }));
   }
 });

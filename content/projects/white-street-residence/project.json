@@ -40,8 +40,9 @@
   ],
   "videos": [
     {
-      "file": "03",
-      "alt": "The camera crosses the front lawn at a distance from the house, past the brick walk and the young trees",
+      "file": "05",
+      "lead": true,
+      "alt": "The camera crosses the front lawn slowly, at a distance from the house, past a red-leaved shrub, the brick walk and the young trees",
       "caption": ""
     }
   ],

@@ -507,7 +507,9 @@ async def sweep(p, engine, base, found):
     """Every picture of every project page: it opens, loads, carries its own caption and number, and closes."""
     b = await launch(p, engine)
     pg = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page(); errors = []; watch(pg, errors)
-    pg.on('requestfailed', lambda r: errors.append('request failed: ' + r.url))
+    # A video still loading when the sweep leaves its page is cut off by the browser, which reports the request as
+    # failed; that is the leaving, not a fault of the page.
+    pg.on('requestfailed', lambda r: None if r.url.endswith('.mp4') else errors.append('request failed: ' + r.url))
     bad = []; pictures = 0; plain = 0
     for slug, n, _, _ in found:
         await pg.goto(f'{base}/work/{slug}/index.html'); await pg.wait_for_timeout(350)

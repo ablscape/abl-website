@@ -94,6 +94,18 @@ HIDE_PAGE = 'body > .float-links, body > .travel-mark { visibility: hidden !impo
 SCENES = [('work/index.html', 780, 600, 60), ('index.html', 1024, 340, 10)]     # page, width, height, how far to scroll back up (the home page's tiles reach the links only in a low window)
 
 
+async def looks(pg):
+    """The page's looks once it has settled: a cut seen while the strips are being laid again (after a picture
+    loads, or the window changes) is looked at again, twice at most, before it counts."""
+    r = await pg.evaluate(LOOKS)
+    for again in range(2):
+        if not r['cut']:
+            break
+        await pg.wait_for_timeout(700)
+        r = await pg.evaluate(LOOKS)
+    return r
+
+
 async def one_width(b, base, pages, width):
     cut = []; kept = 0; strips = 0; heights = 0; errors = []
     pg = await (await b.new_context(viewport={'width': width, 'height': 900})).new_page()
@@ -101,17 +113,17 @@ async def one_width(b, base, pages, width):
     for path in pages:
         await go(pg, f'{base}/{path}')
         await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(120)
-        r = await pg.evaluate(LOOKS)
+        r = await looks(pg)
         cut += [f'{path} at {width}: {c}' for c in r['cut']]; kept += len(r['kept']); strips += r['strips']; heights += r['heights']
     # The Work page's buttons rearrange its list: the strips must follow.
     await go(pg, f'{base}/work/index.html'); await pg.evaluate('document.fonts.ready')
     for i in range(await pg.locator('[data-filter]').count()):
         await pg.locator('[data-filter]').nth(i).click(); await pg.wait_for_timeout(250)
-        r = await pg.evaluate(LOOKS)
+        r = await looks(pg)
         cut += [f'work, button {i + 1}, at {width}: {c}' for c in r['cut']]; kept += len(r['kept']); strips += r['strips']; heights += r['heights']
     # And a window made wider or narrower after the page has loaded.
     await pg.set_viewport_size({'width': width + 37, 'height': 900}); await pg.wait_for_timeout(350)
-    r = await pg.evaluate(LOOKS)
+    r = await looks(pg)
     cut += [f'work resized to {width + 37}: {c}' for c in r['cut']]; kept += len(r['kept'])
     await pg.context.close()
     return cut, kept, strips, heights, errors

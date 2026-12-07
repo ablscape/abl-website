@@ -639,6 +639,39 @@
     document.addEventListener('webkitfullscreenchange', full);
   });
 
+  // A video at the head of a project page runs by itself, silent. It must be stoppable: a small button stops and
+  // starts it; it rests while it is out of view; and for a visitor whose system asks for less motion it stands
+  // still on its first frame until asked.
+  each(document.querySelectorAll('[data-lead-video]'), function (frame) {
+    var video = frame.querySelector('video');
+    if (!video) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stopped = calm;        // by the visitor's wish, as against merely out of view
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'video-pause';
+    button.innerHTML = '<svg class="when-playing" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 9v14M20 9v14"/></svg><svg class="when-paused" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 9 23 16 12 23Z"/></svg>';
+    var show = function () {
+      button.setAttribute('aria-pressed', stopped ? 'true' : 'false');
+      button.setAttribute('aria-label', stopped ? 'Play the video' : 'Pause the video');
+    };
+    var run = function () { var playing = video.play(); if (playing && playing.catch) playing.catch(function () {}); };
+    if (calm) { video.removeAttribute('autoplay'); video.pause(); }
+    button.addEventListener('click', function () {
+      stopped = !stopped;
+      if (stopped) video.pause(); else run();
+      show();
+    });
+    show();
+    frame.appendChild(button);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (stopped) return;
+        if (entries[0].isIntersecting) run(); else video.pause();
+      }, { threshold: 0.05 }).observe(frame);
+    }
+  });
+
   // Pictures and passages fade in as they come into view.
   var targets = document.querySelectorAll('.project-list > li, .tile-row > li, .drawing-row > li, .photo-row, .plan, .statement-text, .firm-text, .person, .part-figure');
   if ('IntersectionObserver' in window && targets.length) {

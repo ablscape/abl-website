@@ -90,7 +90,10 @@ module.exports = function projectPage(ctx, project, next) {
   // supporting pictures and the sheets whose drawing is small on the paper.
   const cover = project.coverPhoto;
   const paired = project.drawings.map((d) => d.builtPhoto).filter(Boolean);
-  const rest = project.photos.filter((photo) => photo !== cover && !paired.includes(photo) && !project.placed.has(photo));
+  // A video may stand at the head of the page in the cover's place (see the lead, below); the cover photograph
+  // then takes its turn in the rows, and still stands for the project in the lists.
+  const leadVideo = project.videos.find((video) => video.lead);
+  const rest = project.photos.filter((photo) => (leadVideo || photo !== cover) && !paired.includes(photo) && !project.placed.has(photo));
   const groups = [];
   for (let i = 0; i < rest.length; i += 2) groups.push(rest.slice(i, i + 2));
   const sheetFigure = (d, sizes) => `<figure class="plan">
@@ -198,8 +201,9 @@ module.exports = function projectPage(ctx, project, next) {
       </div>
       ${video.caption ? `<figcaption>${esc(video.caption)}</figcaption>` : ''}
     </figure>`;
-  for (let i = 0; i < project.videos.length; i += 2) {
-    const pair = project.videos.slice(i, i + 2);
+  const rowVideos = project.videos.filter((video) => video !== leadVideo);
+  for (let i = 0; i < rowVideos.length; i += 2) {
+    const pair = rowVideos.slice(i, i + 2);
     body.push(`<div class="photo-row video-row ${pair.length === 2 ? 'photo-halves' : 'photo-one'}">\n    ${pair.map(videoFigure).join('\n    ')}\n  </div>`);
   }
 
@@ -222,7 +226,20 @@ module.exports = function projectPage(ctx, project, next) {
   // hour a drawing at the head still opened, so that its lettering could be enlarged; then the enlarging came out
   // of the viewer at his word, and opened, a drawing at the head is no larger than it stands here (measured the
   // same day in a window 1,440 by 900: of the 29 drawings that head a page none opened larger, 27 smaller).
-  const lead = frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false, opens: false });
+  // A video at the head (a video in "videos" with "lead": true): silent, it starts by itself when the page opens
+  // and runs in a loop, with a small button at its lower right to stop it; for a visitor whose system asks for
+  // less motion it stands still on its first frame until asked to play. On a phone a lighter copy is used where
+  // one exists (videos/NN-small.mp4). Thomas asked for it on the White Street Residence page on December 7, 2026
+  // ("make the video the main picture ... this kind of video that begins automatically and is kind of
+  // cinematic"), and approved it from a recording of the page ("that looks great"). It is the one place on the
+  // site where something starts moving unasked besides the home page's photographs.
+  const vbase = `/work/${project.slug}/videos/`;
+  const leadVideoHtml = leadVideo ? `<div class="frame video-frame lead-video" data-photo data-lead-video style="--w: ${leadVideo.width}; --h: ${leadVideo.height}">
+      <video autoplay muted loop playsinline preload="auto" disablepictureinpicture width="${leadVideo.width}" height="${leadVideo.height}" poster="${u(`${vbase}${leadVideo.file}.jpg`)}" aria-label="${esc(leadVideo.alt)}">
+        ${leadVideo.small ? `<source src="${u(`${vbase}${leadVideo.file}-small.mp4`)}" type="video/mp4" media="(max-width: 40rem)">\n        ` : ''}<source src="${u(`${vbase}${leadVideo.file}.mp4`)}" type="video/mp4">
+      </video>
+    </div>` : '';
+  const lead = leadVideoHtml || frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false, opens: false });
   // The viewer's library (PhotoSwipe, static/assets/vendor/photoswipe/) is loaded only on a project page with a
   // picture that opens: a page that is its lead and nothing else has none.
   const viewer = openable > 0;
@@ -235,9 +252,9 @@ module.exports = function projectPage(ctx, project, next) {
     styles: viewer ? ['/assets/vendor/photoswipe/photoswipe.css'] : [],
     scripts: viewer ? ['/assets/vendor/photoswipe/photoswipe.umd.min.js', '/assets/vendor/photoswipe/photoswipe-lightbox.umd.min.js'] : [],
     body: `<article class="project">
-  <figure class="project-hero ${cover.isDrawing ? 'is-drawing' : 'is-photo'}">
+  <figure class="project-hero ${leadVideo ? 'is-photo is-video' : cover.isDrawing ? 'is-drawing' : 'is-photo'}">
     ${lead}
-    ${caption(cover)}
+    ${leadVideo ? (leadVideo.caption ? `<figcaption>${esc(leadVideo.caption)}</figcaption>` : '') : caption(cover)}
   </figure>
   <div class="project-body">
   ${body.join('\n  ')}
