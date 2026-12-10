@@ -1,0 +1,97 @@
+{
+  "title": "Jackson Avenue Residence",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 28,
+  "summary": "Studies for a small town lot on Jackson Avenue in Lexington, 2019 to 2022: three plans, an elliptical lawn, and sections through the house and its side yard.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The firm's own account, the year, whether the garden was built and from which plan, and a photograph of it are to come. The sheets are shown as scanned, title blocks included, at the firm's word of November 22, 2026; the site notes name a neighbor.",
+  "description": [
+    "A narrow lot on Jackson Avenue in Lexington, studied in three plans in January 2019: a walled garden along the house, an elliptical lawn with a hedge around it, and a lighter planting of the yard. Sections through the house and street show how each sits on the slope. The plan of February 2019 set the ellipse at the side of the house with a terrace between; sections followed through 2022."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of a narrow lot: a long house with an elliptical lawn beside it, hedges and trees along the boundaries",
+      "caption": "Plan, February 2019"
+    },
+    {
+      "file": "02",
+      "alt": "Plan of a house on a narrow lot with a walled garden along its side and trees at the corners",
+      "caption": "Plan A, January 2019"
+    },
+    {
+      "file": "03",
+      "alt": "Plan of a house on a narrow lot with an elliptical lawn beside it inside a hedge",
+      "caption": "Plan B, January 2019"
+    },
+    {
+      "file": "04",
+      "alt": "Plan of a house on a narrow lot with lighter planting and trees along the boundaries",
+      "caption": "Plan C, January 2019"
+    },
+    {
+      "file": "05",
+      "alt": "Two pencil sections through a house on a slope, with trees and a figure for scale",
+      "caption": "Section A"
+    },
+    {
+      "file": "06",
+      "alt": "Two pencil sections through a house on a slope, with a porch and trees",
+      "caption": "Section B"
+    },
+    {
+      "file": "07",
+      "alt": "Two pencil sections through a house on a slope, with trees at the street",
+      "caption": "Section C"
+    },
+    {
+      "file": "08",
+      "alt": "Two pencil sections through the house and the street, in blue and gray",
+      "caption": "Sections, February 2019"
+    },
+    {
+      "file": "09",
+      "alt": "Section through the side yard: a large tree, a path and a figure between the house and the fence",
+      "caption": "Side-yard section, February 2019"
+    },
+    {
+      "file": "10",
+      "alt": "Two pencil sections through the house and street, in blue",
+      "caption": "Sections, February 2022"
+    },
+    {
+      "file": "11",
+      "alt": "Site notes in blue ink on a survey of the lot: arrows for views and notes on the neighbors",
+      "caption": "Site notes"
+    }
+  ],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03",
+        "04"
+      ],
+      [
+        "05",
+        "06",
+        "07"
+      ],
+      [
+        "08",
+        "09",
+        "10"
+      ],
+      "11"
+    ]
+  },
+  "legacyUrls": []
+}

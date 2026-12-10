@@ -1,0 +1,28 @@
+{
+  "title": "A cottage on Lee Avenue",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "2015",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "held",
+  "heldFor": "photographs (Arthur Bartenstein, December 10, 2026: \"Remove - need photos\")",
+  "featured": false,
+  "order": 33,
+  "summary": "A planting plan for a cottage on Lee Avenue in Lexington, February 2015: shade trees and screening at the back, a hedge toward the neighbor and a paved court for the car.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come. Possibly the same property as the Lee Avenue Garden page; the firm to say.",
+  "description": [
+    "A plan of February 2015 for the garden of a cottage on Lee Avenue. Large deciduous trees and columnar evergreens screen the lot behind, a low hedge keeps the view at the front, a paved court takes the car, and the notes on the sheet name the trees and shrubs to plant and the existing boxwood and hollies to keep."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Plan of a cottage on a town lot with trees along the back boundary, a hedge, a diamond-paved court and planting notes",
+      "caption": "Plan B, February 2015"
+    }
+  ],
+  "legacyUrls": []
+}

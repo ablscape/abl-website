@@ -1,0 +1,66 @@
+{
+  "title": "Thornhill",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 25,
+  "summary": "Master plan for a retreat venue in Rockbridge County: a farmstead court, a stone-walled fire circle and a swing under the old tree, all looking over the valley.",
+  "reviewNote": "Text from the old site. The master plan itself, the year and what was built from it are to come from the firm.",
+  "description": [
+    "Master plan for retreat venue in Rockbridge County."
+  ],
+  "cover": "01",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "Circular stone wall enclosing a brick terrace with Adirondack chairs around a fire pit, under bare trees",
+      "caption": "The fire circle",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "Gravel court between a white farmhouse, a brick house and a white cottage, under a clouded sky",
+      "caption": "The farmstead court",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "Brick terrace with a stone fire pit and Adirondack chairs, with a stone urn and the valley beyond",
+      "caption": "The fire pit",
+      "credit": ""
+    },
+    {
+      "file": "05",
+      "alt": "Stone-walled fire circle with Adirondack chairs under a large tree, a figure seated on the wall looking out to the mountains",
+      "caption": "The fire circle and the mountains",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "Swing hanging from a great tree in silhouette, over fields and the valley",
+      "caption": "The swing",
+      "credit": ""
+    }
+  ],
+  "drawings": [],
+  "legacyUrls": [
+    "thornhill.html"
+  ],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "05"
+      ],
+      [
+        "03",
+        "04"
+      ]
+    ]
+  }
+}

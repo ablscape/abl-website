@@ -4,9 +4,11 @@
 // Builds the whole site from content/ into dist/. Uses only what ships with Node:
 // there is nothing to install.
 //
-//   node build.js              build with drafts and yellow preview notes (for review)
+//   node build.js              build with drafts and gray preview notes (for review)
 //   node build.js --production build exactly what the live site will show
 //   node build.js --portable   build into preview/ with links that work when opened from a folder
+//   node build.js --portable --fewer-sizes   the same with only the 1280 and 1920 copies of each picture (the artifact preview's 512-file cap)
+//   node build.js --no-notes   drafts included, preview notes left out: the pages as the design will look
 //   node build.js --check      print what is still unfinished, without building
 //
 // netlify.toml runs the --production build for the live site, so drafts and notes never reach it.
@@ -20,6 +22,8 @@ const home = require('./templates/home');
 const work = require('./templates/work');
 const projectPage = require('./templates/project');
 const studio = require('./templates/studio');
+const processPage = require('./templates/process');
+const capabilitiesPage = require('./templates/capabilities');
 const contact = require('./templates/contact');
 const { sent, notFound } = require('./templates/simple');
 
@@ -33,6 +37,16 @@ const OUT = path.join(ROOT, portable ? 'preview' : 'dist');
 const data = load(ROOT);
 const { site, people } = data;
 
+// The private preview published as an artifact may hold at most 512 files, so with --fewer-sizes each picture
+// keeps only its 1280 and 1920 copies (or its largest copy when it has neither); the live site keeps every size.
+if (args.has('--fewer-sizes')) {
+  data.projects.forEach((p) => p.photos.concat(p.drawings).forEach((image) => {
+    if (!image.variants) return;
+    const kept = image.variants.filter((v) => v.width >= 1000 && v.width <= 1920);
+    image.variants = kept.length ? kept : image.variants.slice(-1);
+  }));
+}
+
 data.warnings.forEach((w) => console.warn(`Note: ${w}`));
 if (data.errors.length) {
   console.error(`\nThe site was not built. ${data.errors.length} thing${data.errors.length === 1 ? '' : 's'} to fix:\n`);
@@ -41,20 +55,26 @@ if (data.errors.length) {
   process.exit(1);
 }
 
-const showNotes = !production;
-const visible = production ? data.projects.filter((p) => p.status === 'published') : data.projects;
+const showNotes = !production && !args.has('--no-notes');
+// A project marked "held" stays in the files and is shown nowhere, not even in a preview (see lib/content.js).
+const held = data.projects.filter((p) => p.status === 'held');
+const current = data.projects.filter((p) => p.status !== 'held');
+const visible = production ? current.filter((p) => p.status === 'published') : current;
 
 // ---------------------------------------------------------------- unfinished items
 
 function openItems() {
   const items = [];
   data.projects.forEach((p) => {
+    if (p.status === 'held') { items.push(`${p.title}: held off the site${isText(p.heldFor) ? `, waiting for ${p.heldFor}` : ''}; set "status" to "draft" to bring it back`); return; }
     if (p.status === 'draft') items.push(`${p.title}: marked "draft", so it is hidden from the live site`);
     if (isText(p.reviewNote)) items.push(`${p.title}: review note still attached ("${p.reviewNote}")`);
     if (!p.year) items.push(`${p.title}: year is missing`);
     if (!isText(p.client)) items.push(`${p.title}: client is missing`);
     if (!isText(p.role)) items.push(`${p.title}: role is missing`);
-    if (!p.hasStory) items.push(`${p.title}: has a description but no four-part story yet`);
+    if (!isText(p.summary)) items.push(`${p.title}: summary is missing`);
+    if (!p.hasText) items.push(`${p.title}: the account of the project is missing`);
+    else if (!p.hasStory) items.push(`${p.title}: has a description but no four-part story yet`);
     else STORY_PARTS.forEach(([key, label]) => {
       if (!Array.isArray(p.story[key]) || !p.story[key].length) items.push(`${p.title}: story part "${label}" is empty`);
     });
@@ -67,12 +87,19 @@ function openItems() {
     if (!isText(person.photo)) items.push(`${person.name}: photograph is missing`);
     if (!Array.isArray(person.bio) || !person.bio.length) items.push(`${person.name}: biography is missing`);
   });
-  const s = site.studio;
-  if (!s.dialogue || !Array.isArray(s.dialogue.text) || !s.dialogue.text.length) items.push('Studio: the Dialogue text is missing');
-  if (s.dialogue && isText(s.dialogue.reviewNote)) items.push(`Studio: Dialogue text has a review note ("${s.dialogue.reviewNote}")`);
-  (s.process || []).forEach((step) => { if (!isText(step.text)) items.push(`Studio: process step "${step.title}" has no description`); });
-  const services = (site.contact.residential && site.contact.residential.services) || [];
-  services.forEach((service) => { if (!isText(service.text)) items.push(`Contact: residential service "${service.name}" has no description`); });
+  if (site.work && isText(site.work.introNote)) items.push(`Work: the introduction has a review note ("${site.work.introNote}")`);
+  const pr = site.process || {};
+  if (isText(pr.introNote)) items.push(`Process: the introduction has a review note ("${pr.introNote}")`);
+  if (!isText(pr.lead)) items.push('Process: the opening is missing');
+  if (isText(pr.sectionsNote)) items.push(`Process: the parts of the process have a review note ("${pr.sectionsNote}")`);
+  (pr.sections || []).forEach((sec) => {
+    if (!Array.isArray(sec.text) || !sec.text.length) items.push(`Process: the part "${sec.title}" has no text`);
+    if (sec.figure && isText(sec.figure.toCome)) items.push(`Process: the part "${sec.title}" waits for a photograph (${sec.figure.toCome})`);
+  });
+  const caps = site.capabilities || {};
+  if (isText(caps.note)) items.push(`Capabilities: the page has a review note ("${caps.note}")`);
+  if (!isText(caps.lead)) items.push('Capabilities: the opening is missing');
+  (caps.items || []).forEach((item) => { if (!isText(item.text)) items.push(`Capabilities: "${item.name}" has no sentence explaining what it is`); });
   return [...new Set(items)];
 }
 
@@ -107,9 +134,16 @@ copyDir(path.join(ROOT, 'static'), OUT);
 visible.forEach((p) => {
   const to = path.join(OUT, 'work', p.slug, 'photos');
   fs.mkdirSync(to, { recursive: true });
-  p.photos.forEach((photo) => photo.variants.forEach((v) => {
+  p.photos.concat(p.drawings).forEach((image) => image.variants.forEach((v) => {
     fs.copyFileSync(path.join(ROOT, 'content/projects', p.slug, 'photos', v.name), path.join(to, v.name));
   }));
+  if (p.videos.length) {
+    const videosTo = path.join(OUT, 'work', p.slug, 'videos');
+    fs.mkdirSync(videosTo, { recursive: true });
+    p.videos.forEach((video) => ['.mp4', '.jpg'].concat(video.small ? ['-small.mp4'] : []).forEach((ext) => {
+      fs.copyFileSync(path.join(ROOT, 'content/projects', p.slug, 'videos', `${video.file}${ext}`), path.join(videosTo, `${video.file}${ext}`));
+    }));
+  }
 });
 
 const pages = [];
@@ -125,7 +159,9 @@ function write(pagePath, section, render) {
 write('/', '/', home);
 write('/work/', '/work/', work);
 visible.forEach((p, i) => write(p.url, '/work/', (ctx) => projectPage(ctx, p, visible[(i + 1) % visible.length])));
-write('/studio/', '/studio/', studio);
+write('/people/', '/people/', studio);
+write('/capabilities/', '/capabilities/', capabilitiesPage);
+write('/process/', '/process/', processPage);
 write('/contact/', '/contact/', contact);
 write('/contact/sent/', '/contact/', sent);
 write('/404.html', '', notFound);
@@ -156,8 +192,9 @@ function brokenLinks() {
     if (!entry.name.endsWith('.html')) return;
     const html = fs.readFileSync(full, 'utf8');
     const targets = [];
-    html.replace(/\s(?:href|src|action)="([^"]*)"/g, (m, target) => { targets.push(target); return m; });
-    html.replace(/\ssrcset="([^"]*)"/g, (m, set) => { set.split(',').forEach((part) => targets.push(part.trim().split(/\s+/)[0])); return m; });
+    html.replace(/\s(?:href|src|action|poster)="([^"]*)"/g, (m, target) => { targets.push(target); return m; });
+    // "data-pswp-srcset" lists the sizes of a picture that the viewer on a project page may ask for.
+    html.replace(/\s(?:data-pswp-)?srcset="([^"]*)"/g, (m, set) => { set.split(',').forEach((part) => targets.push(part.trim().split(/\s+/)[0])); return m; });
     targets.forEach((target) => {
       if (!target || /^(https?:|mailto:|tel:|data:|#)/.test(target)) return;
       const clean = target.split('#')[0].split('?')[0];
@@ -179,8 +216,8 @@ if (broken.length) {
 }
 
 const drafts = data.projects.filter((p) => p.status === 'draft').length;
-console.log(`Built ${pages.length} pages into ${path.relative(ROOT, OUT)}/ (${production ? 'live-site view' : 'preview view'}).`);
-console.log(`${visible.length} project${visible.length === 1 ? '' : 's'} shown${production && drafts ? `, ${drafts} draft${drafts === 1 ? '' : 's'} hidden` : ''}.`);
+console.log(`Built ${pages.length} pages into ${path.relative(ROOT, OUT)}/ (${production ? 'live-site view' : (showNotes ? 'preview view' : 'preview view, without notes')}).`);
+console.log(`${visible.length} project${visible.length === 1 ? '' : 's'} shown${production && drafts ? `, ${drafts} draft${drafts === 1 ? '' : 's'} hidden` : ''}${held.length ? `, ${held.length} held off the site` : ''}.`);
 if (!production) {
   const open = openItems().length;
   if (open) console.log(`${open} unfinished item${open === 1 ? '' : 's'}. Run "node build.js --check" to list them.`);

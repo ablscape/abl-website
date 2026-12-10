@@ -1,0 +1,28 @@
+{
+  "title": "A house at the edge of the woods",
+  "location": "Virginia",
+  "client": "",
+  "year": "2013",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "held",
+  "heldFor": "photographs (Arthur Bartenstein, December 10, 2026: \"Remove - need photos\")",
+  "featured": false,
+  "order": 32,
+  "summary": "A plan from 2013 for a house set against woodland: a lawn opening from the house, a pool, a drive through the trees and a line of trees along the road.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come. The place is not on the sheet. \"Virginia\" is assumed for the place; the sheet names none.",
+  "description": [
+    "The plan of 2013 places the house where woodland meets open ground. A lawn opens from the house toward the fields, a small pool lies beside it, the drive comes through the trees from an outbuilding above, and a row of trees along the road closes the view from it."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of a house against woodland, with a lawn, a pool, a drive and a row of trees along the road",
+      "caption": "Plan B, 2013"
+    }
+  ],
+  "legacyUrls": []
+}

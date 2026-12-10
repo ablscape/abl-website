@@ -1,0 +1,38 @@
+{
+  "title": "Zollmans Mill Road",
+  "location": "Rockbridge County, Virginia",
+  "client": "",
+  "year": "2018",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "held",
+  "heldFor": "photographs (Arthur Bartenstein, December 10, 2026: \"Remove - need photos\")",
+  "featured": false,
+  "order": 36,
+  "summary": "Two plans of May 2018 for a farmstead on Zollmans Mill Road: house, pool, outbuildings and a stream in a hollow of woods and fields.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "Two plans of May 2018 for a farm on Zollmans Mill Road. Both keep the woods around the house and the stream below it and open the fields beyond; they differ in where the pool and its garden lie, close to the house in the first and in a walled enclosure above it in the second."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of a farm in woods and fields: a house with a pool, outbuildings, a stream and a pond, Zollmans Mill Road along the foot",
+      "caption": "Plan A, May 2018"
+    },
+    {
+      "file": "02",
+      "alt": "Hand-colored plan of the same farm with the pool in a walled garden above the house",
+      "caption": "Plan B, May 2018"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      "02"
+    ]
+  }
+}

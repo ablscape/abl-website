@@ -1,0 +1,46 @@
+{
+  "title": "White Street Residence",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": true,
+  "order": 50,
+  "summary": "",
+  "reviewNote": "Opened on December 5, 2026 for Thomas's photographs and videos, taken from the air that day; he gave the title, and the place is taken from the photographs' own record. No text yet, at his word. The summary, the year, the firm's role, the account of the project and the firm's word that a residence may be named by its street are to come.",
+  "cover": "01",
+  "photos": [
+    {
+      "file": "01",
+      "alt": "A two-story brick house with a metal roof and a columned porch, seen from above across its front lawn and brick walk",
+      "caption": "",
+      "credit": ""
+    },
+    {
+      "file": "02",
+      "alt": "The brick house from higher above, its lawn and brick walk in front, neighboring houses and mountains on the horizon beyond",
+      "caption": "",
+      "credit": ""
+    },
+    {
+      "file": "03",
+      "alt": "The house's metal roof from directly above, with solar panels on its rear slope and on the flat roof behind it",
+      "caption": "",
+      "credit": ""
+    },
+    {
+      "file": "04",
+      "alt": "The front of the brick house from the lawn, its porch on white columns and a brick walk crossing the grass",
+      "caption": "",
+      "credit": ""
+    }
+  ],
+  "videos": [
+    { "file": "06", "lead": true, "rest": true, "speed": 1.4, "alt": "The camera crosses the front lawn slowly, past a red-leaved shrub, and comes to rest facing the house, where the brick walk runs straight to the front door", "caption": "" }
+  ],
+  "drawings": [],
+  "legacyUrls": []
+}

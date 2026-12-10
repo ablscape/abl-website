@@ -1,0 +1,45 @@
+{
+  "title": "A house among meadows",
+  "location": "Virginia",
+  "client": "",
+  "year": "2025",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "draft",
+  "featured": false,
+  "order": 48,
+  "summary": "Three plans of July 2025 for a house in open country: mowed lawn close in, wildflower meadow beyond, a plunge pool, a crop garden and an orchard.",
+  "reviewNote": "Arthur Bartenstein, December 10, 2026: \"yet to be built need photos\"; whether the page stays up until then is to be settled. Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come. The place is not on the sheets. \"Virginia\" is assumed for the place; the sheet names none.",
+  "description": [
+    "Three plans of July 2025 arrange the same pieces around the house: a plunge pool and mowed lawn close to it, wildflower meadow beyond, a crop garden and an orchard, a fire pit out in the meadow, and the woods kept along the road."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Hand-colored plan of a house with a plunge pool, mowed lawn, wildflower meadow, a crop garden, an orchard and woods along the road",
+      "caption": "Plan A, July 2025"
+    },
+    {
+      "file": "02",
+      "alt": "Plan of the house with the orchard moved and the meadow drawn closer",
+      "caption": "Plan B, July 2025"
+    },
+    {
+      "file": "03",
+      "alt": "Plan of the house with a terraced garden and a shed, the orchard and fire pit beyond",
+      "caption": "Plan C, July 2025"
+    }
+  ],
+  "legacyUrls": [],
+  "figures": {
+    "description": [
+      [
+        "02",
+        "03"
+      ]
+    ]
+  }
+}

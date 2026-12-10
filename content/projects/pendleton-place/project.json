@@ -1,0 +1,28 @@
+{
+  "title": "Pendleton Place",
+  "location": "Lexington, Virginia",
+  "client": "",
+  "year": "2022",
+  "type": "Residential",
+  "role": "",
+  "collaborators": [],
+  "status": "held",
+  "heldFor": "photographs (Arthur Bartenstein, December 10, 2026: \"Remove - need photos\")",
+  "featured": false,
+  "order": 44,
+  "summary": "A planting plan of July 2022 for a house on Pendleton Place in Lexington, naming every tree and shrub around it.",
+  "reviewNote": "Drafted from the drawings; the old site had no page. The sheet is shown as scanned, title block and client's name included, at the firm's word of November 22, 2026; the firm's own account, whether the garden was built, the year of the work and the client's agreement to the page are to come.",
+  "description": [
+    "The plan of July 2022 renews the planting around the house: river birch, redbud and sourwood toward the back, figs and bush cherry, witch hazel and fothergilla, boxwood and Cornus mas by the walk, the existing maples and Norway spruce kept, and kitchen herbs by the garage."
+  ],
+  "cover": "01",
+  "photos": [],
+  "drawings": [
+    {
+      "file": "01",
+      "alt": "Planting plan of a house and garage on a corner lot, every tree and shrub labeled, Pendleton Place along the foot",
+      "caption": "Planting plan, July 2022"
+    }
+  ],
+  "legacyUrls": []
+}
