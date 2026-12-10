@@ -798,7 +798,7 @@ body.project-page .site-footer { margin-top: 0; }
 /* Capabilities: the VMI section at the lower right, the width of the hillside's block. Contact: the Lexington planter,
    low and wide, at the right inside the page's margin, its wall on the band. */
 .page-foot.vmi { height: clamp(11rem, 20vw, 21rem); }
-.page-foot.planter { height: clamp(3rem, 4.5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }  /* smaller at Thomas's word ("i think this could be smaller", November 22, 2026) */
+.page-foot.planter { height: clamp(2.1rem, 3.15vw, 3.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }  /* smaller at Thomas's word ("i think this could be smaller", November 22, 2026), and again by three tenths at Arthur Bartenstein's ("Make smaller", December 10, 2026) */
 .page-foot.planter img { right: var(--gutter); }
 /* Process: the Elkton entry section at the lower left, taller than the others because the drawing is (a wall and a
    roof over a man on a terrace). The flagstone at the foot of its steps lies 2.08 percent above the file's lower
