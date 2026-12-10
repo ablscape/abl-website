@@ -56,13 +56,17 @@ if (data.errors.length) {
 }
 
 const showNotes = !production && !args.has('--no-notes');
-const visible = production ? data.projects.filter((p) => p.status === 'published') : data.projects;
+// A project marked "held" stays in the files and is shown nowhere, not even in a preview (see lib/content.js).
+const held = data.projects.filter((p) => p.status === 'held');
+const current = data.projects.filter((p) => p.status !== 'held');
+const visible = production ? current.filter((p) => p.status === 'published') : current;
 
 // ---------------------------------------------------------------- unfinished items
 
 function openItems() {
   const items = [];
   data.projects.forEach((p) => {
+    if (p.status === 'held') { items.push(`${p.title}: held off the site${isText(p.heldFor) ? `, waiting for ${p.heldFor}` : ''}; set "status" to "draft" to bring it back`); return; }
     if (p.status === 'draft') items.push(`${p.title}: marked "draft", so it is hidden from the live site`);
     if (isText(p.reviewNote)) items.push(`${p.title}: review note still attached ("${p.reviewNote}")`);
     if (!p.year) items.push(`${p.title}: year is missing`);
@@ -213,7 +217,7 @@ if (broken.length) {
 
 const drafts = data.projects.filter((p) => p.status === 'draft').length;
 console.log(`Built ${pages.length} pages into ${path.relative(ROOT, OUT)}/ (${production ? 'live-site view' : (showNotes ? 'preview view' : 'preview view, without notes')}).`);
-console.log(`${visible.length} project${visible.length === 1 ? '' : 's'} shown${production && drafts ? `, ${drafts} draft${drafts === 1 ? '' : 's'} hidden` : ''}.`);
+console.log(`${visible.length} project${visible.length === 1 ? '' : 's'} shown${production && drafts ? `, ${drafts} draft${drafts === 1 ? '' : 's'} hidden` : ''}${held.length ? `, ${held.length} held off the site` : ''}.`);
 if (!production) {
   const open = openItems().length;
   if (open) console.log(`${open} unfinished item${open === 1 ? '' : 's'}. Run "node build.js --check" to list them.`);
