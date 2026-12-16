@@ -574,6 +574,27 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
   .project-hero.is-photo { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
   .project-hero.is-photo figcaption { max-width: none; padding: 0; }
 }
+/* Across the whole window (.is-across, which the template gives a lead photograph whose file is at least 1,920
+   pixels wide): Thomas, December 16, 2026, after Stimson's page for Oak Springs Farm, where a photograph the width
+   of the window stands under a white header at three quarters of the window's height with the project's name
+   beneath it on the first screen. Here the header is taller and the title stands further under the picture, so at
+   three quarters the title left a laptop's first screen; the photograph is therefore three quarters of the
+   window's height at most and otherwise as tall as leaves the title's first line in view (--lead-keep adds up
+   what stands above and below it: the header, the space over the project's kind, the kind, the title's line and a
+   margin; a caption adds its own line). It is never shorter than half the window, never taller than the
+   photograph itself, so that only its head and foot are trimmed and never its sides, and it is trimmed about
+   "focus" in its entry. The caption keeps the page's margins. Change --lead-keep if the spaces under the picture
+   change (.project-body's padding, .project-kind, --fs-large). A build with notes has a bar above the header,
+   which is counted; a review note above the title is not. On a phone nothing changes: the photograph runs from
+   edge to edge whole, as before. */
+@media (min-width: 48rem) {
+  .project-hero.is-across { --lead-keep: calc(var(--head-h) + clamp(3rem, 7vw, 6rem) + 1.87rem + 1.15 * var(--fs-large) + 1.5rem); max-width: none; padding: 0; }
+  .project-hero.is-across:has(figcaption) { --lead-keep: calc(var(--head-h) + clamp(3rem, 7vw, 6rem) + 1.87rem + 1.15 * var(--fs-large) + 1.5rem + 1.85rem); }
+  .project-hero.is-across .frame { width: 100%; aspect-ratio: var(--w) / var(--h); max-height: max(50vh, min(75vh, calc(100vh - var(--lead-keep) - var(--lead-above, 0rem)))); overflow: hidden; }
+  .project-hero.is-across img { height: 100%; max-height: none; object-position: var(--focus, 50% 50%); }
+  .project-hero.is-across figcaption { max-width: var(--page); margin: 0.6rem auto 0; padding: 0 var(--gutter); }
+  body:has(> .preview-bar) .project-hero.is-across { --lead-above: 2.25rem; }
+}
 .project-hero.is-drawing { max-width: var(--page); margin: 0 auto; padding: clamp(0.5rem, 2vw, 1.5rem) var(--gutter) 0; }
 .project-hero.is-drawing img { width: 100%; }
 .project-hero.is-drawing .frame, .plan .frame { position: relative; }

@@ -245,6 +245,21 @@ module.exports = function projectPage(ctx, project, next) {
       </video>
     </div>` : '';
   const lead = leadVideoHtml || frame(cover, { sheet: cover.isDrawing, style: cover.isDrawing ? liftStyle(cover) : '', sizes: '100vw', lazy: false, opens: false });
+  // A lead photograph runs across the whole window on a computer where its file allows it: Thomas, December 16,
+  // 2026, in a comment on Courthouse Square's ("can i see a mock of what this would look like if it went across
+  // the entire page horizontally", then "similar to" Stimson's page for Oak Springs Farm), chose this from a
+  // mock-up of three ("i like. B") with one adjustment recommended to him: the photograph takes three quarters of
+  // the window's height, as Stimson's does, and less wherever the title would otherwise leave the first screen.
+  // It is trimmed at its head and foot only, about "focus" in its entry ("50% 40%": across, then down), and never
+  // at its sides. A photograph whose largest file is under 1,920 pixels wide stays inside the page's margins,
+  // because across a large display it would be shown at twice its size or more; it runs across the window by
+  // itself once a larger file is prepared. "across": false in a photograph's entry keeps it inside the margins
+  // whatever its size. A drawing or a video at the head is not touched. The stylesheet has the sizes
+  // (.project-hero.is-across).
+  const ACROSS_FROM = 1920;
+  const focusOf = (v) => (typeof v === 'string' && /^\d{1,3}% \d{1,3}%$/.test(v) ? v : '');
+  const across = !leadVideo && !cover.isDrawing && cover.width >= ACROSS_FROM && cover.across !== false;
+  const acrossStyle = across ? ` style="--w: ${cover.width}; --h: ${cover.height}${focusOf(cover.focus) ? `; --focus: ${cover.focus}` : ''}"` : '';
   // The viewer's library (PhotoSwipe, static/assets/vendor/photoswipe/) is loaded only on a project page with a
   // picture that opens: a page that is its lead and nothing else has none.
   const viewer = openable > 0;
@@ -257,7 +272,7 @@ module.exports = function projectPage(ctx, project, next) {
     styles: viewer ? ['/assets/vendor/photoswipe/photoswipe.css'] : [],
     scripts: viewer ? ['/assets/vendor/photoswipe/photoswipe.umd.min.js', '/assets/vendor/photoswipe/photoswipe-lightbox.umd.min.js'] : [],
     body: `<article class="project">
-  <figure class="project-hero ${leadVideo ? 'is-photo is-video' : cover.isDrawing ? 'is-drawing' : 'is-photo'}">
+  <figure class="project-hero ${leadVideo ? 'is-photo is-video' : cover.isDrawing ? 'is-drawing' : 'is-photo'}${across ? ' is-across' : ''}"${acrossStyle}>
     ${lead}
     ${leadVideo ? (leadVideo.caption ? `<figcaption>${esc(leadVideo.caption)}</figcaption>` : '') : caption(cover)}
   </figure>
