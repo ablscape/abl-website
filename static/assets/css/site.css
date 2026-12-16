@@ -293,7 +293,7 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
 .hero-slide.is-active { opacity: 1; }
 .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
 /* The photographs carry two things: at the lower left the name of the project on show, a link to its page, and at
-   the lower right two small arrows that move between them. The firm's name and its town stood at the lower left,
+   the lower right two arrows that move between them. The firm's name and its town stood at the lower left,
    over a soft darkening of the photograph's foot, from round 24 ("just doesn't look like a home page" with the
    photographs alone) until November 23, 2026, when the firm asked for the words and the darkening to come off;
    the statement stood there for an hour before that, and the firm wanted it back over the plan below. Nothing is
@@ -311,20 +311,30 @@ figcaption { margin-top: 0.6rem; font-size: var(--fs-small); line-height: 1.4; c
 .hero-caption { position: absolute; left: var(--edge-box); bottom: clamp(1.1rem, 2vw, 1.75rem); z-index: 1; margin: 0; padding-bottom: 0.15rem; border-bottom: 1px solid rgb(255 255 255 / 0.55); color: #fff; font-size: var(--fs-small); font-weight: 500; line-height: 1.3; letter-spacing: 0.01em; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6), 0 2px 22px rgb(0 0 0 / 0.5); transition: opacity 0.45s ease, border-color 0.2s ease; }
 .hero-caption:hover { border-bottom-color: #fff; }
 .hero-caption.is-changing { opacity: 0; }
-/* The arrows: thin white chevrons on the photograph, small, at the lower right, on the page's right margin (the firm,
-   November 23, 2026: "small arrows at the lower right"), with the Pause button before them. */
-.hero-nav { position: absolute; right: var(--edge-box); bottom: clamp(0.9rem, 1.7vw, 1.5rem); z-index: 1; display: flex; align-items: center; gap: 0.35rem; }
-.hero-arrow { display: block; width: 2rem; height: 2rem; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: 0.82; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.35)); transition: opacity 0.2s ease; }
-.hero-arrow:hover { opacity: 1; }
-.hero-arrow svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.hero-arrow:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: 2px; }
+/* The arrows: white chevrons on the photograph, at the lower right, on the page's right margin (the firm,
+   November 23, 2026: "small arrows at the lower right"), with the Pause button before them. Until December 16,
+   2026 they were thinner and paler (a chevron 20 pixels tall in a line under 2 pixels, at 82 percent), and over
+   pale gravel or bare branches they were nearly lost; Thomas asked for them "a bit more visible, but ... in a
+   tasteful way that goes with the aesthetics of the page". They keep their form and their place: a fifth larger
+   (24 pixels tall), in a line a third heavier (2.5 pixels), full white, a little further apart, with a shadow
+   close around the line, as the white mark has over a photograph (.travel-mark-on-photo), and stronger than the
+   mark's because the line is thinner. A ring around each, with and without a dark ground, was tried in the making
+   and set aside: it read as a slideshow's stock buttons. The line thickens a little under the pointer. Each
+   button also answers a little beyond its own box (::before), for a finger. The row's "bottom" keeps the arrows'
+   middle where it was, level with the project's name. */
+.hero-nav { position: absolute; right: var(--edge-box); bottom: calc(clamp(0.9rem, 1.7vw, 1.5rem) - 0.1875rem); z-index: 1; display: flex; align-items: center; gap: 0.5rem; }
+.hero-arrow { position: relative; display: block; width: 2.375rem; height: 2.375rem; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.7)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.4)) drop-shadow(0 2px 10px rgb(0 0 0 / 0.35)); }
+.hero-arrow::before { content: ""; position: absolute; inset: -0.375rem -0.25rem; }
+.hero-arrow svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke-width 0.2s ease; }
+.hero-arrow:hover svg { stroke-width: 1.9; }
+.hero-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .hero-toggle {
   margin-right: 0.5rem; padding: 0.3rem 0.7rem; border: 0; border-radius: 2px; background: rgb(var(--paper-rgb) / 0.92); color: var(--ink-strong);
   font: 500 var(--fs-small)/1.3 var(--sans); cursor: pointer;
   opacity: 0; pointer-events: none;
 }
 .hero-toggle:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 40rem) { .hero-arrow { width: 1.75rem; height: 1.75rem; } }
+@media (max-width: 40rem) { .hero-arrow { width: 2.125rem; height: 2.125rem; } }
 /* On a phone the frame is four to three, which shows two thirds of each photograph's width and leaves room for
    the statement over its foot. */
 @media (max-width: 40rem) { .hero-frame { aspect-ratio: 4 / 3; } }
